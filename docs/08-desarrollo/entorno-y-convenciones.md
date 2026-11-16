@@ -3,14 +3,14 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-DES-001 |
-| Versión | 0.11.10 |
+| Versión | 0.12.0 |
 | Estado | Borrador |
-| Fecha | 2026-12-11 |
+| Fecha | 2026-12-12 |
 | Responsable | noggalito |
 
 ## 1. Estructura del repositorio
 
-Estado al 2026-10-28. Lo marcado con *(previsto)* todavía no existe.
+Estado al 2026-12-12.
 
 ```text
 berigna/
@@ -23,6 +23,7 @@ berigna/
 ├── .github/workflows/paquetes.yml  # el .deb único: compilado en Debian 13, probado en Ubuntu (ADR-0023)
 ├── .github/dependabot.yml        # solo las actions de GitHub, cada mes (BRG-MAN-001 §5)
 ├── scripts/verificar.sh          # verificación local, incluida la documentación (R-DES-05)
+├── scripts/requisitos-desarrollo.txt  # ruff, mypy y pytest-cov fijados a las versiones de la CI
 ├── scripts/verificar-documentacion.py  # cabeceras, fechas e identificadores de docs/
 ├── scripts/verificar-dependencias.py  # versiones del entorno y Depends de debian/control frente a pyproject.toml
 ├── scripts/version.py            # proceso de versión: preparar, comprobar y etiquetar (R-DES-09)
@@ -48,23 +49,24 @@ berigna/
 │   │   ├── token/                # base (TokenSigner), pin, transport (PC/SC), dnie_v2 (APDU), monitor
 │   │   ├── trust/                # store + anchors/ (IOFE, manifest.json); tsl + tsl/ (raíz de INDECOPI)
 │   │   ├── validation/           # preflight (RF-006), pdf (verificación de firmas, RF-050), cades (RF-051), xades y xmldsig (RF-052), tsa (confianza en la TSA, R-DES-20) y spec (procesos ETSI compartidos)
-│   │   ├── formats/              # pades (B-B a B-LTA); cades y xades (previstos, Fase 4)
-│   │   ├── net/                  # fetchers (OCSP, CRL) y tsa (RFC 3161)
+│   │   ├── formats/              # pades, cades y xades, de B-B a B-LTA
+│   │   ├── net/                  # fetchers (OCSP, CRL), tsa (RFC 3161) y proxy
 │   │   ├── report/               # messages, explanations (RF-053), json_report y pdf_report (RF-054)
 │   │   ├── i18n.py               # idiomas es_PE y quechua, catálogos gettext (ADR-0015)
-│   │   ├── signing.py            # orquestación de la firma de PDF
+│   │   ├── signing.py            # orquestación de PAdES, CAdES y XAdES
 │   │   ├── documents.py          # tipo de documento abierto, páginas, firmas y SHA-256
-│   │   └── appearance/, history.py, config.py, batch.py   # (previstos)
+│   │   └── appearance.py, history.py, batch.py, verification.py, …
 │   ├── main.py, __main__.py      # punto de entrada de la interfaz
 │   ├── ui/                       # GTK 4 + libadwaita: application, window, presentation, i18n;
 │   │                             # signing (página y flujo), signing_form, pin_dialog, visible_signature
+├── src/berigna_nautilus.py       # extensión de Nautilus (paquete berigna-nautilus)
 ├── data/
 │   ├── brand/                    # logotipos SVG (GPL-3.0-or-later)
 │   ├── ui/*.blp, berigna.gresource.xml   # vistas en Blueprint y recursos
 │   ├── com.noggalito.Berigna.gschema.xml    # preferencias (GSettings)
-│   └── *.desktop.in, *.metainfo.xml.in, icons/   # (previstos, Fases 3 y 5)
+│   └── *.desktop.in, *.metainfo.xml.in, icons/   # escritorio, AppStream e iconos
 ├── po/                           # LINGUAS, POTFILES, berigna.pot, es_PE.po, quz.po
-├── help/                         # (previsto: manual Mallard)
+├── help/                         # manual de usuario en Mallard, en es-PE (C/) y quechua (quz/)
 ├── tests/
 │   ├── unit/                     # pruebas unitarias por módulo
 │   ├── sim/                      # simulador del applet PKI del DNIe v2
@@ -72,11 +74,11 @@ berigna/
 │   ├── data/                     # datos reales públicos (TSL de INDECOPI y CRL de su firmante)
 │   ├── hil/                      # hardware real: pytest -m hil (sin PIN) y scripts con PIN
 │   ├── interop/                  # matriz PAdES contra un validador externo (DSS 6.2)
-│   └── integration/, fuzz/       # (previstos)
+│   ├── ui/                       # la aplicación real con Xvfb
+│   └── fuzz/                     # fuzzing con atheris (AM-14, AM-15)
 ├── spikes/                       # prototipos de la Fase 0 (no es código de producto)
-├── packaging/                    # empaquetado de terceros: python3-pyhanko (Fase 5, incremento 2)
-├── nautilus/                     # (previsto, Fase 5)
-├── debian/                       # paquete berigna: control, rules, copyright, berigna(1) (Fase 5, incremento 3)
+├── packaging/                    # empaquetado de terceros: python3-pyhanko y noggalito-archive-keyring
+├── debian/                       # paquete berigna: control, rules, copyright, berigna(1)
 └── docs/                         # esta documentación
 ```
 
@@ -108,9 +110,11 @@ Si no se pueden instalar paquetes del sistema, se usa un entorno virtual que reu
 
 ```bash
 python3 -m venv --system-site-packages .venv
-.venv/bin/pip install -r scripts/requisitos-pruebas.txt 'mypy==1.15.0' 'pytest-cov==5.0.0' ruff
+.venv/bin/pip install -r scripts/requisitos-pruebas.txt -r scripts/requisitos-desarrollo.txt
 .venv/bin/pip install --no-deps -e .   # berigna en modo editable (scripts HIL incluidos)
 ```
+
+`scripts/requisitos-desarrollo.txt` fija ruff, mypy y pytest-cov a las versiones de la CI: una versión más nueva puede aceptar o rechazar código distinto (pasó con ruff, PR #88).
 
 pyscard no tiene un *wheel* para Python 3.13 en PyPI y compilarlo requiere `libpcsclite-dev` y `swig`. Se usa `python3-pyscard` de Debian (`sudo apt install python3-pyscard`), que el entorno virtual ve gracias a `--system-site-packages`.
 
@@ -119,7 +123,7 @@ La interfaz necesita además `meson ninja-build blueprint-compiler libglib2.0-bi
 Comprobaciones antes de cada commit:
 
 ```bash
-.venv/bin/ruff format --check src tests && .venv/bin/ruff check src tests
+.venv/bin/ruff format --check src tests scripts && .venv/bin/ruff check src tests scripts
 .venv/bin/mypy
 .venv/bin/pytest --cov=berigna
 ```
