@@ -1,11 +1,11 @@
 # Documentación técnica de berigna
 
 | Campo | Valor |
-|---|---|
+| --- | --- |
 | Documento | BRG-GEN-000 |
-| Versión | 0.23.0 |
+| Versión | 0.23.3 |
 | Estado | Borrador |
-| Fecha | 2026-11-09 |
+| Fecha | 2026-12-09 |
 | Responsable | noggalito |
 
 ## 1. Propósito
@@ -16,7 +16,7 @@ La gestión del proyecto (decisiones pendientes, relación con INDECOPI, RENIEC 
 
 ## 2. Estructura
 
-```
+```text
 docs/
 ├── README.md                          ← este índice
 ├── 00-gestion/
@@ -62,7 +62,7 @@ Los prototipos de investigación están en [`../spikes/`](../spikes/README.md).
 ## 3. Orden de lectura recomendado
 
 | Perfil | Documentos |
-|---|---|
+| --- | --- |
 | Visión general | README raíz → 03-requisitos → 04-arquitectura/arquitectura-general |
 | Desarrollador | 03-requisitos → 04-arquitectura → 05-seguridad → 08-desarrollo → 07-calidad |
 | Auditor | 02-marco-normativo → 03-requisitos → 04-arquitectura/adr → 05-seguridad → 07-calidad → 10-investigacion |
@@ -75,14 +75,14 @@ Algunos documentos públicos citan identificadores cuyo detalle está en la docu
 ## 5. Estado de los documentos
 
 | Carpeta | Estado | Observación |
-|---|---|---|
+| --- | --- | --- |
 | 00-gestion | Borrador | — |
 | 02-marco-normativo | Borrador | — |
 | 03-requisitos | Borrador | Línea base para la v1.0 |
 | 04-arquitectura | Borrador | ADR-0001 a ADR-0021 aceptados |
 | 05-seguridad | Borrador | — |
 | 06-ux | Borrador | Interfaz implementada (Fase 3); glosario del quechua (BRG-UX-003) y guía para su revisión por hablantes (BRG-UX-004) |
-| 07-calidad | Borrador | El protocolo de PIN está Vigente; protocolo de la prueba de usabilidad (BRG-CAL-005) pendiente de aplicar |
+| 07-calidad | Borrador | El protocolo de PIN está Vigente; prueba de usabilidad (BRG-CAL-005) aplicada, con un SUS medio de 90 |
 | 08-desarrollo | Borrador | Recomendaciones a futuro (BRG-DES-002) |
 | 09-despliegue | Borrador | — |
 | 10-investigacion | En curso | SPK-01, SPK-03 y SPK-05 cerrados; SPK-06 (DNIe 1.0 y 3.0) y SPK-07 (NFC y teléfono) pendientes |
@@ -91,7 +91,7 @@ Algunos documentos públicos citan identificadores cuyo detalle está en la docu
 ## 6. Decisiones técnicas principales
 
 | Tema | Decisión |
-|---|---|
+| --- | --- |
 | Interfaz | Solo GUI (GTK4 + libadwaita) en la v1; núcleo independiente de la interfaz (ADR-0002) |
 | Lenguaje | Python 3 (ADR-0001) |
 | Formatos y niveles | PAdES, CAdES y XAdES, de B-B a B-LTA, seleccionables por el usuario (ADR-0007, ADR-0008) |
@@ -107,9 +107,9 @@ Algunos documentos públicos citan identificadores cuyo detalle está en la docu
 | Licencia | GPL-3.0-or-later (ADR-0005), con un permiso adicional para distribuir por tiendas de aplicaciones (ADR-0021) |
 | Otras plataformas | Windows, macOS, Android e iOS, y la lectura del DNIe por NFC, en estudio para la versión 1.1 (SPK-07); firma desde la web, también en la 1.1 (SPK-08) |
 
-## 7. Estado de implementación (2026-11-09)
+## 7. Estado de implementación (2026-12-09)
 
-Fases 0, 1 y 2 cerradas. Fase 4: cerrada el 2026-11-04. Fase 3: funcionalmente completa (incrementos 1 a 7 hechos); su cierre formal depende de la prueba de usabilidad con al menos 5 personas (BRG-CAL-005). Los problemas de gravedad 3 y 4 que salgan de ella se corrigen antes de cerrarla. Fase 5 (escritorio y empaquetado): cerrada el 2026-11-09. Incrementos 1 a 4 (metainfo de AppStream y entrada de escritorio; paquete `python3-pyhanko`; paquete `berigna`; extensión de Nautilus) e incremento 5 (repositorio APT de noggalito en `https://noggalito.com/apps/deb/`, DP-24, publicado el 2026-11-08). El incremento 6, la VM del criterio de salida desde el repositorio, se cumplió el 2026-11-09 en una Debian 13 limpia —instalación como usuario nuevo, Nautilus, firma con el DNIe real verificada en berigna y en Firma Perú, y piuparts PASS con los tres paquetes— y en Ubuntu 26.04.1 —instalación, interfaz y Nautilus; la firma con el lector queda pendiente del passthrough USB de QEMU—. Evidencia y hallazgos: BRG-CAL-007.
+Fases 0, 1 y 2 cerradas. Fase 4: cerrada el 2026-11-04. Fase 3: cerrada el 2026-12-09, con los incrementos 1 a 7 hechos y la prueba de usabilidad hecha con 6 personas, con un SUS medio de 90 (BRG-CAL-005 §8.1). La autenticación con la TSA en Preferencias (RF-062) se hará para la v1.0. Fase 5 (escritorio y empaquetado): cerrada el 2026-11-09. Incrementos 1 a 4 (metainfo de AppStream y entrada de escritorio; paquete `python3-pyhanko`; paquete `berigna`; extensión de Nautilus) e incremento 5 (repositorio APT de noggalito en `https://noggalito.com/apps/deb/`, DP-24, publicado el 2026-11-08). El incremento 6, la VM del criterio de salida desde el repositorio, se cumplió el 2026-11-09 en una Debian 13 limpia —instalación como usuario nuevo, Nautilus, firma con el DNIe real verificada en berigna y en Firma Perú, y piuparts PASS con los tres paquetes— y en Ubuntu 26.04.1 —instalación, interfaz y Nautilus; la firma con el lector, que quedaba pendiente del passthrough USB de QEMU, se cumplió el 2026-12-09 con la redirección USB de SPICE—. Evidencia y hallazgos: BRG-CAL-007.
 
 Fase 4 (CAdES y XAdES), iniciada el 2026-10-29 y cerrada el 2026-11-04, en ocho incrementos:
 
@@ -133,7 +133,7 @@ Con el incremento 8, la Fase 4 queda cerrada el 2026-11-04.
 La cofirma CAdES (RF-023, "Podría") queda para la versión 1.1 (decisión del titular, 2026-11-06).
 
 | Módulo | Estado | Requisitos | Evidencia |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `core.token.dnie_v2` y `core.token.transport` | Implementado | RF-002, RF-003, RF-004, RF-005 (sin PIN pad) | Simulador, 100 % de cobertura; HIL con los lectores "Hyperion" e "innovatech", con PIN real |
 | `core.token.monitor` | Implementado | RF-001, RF-002 | Sin conectarse a la tarjeta (`SCardGetStatusChange`); HIL: no interfiere con una sesión exclusiva |
 | `core.trust` (almacén) | Implementado | RF-060, RF-061 | ROOT 3 y ROOT 5 verificadas; manifiesto de huellas |
@@ -169,4 +169,3 @@ La cofirma CAdES (RF-023, "Podría") queda para la versión 1.1 (decisión del t
 | Windows, macOS, Android e iOS | Versión 1.1 (decisión del 2026-10-29); el núcleo es independiente de la interfaz (ADR-0002) | ADR-0021 | — |
 
 Verificación local: `scripts/verificar.sh` (ruff, mypy estricto, pytest con cobertura mínima del 80 %; al 2026-11-01, 100 % del núcleo y 95 % del total con 598 pruebas, incluidas las de la interfaz con Xvfb; las 5 con hardware se omiten sin `BERIGNA_HIL=1`). Pruebas con hardware: `BERIGNA_HIL=1 pytest -m hil` (sin PIN) y los *scripts* manuales de `tests/hil/` (con PIN, según el protocolo).
-

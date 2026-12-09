@@ -1,18 +1,18 @@
 # Entorno de desarrollo y convenciones
 
 | Campo | Valor |
-|---|---|
+| --- | --- |
 | Documento | BRG-DES-001 |
-| Versión | 0.11.7 |
+| Versión | 0.11.9 |
 | Estado | Borrador |
-| Fecha | 2026-11-09 |
+| Fecha | 2026-12-09 |
 | Responsable | noggalito |
 
 ## 1. Estructura del repositorio
 
 Estado al 2026-10-28. Lo marcado con *(previsto)* todavía no existe.
 
-```
+```text
 berigna/
 ├── pyproject.toml                # metadatos del núcleo; ruff, mypy, pytest, coverage
 ├── meson.build                   # aplicación GTK (ADR-0010): vistas, esquema, catálogos, lanzador
@@ -87,7 +87,7 @@ Lista preliminar; SPK-05 la confirma:
 ```bash
 sudo apt install \
   python3 python3-gi python3-gi-cairo gir1.2-gtk-4.0 gir1.2-adw-1 \
-  gir1.2-poppler-0.18 blueprint-compiler meson ninja-build gettext itstool \
+  gir1.2-poppler-0.18 gir1.2-secret-1 blueprint-compiler meson ninja-build gettext itstool \
   locales \
   desktop-file-utils appstream \
   pcscd libccid pcsc-tools opensc softhsm2 \
@@ -114,7 +114,7 @@ python3 -m venv --system-site-packages .venv
 
 pyscard no tiene un *wheel* para Python 3.13 en PyPI y compilarlo requiere `libpcsclite-dev` y `swig`. Se usa `python3-pyscard` de Debian (`sudo apt install python3-pyscard`), que el entorno virtual ve gracias a `--system-site-packages`.
 
-La interfaz necesita además `meson ninja-build blueprint-compiler libglib2.0-bin libglib2.0-dev-bin gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-poppler-0.18 python3-gi` y, para sus pruebas sin escritorio, `xvfb`. Para lanzarla desde el árbol de trabajo: `scripts/ejecutar.sh [archivo.pdf]`, que compila las vistas en `build/meson` y guarda las preferencias en dconf como el programa instalado. Al añadir un archivo al paquete `berigna` hay que reconfigurar Meson (`meson setup --reconfigure build/meson`), porque la lista se lee al configurar.
+La interfaz necesita además `meson ninja-build blueprint-compiler libglib2.0-bin libglib2.0-dev-bin gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-poppler-0.18 gir1.2-secret-1 python3-gi` y, para sus pruebas sin escritorio, `xvfb`. Para lanzarla desde el árbol de trabajo: `scripts/ejecutar.sh [archivo.pdf]`, que compila las vistas en `build/meson` y guarda las preferencias en dconf como el programa instalado. Al añadir un archivo al paquete `berigna` hay que reconfigurar Meson (`meson setup --reconfigure build/meson`), porque la lista se lee al configurar.
 
 Comprobaciones antes de cada commit:
 
@@ -129,7 +129,7 @@ El script `scripts/verificar.sh` ejecuta exactamente esas comprobaciones (nunca 
 ## 3. Estilo de código
 
 | Aspecto | Norma |
-|---|---|
+| --- | --- |
 | Formato y *lint* | `ruff format` y `ruff check` (incluidas las reglas de seguridad `S`) |
 | Tipos | `mypy --strict` en `berigna.core`; en `ui`, modo normal |
 | Nombres | Código e identificadores en inglés |
@@ -169,6 +169,7 @@ La vigilancia semanal (`.github/workflows/vigilancia.yml`, BRG-MAN-001 §5, R-DE
 Si falla Debian o un servicio, la vigilancia abre una incidencia o comenta en la que siga abierta.
 
 Pasos mínimos del *pipeline*:
+
 1. `ruff` (incluidas las reglas `S` de flake8-bandit, que sustituyen a ejecutar bandit por separado) y `mypy --strict`.
 2. Pruebas unitarias y de integración con SoftHSM. La cobertura mínima es del 80 % (`fail_under` en `pyproject.toml`); las rutas críticas de firma, validación y *token* deben quedar cubiertas por completo (RNF-MAN-02).
 3. Validación de la matriz de formatos con DSS 6.2: JAR oficiales de Maven Central y un arnés Java mínimo, sin Docker ni imágenes de terceros (SPK-03 §2). Se exige TOTAL_PASSED y PASSED en cada sello.

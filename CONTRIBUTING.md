@@ -28,7 +28,7 @@ Los cambios en `core/token`, `core/formats`, `core/trust` o que afecten a la seg
 ## Personas mantenedoras
 
 | Persona | Rol en GitHub | Qué hace |
-|---|---|---|
+| --- | --- | --- |
 | noggalito (`calu777`) | Administración | Aprueba y fusiona todos los PR, publica las versiones y custodia las claves (plan de mantenimiento, §10) |
 | José Miguel Amaya (`joseamaya`) | Triaje | Clasifica, etiqueta y asigna incidencias y PR, revisa PR y contribuye desde su *fork*; no fusiona ni publica |
 

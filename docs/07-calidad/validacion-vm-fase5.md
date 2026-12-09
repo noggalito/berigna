@@ -1,11 +1,11 @@
 # Validación en VMs del criterio de salida de la Fase 5
 
 | Campo | Valor |
-|---|---|
+| --- | --- |
 | Documento | BRG-CAL-007 |
-| Versión | 0.1.0 |
+| Versión | 0.2.0 |
 | Estado | Borrador |
-| Fecha | 2026-11-09 |
+| Fecha | 2026-12-09 |
 | Responsable | noggalito |
 
 ## 1. Propósito
@@ -15,7 +15,7 @@ Criterio de salida de la Fase 5 (hoja de ruta, BRG-VIS): instalar berigna **desd
 ## 2. Entornos
 
 - VMs en KVM (qemu) sobre la estación de trabajo: Debian 13 "trixie" netinst con GNOME (usuario sin `sudo`, con contraseña de root) y Ubuntu 26.04.1 con GNOME.
-- Lector Alcor Micro AU9540 (058f:9540), velocidad completa (12 M), por passthrough USB del hipervisor.
+- Lector Alcor Micro AU9540 (058f:9540), velocidad completa (12 M). Debian 13 y la primera pasada de Ubuntu lo recibieron por passthrough USB del hipervisor; la repetición de Ubuntu del 2026-12-09, por redirección USB de SPICE (§4).
 - DNIe v2 real; los envíos de PIN siguen BRG-CAL-002.
 - Versión probada: 0.3.1-1, publicada en el repositorio el 2026-11-09 (DP-24).
 
@@ -29,11 +29,20 @@ Criterio de salida de la Fase 5 (hoja de ruta, BRG-VIS): instalar berigna **desd
 
 El criterio de salida de la Fase 5 queda cumplido en Debian 13, la plataforma objetivo de la v1.
 
-## 4. Ubuntu 26.04.1 (evidencia parcial; pendiente)
+## 4. Ubuntu 26.04.1 (cumplido el 2026-12-09)
 
 - Instalación correcta de la 0.3.1-1 desde el repositorio, con `gir1.2-nautilus-4.1` (Nautilus 50): el arreglo de la API 4.1 publicado en la 0.3.1 funciona.
 - La interfaz arranca, el menú contextual de Nautilus funciona, y en una primera pasada se firmaron documentos con el DNIe real (PAdES, XAdES, CAdES y lote mixto), verificados TOTAL-PASSED en berigna y "Resultado válido" en Firma Perú.
-- **Pendiente:** repetir la firma con el lector en la VM limpia. El passthrough USB de QEMU deja el dispositivo a medias (véase §5.3): en varias pasadas el kernel del guest lo enumera pero no lo configura (`bConfigurationValue` vacío en sysfs) y pcscd no lo ve. Una pasada en frío funcionó; es intermitente. Queda para la Fase 6, con la redirección USB de SPICE como candidata.
+- Pendiente original (2026-11-09): repetir la firma con el lector en la VM limpia. El passthrough USB de QEMU deja el dispositivo a medias (véase §5.3): en varias pasadas el kernel del guest lo enumera pero no lo configura (`bConfigurationValue` vacío en sysfs) y pcscd no lo ve. Una pasada en frío funcionó; es intermitente. Queda para la Fase 6, con la redirección USB de SPICE como candidata.
+- **Repetición del 2026-12-09, cumplida:**
+  - Se partió de una VM limpia, el snapshot anterior a la instalación de berigna.
+  - El lector llegó a la VM por redirección USB de SPICE, sin `hostdev`, con el controlador `qemu-xhci` y el `pcscd` de la estación detenido (§5.3).
+  - Se instaló la 0.3.1-1 desde el repositorio con los comandos del README.
+  - Diagnóstico: en verde pcscd, lector, DNIe, certificado de firma, y confianza y revocación en línea. El único aviso es el esperado: no hay TSA configurada (DP-02).
+  - Se firmó con el DNIe real y el PIN, y las firmas salieron válidas en Firma Perú.
+  - Las acciones de Nautilus funcionaron.
+  - Tras apagar y encender la VM, y volver a redirigir el lector, este quedó configurado y visible en PC/SC sin pasos manuales.
+  - Una incidencia de instalación (§5.5) se resolvió reconectando el lector.
 
 ## 5. Hallazgos del entorno de VM (no son defectos de berigna)
 
@@ -47,12 +56,20 @@ Ubuntu 26.04 trae pcscd 2.4.1 corriendo como usuario `pcscd`, con autorización 
 
 ### 5.3 Passthrough USB de QEMU
 
-Con hostdev en caliente, el lector queda a medias en el guest (nodo en usbfs sin entrada en sysfs). Con el controlador xHCI emulado, el dispositivo de 12 M se enumera de forma intermitente; con EHCI+UHCI se enumera por UHCI, pero QEMU no completa la configuración del dispositivo (el descriptor dice `bConfigurationValue=1` y sysfs lo deja vacío, por lo que pcscd lo ignora). Una pasada en frío funcionó; la candidata es la redirección USB de SPICE, que trata mejor los lectores de tarjetas. Ninguno de estos síntomas existe en hardware real: el mismo lector firma a diario en la estación de trabajo.
+Con hostdev en caliente, el lector queda a medias en el guest (nodo en usbfs sin entrada en sysfs). Con el controlador xHCI emulado, el dispositivo de 12 M se enumera de forma intermitente; con EHCI+UHCI se enumera por UHCI, pero QEMU no completa la configuración del dispositivo (el descriptor dice `bConfigurationValue=1` y sysfs lo deja vacío, por lo que pcscd lo ignora). Una pasada en frío funcionó. La redirección USB de SPICE lo resolvió el 2026-12-09 (§4), con dos condiciones. Primera: el `pcscd` de la estación debe estar detenido (`sudo systemctl stop pcscd.socket pcscd.service`), porque retiene el lector por libusb y SPICE responde "Device is in use by another application". Es probable que eso mismo explique parte de los fallos del passthrough. Segunda: SPICE suelta el lector al desconectarlo físicamente o al apagar la VM, y hay que volver a redirigirlo ("Generic EMV Smartcard Reader [058f:9540]", que es el `iProduct` del lector). Al terminar se devuelve el lector a la estación con `sudo systemctl start pcscd.socket`. Ninguno de estos síntomas existe en hardware real: el mismo lector firma a diario en la estación de trabajo.
 
 ### 5.4 Supuestos de la instalación documentada
 
 Dos supuestos del README cayeron en las VMs limpias y quedan documentados allí: `curl` no viene en Ubuntu (y tampoco siempre en un netinst de Debian), y un usuario de Debian con contraseña de root no tiene `sudo` (los comandos se ejecutan igual desde `su -`).
 
+### 5.5 Lector conectado durante la instalación en Ubuntu
+
+En Ubuntu 26.04, pcscd corre como el usuario `pcscd`, y el acceso al lector lo da la regla udev `92-libccid.rules`, que solo se aplica al conectar el dispositivo. Si el lector ya estaba conectado cuando se instaló `libccid`, su nodo queda como `root:root` y pcscd registra `LIBUSB_ERROR_ACCESS`: berigna pide conectar un lector que sí está conectado. Se resuelve desconectando y reconectando el lector. Puede pasarle a cualquier usuario de Ubuntu, no solo en una VM ([#100](https://github.com/noggalito/berigna/issues/100)).
+
+### 5.6 Portapapeles entre la VM y la estación
+
+El informe del Diagnóstico, copiado en la VM y pegado en la estación a través del portapapeles de SPICE, llegó convertido a Latin-1: las tildes como `�` y los símbolos ✓ y → como `\u2713` y `\u2192`. La VM usa `es_ES.UTF-8`. La conversión ocurre porque quien pega pide `text/plain` sin juego de caracteres, y GTK convierte el texto a Latin-1. Se corrige ofreciendo el informe solo en UTF-8 ([#101](https://github.com/noggalito/berigna/issues/101)).
+
 ## 6. Conclusión
 
-El incremento 6 queda cerrado con la Fase 5 (2026-11-09). El criterio de salida se cumple en Debian 13; Ubuntu 26.04 queda con evidencia parcial (instalación, interfaz y Nautilus) y el pendiente del lector en VM anotado para la Fase 6. Los hallazgos de §5 alimentan las mejoras de instalación y del Diagnóstico previstas para la v1.0.
+El incremento 6 queda cerrado con la Fase 5 (2026-11-09). El criterio de salida se cumple en Debian 13; Ubuntu 26.04 quedó con evidencia parcial y con el pendiente del lector en VM para la Fase 6, que se cumplió el 2026-12-09 con la redirección USB de SPICE (§4). Los hallazgos de §5 alimentan las mejoras de instalación y del Diagnóstico previstas para la v1.0.
