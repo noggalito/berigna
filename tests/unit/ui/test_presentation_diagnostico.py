@@ -20,6 +20,10 @@ SIGNER = {"signer": "QUISPE MAMANI ROSA FIR ****4321 hard", "expires": EXPIRES}
         (Result(Step.PCSC, Status.ERROR), "El servicio no está activo. Instálalo"),
         (Result(Step.READER, Status.OK, facts={"readers": "innovatech"}), "Conectado: innovatech"),
         (Result(Step.READER, Status.ERROR), "No hay ningún lector"),
+        (
+            Result(Step.READER, Status.ERROR, facts={"usb": "ccid"}),
+            "Hay un lector conectado, pero el servicio",
+        ),
         (Result(Step.READER, Status.SKIPPED), "No se comprobó porque falló"),
         (Result(Step.CARD, Status.OK, facts={"reader": "innovatech"}), "Hay un DNIe en innovatech"),
         (Result(Step.CARD, Status.ERROR, facts={"atr": "3B 00"}), "La tarjeta del lector no es"),

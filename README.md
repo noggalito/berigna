@@ -38,7 +38,7 @@ sudo curl -fsSLo /etc/apt/sources.list.d/noggalito.sources \
 sudo apt update && sudo apt install berigna noggalito-archive-keyring
 ```
 
-Desde ahí, las versiones nuevas llegan con `apt upgrade`, y `noggalito-archive-keyring` mantiene la clave al día. `berigna-nautilus`, que se instala como recomendación, añade "Firmar con berigna" y "Verificar firma" al menú de Archivos. Hace falta un lector de tarjetas compatible con PC/SC y el DNIe v2 con sus certificados vigentes.
+Desde ahí, las versiones nuevas llegan con `apt upgrade`, y `noggalito-archive-keyring` mantiene la clave al día. `berigna-nautilus`, que se instala como recomendación, añade "Firmar con berigna" y "Verificar firma" al menú de Archivos. Hace falta un lector de tarjetas compatible con PC/SC y el DNIe v2 con sus certificados vigentes. En Ubuntu, si el lector estaba conectado durante la instalación, hay que desconectarlo y volver a conectarlo para que el servicio de tarjetas pueda usarlo.
 
 Los paquetes también están en cada [versión publicada](https://github.com/noggalito/berigna/releases/latest), con su `SHA256SUMS`, para instalarlos a mano (`sudo apt install ./berigna_*_all.deb ./python3-pyhanko_*_all.deb`).
 
