@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-CAL-001 |
-| Versión | 0.6.2 |
+| Versión | 0.6.3 |
 | Estado | Borrador |
-| Fecha | 2026-11-18 |
+| Fecha | 2026-12-09 |
 | Responsable | noggalito |
 
 ## 1. Objetivos
@@ -165,3 +165,8 @@ Parque de lectores para la HIL:
 | Hyperion | Realtek Generic USB2.0-CRW (`0bda:0169`) | Probablemente no | Disponible |
 | innovatech | Alcor Micro AU9540 (`058f:9540`) | No | Disponible |
 | (por adquirir) | Lector CCID de clase 2 con teclado | Sí | Pendiente (para P-08) |
+
+Candidatos para el lector de clase 2 (revisados el 2026-12-09). Se prefiere el Thales (Gemalto) IDBridge CT700/CT710: es de clase 2 y, según la wiki de OpenSC, funciona en Linux sin pasos adicionales. La alternativa es el Cherry SmartTerminal ST-2100 o la serie ST-2xxx; `libccid` declara la serie ST-2xxx (`046a:003e`) con `bPINSupport 0x03`, que admite verificar y cambiar el PIN. Se descarta el Identiv/SCM SPR332 v2, porque hay reportes de fallos en la entrada segura del PIN. En Perú solo se encontraron lectores de clase 1, de modo que el lector se importa o se pide a un distribuidor. Antes de comprar, se comprueba:
+
+1. Que el USB ID exacto del modelo esté en la lista de lectores admitidos de `libccid`, con `bPINSupport` distinto de 0.
+2. Que el PIN del DNIe se pueda teclear en un teclado solo numérico.
