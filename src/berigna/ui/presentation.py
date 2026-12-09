@@ -624,6 +624,11 @@ def diagnosis_text(result: DiagnosisResult) -> str:
     if step is Step.READER:
         if status is DiagnosisStatus.OK:
             return _("Connected: {readers}.").format(readers=facts.get("readers", ""))
+        if facts.get("usb") == "ccid":
+            return _(
+                "A card reader is plugged in, but the smart card service cannot open it. "
+                "Unplug it and plug it in again."
+            )
         return _("No card reader is connected. Connect a USB smart card reader.")
     if step is Step.CARD:
         if status is DiagnosisStatus.OK:

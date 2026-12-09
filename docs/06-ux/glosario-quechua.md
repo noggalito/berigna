@@ -3,7 +3,7 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-UX-003 |
-| Versión | 0.4.0 |
+| Versión | 0.4.1 |
 | Estado | Borrador |
 | Fecha | 2026-12-09 |
 | Responsable | noggalito |
@@ -62,6 +62,7 @@ La primera traducción (2026-10-29) es automática, hecha en línea a partir de 
 | equipo (computadora) | computadora | préstamo |
 | red | llika | |
 | conexión | tinkuy | "encuentro" |
+| conectar, desconectar (un dispositivo) | tinkuchiy, t'aqay | t'aqay, "separar" |
 | informe | willakuy | "aviso, relato" |
 | historial | ruwasqakuna | "lo hecho" |
 | diagnóstico | t'aqwiy | "examinar" |

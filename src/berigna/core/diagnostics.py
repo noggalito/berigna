@@ -15,6 +15,7 @@ import enum
 import logging
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from pyhanko.sign.timestamps import TimeStamper
 
@@ -28,6 +29,9 @@ from berigna.core.validation.preflight import EXPIRY_WARNING
 from berigna.core.validation.tsa import probe_trusted
 
 log = logging.getLogger(__name__)
+
+SYSFS_USB = Path("/sys/bus/usb/devices")
+CCID_CLASS = "0b"  # USB interface class of smart card readers
 
 
 class Status(enum.Enum):
@@ -64,6 +68,7 @@ def diagnose(
     moment: dt.datetime | None = None,
     ocsp_responses: Sequence[bytes] = (),
     crls: Sequence[bytes] = (),
+    usb_root: Path = SYSFS_USB,
 ) -> list[Result]:
     """One :class:`Result` per :class:`Step`, in order. Never asks for the PIN.
 
@@ -80,7 +85,9 @@ def diagnose(
     if state is DeviceState.PCSC_UNAVAILABLE:
         results.append(Result(Step.READER, Status.SKIPPED))
     elif state is DeviceState.NO_READER:
-        results.append(Result(Step.READER, Status.ERROR))
+        # Plugged in but unseen: pcscd cannot open it (#100, Ubuntu after installing libccid)
+        facts = {"usb": "ccid"} if usb_reader_present(usb_root) else {}
+        results.append(Result(Step.READER, Status.ERROR, facts=facts))
     else:
         results.append(Result(Step.READER, Status.OK, facts={"readers": readers}))
 
@@ -113,6 +120,17 @@ def diagnose(
                 result.facts,
             )
     return results
+
+
+def usb_reader_present(root: Path = SYSFS_USB) -> bool:
+    """Whether a USB smart card reader (interface class 0x0b, CCID) is plugged in, as the
+    kernel sees it, whatever pcscd can do with it."""
+    try:
+        return any(
+            path.read_text().strip() == CCID_CLASS for path in root.glob("*/bInterfaceClass")
+        )
+    except OSError:
+        return False
 
 
 def _certificate(

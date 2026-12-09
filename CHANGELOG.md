@@ -10,6 +10,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   - Se guardan en el llavero de la sesión (libsecret), nunca en GSettings, asociados a la dirección de la TSA, así que no se envían a otra.
   - Si la TSA los rechaza, berigna lo dice antes de pedir el PIN (ERR-316).
   - Nueva dependencia del paquete: `gir1.2-secret-1`.
+- El Diagnóstico distingue un lector conectado que el servicio de tarjetas no puede abrir de un lector ausente, y pide desconectarlo y volver a conectarlo ([#100](https://github.com/noggalito/berigna/issues/100)). Le pasa en Ubuntu a un lector que ya estaba conectado cuando se instaló `libccid`; el README lo advierte en la instalación.
 
 ## [0.3.1] - 2026-11-09
 

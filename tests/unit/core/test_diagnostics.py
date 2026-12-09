@@ -2,11 +2,14 @@
 # SPDX-FileCopyrightText: 2026 noggalito
 """Diagnosis of the reader, the DNIe and the services (CU-07, RF-007)."""
 
+import os
+from pathlib import Path
+
 import pytest
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 
-from berigna.core.diagnostics import Result, Status, Step, diagnose
+from berigna.core.diagnostics import Result, Status, Step, diagnose, usb_reader_present
 from berigna.core.errors import CardRemovedError
 from berigna.core.token.dnie_v2 import CertificateSlot, DnieV2Token
 from berigna.core.token.monitor import DeviceState, DeviceStatus
@@ -186,3 +189,34 @@ def test_validates_now_with_its_tolerance(pki: Pki, monkeypatch: pytest.MonkeyPa
         READY, open_token=lambda: DnieV2Token(card), store=pki.store, timestamper=None, online=False
     )
     assert seen == [None]
+
+
+def _usb(root: Path, **interfaces: str) -> Path:
+    for name, klass in interfaces.items():
+        (root / name).mkdir()
+        (root / name / "bInterfaceClass").write_text(klass + "\n")
+    return root
+
+
+@pytest.mark.parametrize(
+    ("interfaces", "facts"), [({"i1": "09", "i2": "0b"}, {"usb": "ccid"}), ({"i1": "09"}, {})]
+)
+def test_a_reader_plugged_in_that_pcscd_cannot_open(
+    pki: Pki, tmp_path: Path, interfaces: dict[str, str], facts: dict[str, str]
+) -> None:
+    """#100: on Ubuntu, a reader plugged in before libccid was installed stays root:root."""
+    results = diagnose(
+        DeviceStatus(DeviceState.NO_READER),
+        open_token=DnieV2Token,
+        store=pki.store,
+        timestamper=None,
+        usb_root=_usb(tmp_path, **interfaces),
+    )
+    assert (results[1].status, results[1].facts) == (Status.ERROR, facts)
+
+
+def test_usb_unreadable(tmp_path: Path) -> None:
+    root = _usb(tmp_path, i1="0b")
+    (root / "i1" / "bInterfaceClass").chmod(0)
+    assert usb_reader_present(root) is (os.geteuid() == 0)
+    assert usb_reader_present(tmp_path / "missing") is False

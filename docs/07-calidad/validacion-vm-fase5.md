@@ -3,7 +3,7 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-CAL-007 |
-| Versión | 0.2.0 |
+| Versión | 0.2.1 |
 | Estado | Borrador |
 | Fecha | 2026-12-09 |
 | Responsable | noggalito |
@@ -64,7 +64,7 @@ Dos supuestos del README cayeron en las VMs limpias y quedan documentados allí:
 
 ### 5.5 Lector conectado durante la instalación en Ubuntu
 
-En Ubuntu 26.04, pcscd corre como el usuario `pcscd`, y el acceso al lector lo da la regla udev `92-libccid.rules`, que solo se aplica al conectar el dispositivo. Si el lector ya estaba conectado cuando se instaló `libccid`, su nodo queda como `root:root` y pcscd registra `LIBUSB_ERROR_ACCESS`: berigna pide conectar un lector que sí está conectado. Se resuelve desconectando y reconectando el lector. Puede pasarle a cualquier usuario de Ubuntu, no solo en una VM ([#100](https://github.com/noggalito/berigna/issues/100)).
+En Ubuntu 26.04, pcscd corre como el usuario `pcscd`, y el acceso al lector lo da la regla udev `92-libccid.rules`, que solo se aplica al conectar el dispositivo. Si el lector ya estaba conectado cuando se instaló `libccid`, su nodo queda como `root:root` y pcscd registra `LIBUSB_ERROR_ACCESS`: berigna pide conectar un lector que sí está conectado. Se resuelve desconectando y reconectando el lector. Puede pasarle a cualquier usuario de Ubuntu, no solo en una VM ([#100](https://github.com/noggalito/berigna/issues/100)). El README lo advierte en la instalación, y el Diagnóstico, cuando el núcleo ve un lector USB (clase de interfaz 0x0b) que PC/SC no ve, pide desconectarlo y volver a conectarlo.
 
 ### 5.6 Portapapeles entre la VM y la estación
 
