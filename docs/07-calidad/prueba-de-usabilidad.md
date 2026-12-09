@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-CAL-005 |
-| Versión | 0.3.1 |
+| Versión | 0.4.0 |
 | Estado | Borrador |
-| Fecha | 2026-11-18 |
+| Fecha | 2026-12-09 |
 | Responsable | noggalito |
 
 ## 1. Objetivo
@@ -145,6 +145,38 @@ Una fila por participante y tarea, sin datos personales:
 | Participante | Idioma | Tarea | Éxito (sí / con ayuda / no) | Tiempo | Errores | Comentarios y citas |
 | --- | --- | --- | --- | --- | --- | --- |
 | P1 | es_PE | T1 | | | | |
+
+### 8.1 Resultados de la aplicación (reporte del 2026-12-07)
+
+La prueba se hizo durante diez días con 6 participantes, todos con el castellano como lengua materna. Uno de ellos tenía más de 50 años. Se instaló berigna con el procedimiento recomendado, se aplicó el protocolo de pruebas con PIN (BRG-CAL-002), se ejecutaron las tareas T1 a T7 y todos los participantes dieron su consentimiento. El titular decidió el 2026-12-09 tomar estos datos como definitivos y no hacer más sesiones.
+
+Respuestas a las preguntas de §1:
+
+1. Qué hacer en cada pantalla: cinco participantes lo entendieron con seguridad y uno tuvo dudas menores.
+2. Niveles de firma, avisos y errores: los seis los entendieron.
+3. Confianza en el resultado: cuatro participantes confiaron en él y dos no estaban del todo seguros.
+4. Quechua: no se evaluó, porque ningún participante habla quechua.
+
+Puntuación SUS por participante, sobre 100:
+
+| P1 | P2 | P3 | P4 | P5 | P6 | Media |
+| --- | --- | --- | --- | --- | --- | --- |
+| 90 | 85 | 85 | 97,5 | 92,5 | 90 | 90 |
+
+Frente al criterio de §9:
+
+- SUS medio de al menos 68: cumplido, con 90.
+- T1, T3 y T4 sin ayuda: no se puede comprobar, porque el reporte no registra el éxito, el tiempo ni los errores de cada tarea.
+- Ningún problema de gravedad 4: no se puede comprobar, porque el reporte no clasifica los problemas por gravedad.
+- Nadie cree haber firmado cuando no firmó, ni al revés: no se puede comprobar. Aun así, dos participantes dudaron del resultado (pregunta 3).
+
+Desviaciones aceptadas por el titular (2026-12-09):
+
+- No hubo quechuahablantes (§2 pide al menos 2). La interfaz en quechua queda para la revisión por hablantes de la versión 1.1 (DP-14, BRG-UX-004).
+- No hay registro por tarea ni lista de problemas con su gravedad (§8).
+- No se indica la versión de berigna probada.
+
+Seguimiento: en la versión 1.1 se revisan los textos del resultado de la firma y de la verificación, por las dudas de dos participantes sobre si podían confiar en él.
 
 Cada problema encontrado se registra con su gravedad:
 
