@@ -346,7 +346,7 @@ class BerignaApplication(Adw.Application):
             version=__version__,
             comments=_("Sign and verify documents with your Peruvian DNIe."),
             developer_name="noggalito",
-            copyright="© 2026 noggalito",
+            copyright="© 2026 Noggalito S.A.C.S.",
             license_type=Gtk.License.GPL_3_0,
             website=WEBSITE,
             issue_url=f"{REPOSITORY}/issues",
