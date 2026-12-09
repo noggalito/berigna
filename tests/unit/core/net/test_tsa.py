@@ -13,7 +13,7 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 from pyhanko.sign.timestamps.common_utils import TimestampRequestError
 
-from berigna.core.errors import TsaError
+from berigna.core.errors import TsaAuthenticationError, TsaError
 from berigna.core.net.tsa import TsaSettings, check_token, http_timestamper, probe
 from support.net import damaged
 from support.pki import Pki, build_pki
@@ -45,6 +45,22 @@ def test_malformed_answer_is_a_tsa_error(pki: Pki) -> None:
     with local_tsa(stamper, content_type="text/html") as url, pytest.raises(TsaError) as info:
         probe(http_timestamper(TsaSettings(url, timeout=5)))
     assert info.value.code == "ERR-305"
+
+
+def test_a_tsa_with_credentials(pki: Pki) -> None:
+    """RF-062: a TSA that asks for a user name and password (Camerfirma, DP-02) stamps with
+    the right ones, and without them or with wrong ones says so before the PIN (ERR-316)."""
+    stamper, _ = make_timestamper(pki)
+    with local_tsa(stamper, credentials=("usuario", "clave")) as url:
+        probe(http_timestamper(TsaSettings(url, timeout=5, username="usuario", password="clave")))  # noqa: S106
+        for username, password in ((None, None), ("usuario", "otra")):
+            with pytest.raises(TsaAuthenticationError) as info:
+                probe(
+                    http_timestamper(
+                        TsaSettings(url, timeout=5, username=username, password=password)
+                    )
+                )
+            assert info.value.code == "ERR-316"
 
 
 def test_unreachable_tsa_is_a_tsa_error() -> None:

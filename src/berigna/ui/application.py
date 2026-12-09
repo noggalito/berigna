@@ -37,6 +37,7 @@ from berigna.core.trust import TrustStore  # noqa: E402
 from berigna.core.trust.cache import Download, TslCache, TslRefresh, refresh  # noqa: E402
 from berigna.core.trust.tsl import extend_store  # noqa: E402
 from berigna.core.verification import Verification, verify_document  # noqa: E402
+from berigna.ui.credentials import Credentials, CredentialStore, Keyring, KeyringError  # noqa: E402
 from berigna.ui.diagnostics import offer_failure_report  # noqa: E402
 from berigna.ui.i18n import _, choose_language, set_language  # noqa: E402
 from berigna.ui.preferences import PreferencesDialog  # noqa: E402
@@ -68,6 +69,7 @@ class BerignaApplication(Adw.Application):
         trust_store: Callable[[], TrustStore] | None = None,
         open_token: Callable[[], TokenSigner] | None = None,
         timestamper: Callable[[], TimeStamper | None] | None = None,
+        credentials: CredentialStore | None = None,
         tsl_cache: TslCache | None = None,
         tsl_download: Download | None = None,
         appearance_dir: Path | None = None,
@@ -92,6 +94,7 @@ class BerignaApplication(Adw.Application):
         self.preferences: PreferencesDialog | None = None
         self._open_token = open_token or _open_dnie
         self.timestamper = timestamper or self._configured_timestamper
+        self.credentials: CredentialStore = credentials or Keyring()
         self._tsl_lock = threading.Lock()  # one refresh at a time on the same cache
         self._online = online
         self._monitor: DeviceMonitor | None = None
@@ -272,12 +275,23 @@ class BerignaApplication(Adw.Application):
         return verification, store
 
     def _configured_timestamper(self) -> TimeStamper | None:
-        """The TSA of the preferences (``tsa-url``); none until one is configured (DP-02)."""
+        """The TSA of the preferences (``tsa-url``); none until one is configured (DP-02).
+        With ``tsa-auth`` set to ``basic``, the user name and password stored in the keyring
+        for that address (RF-062); without them, the TSA refuses and says so (ERR-316)."""
         if self.settings is None or not self.settings.get_string("tsa-url"):
             return None
+        url = self.settings.get_string("tsa-url")
+        found: Credentials | None = None
+        if self.settings.get_string("tsa-auth") == "basic":
+            try:
+                found = self.credentials.lookup(url)
+            except KeyringError as exc:
+                log.warning("cannot read the TSA credentials from the keyring: %s", exc)
         settings = TsaSettings(
-            self.settings.get_string("tsa-url"),
+            url,
             timeout=float(self.settings.get_uint("network-timeout")),
+            username=found.username if found else None,
+            password=found.password if found else None,
         )
         try:
             return http_timestamper(settings)

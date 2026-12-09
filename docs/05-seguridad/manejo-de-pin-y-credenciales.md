@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-SEG-002 |
-| Versión | 0.1.2 |
+| Versión | 0.2.0 |
 | Estado | Borrador |
-| Fecha | 2026-11-18 |
+| Fecha | 2026-12-09 |
 | Responsable | noggalito |
 
 ## 1. Ciclo de vida del PIN
@@ -41,7 +41,7 @@ stateDiagram-v2
 
 | Credencial | Almacenamiento | Nota |
 | --- | --- | --- |
-| Usuario y contraseña de la TSA | libsecret (Secret Service) | Nunca en GSettings |
+| Usuario y contraseña de la TSA | libsecret (Secret Service) | Nunca en GSettings. Desde el 2026-12-09 (RF-062): un elemento por dirección de la TSA (esquema `com.noggalito.Berigna.Tsa`, atributo `url`), que se busca por esa dirección, así que si cambia no se envían a otra TSA. La contraseña no se vuelve a mostrar y el campo se vacía al guardarla |
 | Certificado de cliente para la TSA | Archivo PKCS#12 protegido con una contraseña guardada en libsecret, o un *token* PKCS#11 | Opcional, solo si la TSA lo exige (DP-02) |
 | Contraseña de un PDF cifrado | Solo en memoria durante la operación | No se recuerda |
 

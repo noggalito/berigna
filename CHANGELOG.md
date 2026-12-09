@@ -4,6 +4,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido
+
+- Autoridad de sellado de tiempo con usuario y contraseña (RF-062), como las TSA comerciales acreditadas (DP-02: cada usuario configura la suya). En Preferencias → Red se elige la autenticación y se escriben el usuario y la contraseña.
+  - Se guardan en el llavero de la sesión (libsecret), nunca en GSettings, asociados a la dirección de la TSA, así que no se envían a otra.
+  - Si la TSA los rechaza, berigna lo dice antes de pedir el PIN (ERR-316).
+  - Nueva dependencia del paquete: `gir1.2-secret-1`.
+
 ## [0.3.1] - 2026-11-09
 
 ### Añadido

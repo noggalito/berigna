@@ -30,6 +30,7 @@ from berigna.core.report.explanations import explain_error  # noqa: E402
 from berigna.core.trust.cache import TslRefresh  # noqa: E402
 from berigna.core.validation.tsa import probe_trusted  # noqa: E402
 from berigna.ui import presentation  # noqa: E402
+from berigna.ui.credentials import Credentials, KeyringError  # noqa: E402
 from berigna.ui.help import HelpTopic, help_button  # noqa: E402
 from berigna.ui.i18n import _, catalogue  # noqa: E402
 from berigna.ui.signing_form import APPEARANCES, DNI_OPTIONS, LEVEL_ORDER  # noqa: E402
@@ -351,6 +352,27 @@ class PreferencesDialog(Adw.PreferencesDialog):
         self.tsa_test.connect("clicked", lambda _b: self.test_tsa())
         self.tsa_url.add_suffix(self.tsa_test)
         tsa.add(self.tsa_url)
+        # RF-062: a TSA with a user name and password (DP-02: each user brings the TSA they
+        # contracted). Both go to the keyring under the address, never to GSettings.
+        self.tsa_auth = self._combo(
+            _("Authentication"),
+            "tsa-auth",
+            [("none", _("None")), ("basic", _("User Name and Password"))],
+        )
+        self.tsa_user = Adw.EntryRow(title=_("User Name"), use_markup=False)
+        self.tsa_password = Adw.PasswordEntryRow(title=_("Password"), show_apply_button=True)
+        self.tsa_password.connect("apply", lambda _r: self.save_tsa_credentials())
+        self.tsa_forget = Gtk.Button(
+            icon_name="user-trash-symbolic",
+            tooltip_text=_("Forget the User Name and Password"),
+            valign=Gtk.Align.CENTER,
+        )
+        self.tsa_forget.connect("clicked", lambda _b: self.forget_tsa_credentials())
+        self.tsa_password.add_suffix(self.tsa_forget)
+        self.tsa_auth.connect("notify::selected", lambda *_a: self._show_tsa_auth())
+        for row in (self.tsa_auth, self.tsa_user, self.tsa_password):
+            tsa.add(row)
+        self._show_tsa_auth()
         page.add(tsa)
 
         connection = Adw.PreferencesGroup(title=_("Connection"))
@@ -385,6 +407,65 @@ class PreferencesDialog(Adw.PreferencesDialog):
             self.toast(_("The address must start with http:// or https://."))
             return
         self._settings.set_string("tsa-url", url)
+        self.tsa_user.set_text("")  # the credentials belong to an address: those of the new one
+        self._show_tsa_auth()
+
+    def _show_tsa_auth(self) -> None:
+        """The user name and password only with that authentication; the user name stored
+        for the address, if any, is shown (never the password)."""
+        basic = self._settings.get_string("tsa-auth") == "basic"
+        self.tsa_user.set_visible(basic)
+        self.tsa_password.set_visible(basic)
+        url = self._settings.get_string("tsa-url")
+        if basic and url and not self.tsa_user.get_text():
+            try:
+                found = self._app.credentials.lookup(url)
+            except KeyringError:
+                found = None  # said when saving, which is when it matters
+            if found is not None:
+                self.tsa_user.set_text(found.username)
+
+    def save_tsa_credentials(self) -> None:
+        """Store the user name and password for the configured address (RF-062)."""
+        url = self._settings.get_string("tsa-url")
+        username = self.tsa_user.get_text().strip()
+        password = self.tsa_password.get_text()
+        if not url:
+            self.toast(_("Enter the address of the timestamping authority first."))
+            return
+        if not username or not password:
+            self.toast(_("Enter the user name and the password."))
+            return
+        try:
+            self._app.credentials.store(url, Credentials(username, password))
+        except KeyringError:
+            self.toast(
+                _(
+                    "The user name and password cannot be saved: the keyring of the session "
+                    "is not available."
+                )
+            )
+            return
+        finally:
+            self.tsa_password.set_text("")  # the password does not stay in the form
+        self.toast(_("The user name and password were saved in the keyring of the session."))
+
+    def forget_tsa_credentials(self) -> None:
+        url = self._settings.get_string("tsa-url")
+        try:
+            if url:
+                self._app.credentials.clear(url)
+        except KeyringError:
+            self.toast(
+                _(
+                    "The user name and password cannot be removed: the keyring of the session "
+                    "is not available."
+                )
+            )
+            return
+        self.tsa_user.set_text("")
+        self.tsa_password.set_text("")
+        self.toast(_("The user name and password were removed from the keyring."))
 
     def test_tsa(self) -> None:
         """Ask the configured TSA for a time-stamp (RF-062, "Test")."""

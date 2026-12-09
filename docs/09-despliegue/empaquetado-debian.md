@@ -3,16 +3,16 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-DSP-001 |
-| Versión | 0.10.1 |
+| Versión | 0.10.2 |
 | Estado | Borrador |
-| Fecha | 2026-11-18 |
+| Fecha | 2026-12-09 |
 | Responsable | noggalito |
 
 ## 1. Paquetes binarios
 
 | Paquete | Contenido | Depends | Recommends |
 | --- | --- | --- | --- |
-| `berigna` | Aplicación, recursos, almacén de confianza, traducciones, manual | `python3 (>= 3.12)`, `python3-gi`, `python3-gi-cairo`, `gir1.2-gtk-4.0`, `gir1.2-adw-1`, `gir1.2-poppler-0.18`, `python3-pyhanko (>= 0.25.1), python3-pyhanko (<< 0.25.2~)` (\*), `python3-pyhanko-certvalidator (>= 0.26.3), (<< 0.27~)`, `python3-pyscard (>= 2.2)`, `python3-cryptography (>= 42)`, `python3-asn1crypto (>= 1.5), (<< 2~)`, `python3-lxml (>= 5)`, `python3-signxml (>= 4.0), (<< 5~)`, `python3-requests (>= 2.31)`, `python3-pil (>= 10)`, `python3-reportlab (>= 4)`, `fonts-dejavu-core`, `pcscd` | `berigna-nautilus`, `libccid`, `opensc-pkcs11` (*backend* PKCS#11, ADR-0012) |
+| `berigna` | Aplicación, recursos, almacén de confianza, traducciones, manual | `python3 (>= 3.12)`, `python3-gi`, `python3-gi-cairo`, `gir1.2-gtk-4.0`, `gir1.2-adw-1`, `gir1.2-poppler-0.18`, `gir1.2-secret-1`, `python3-pyhanko (>= 0.25.1), python3-pyhanko (<< 0.25.2~)` (\*), `python3-pyhanko-certvalidator (>= 0.26.3), (<< 0.27~)`, `python3-pyscard (>= 2.2)`, `python3-cryptography (>= 42)`, `python3-asn1crypto (>= 1.5), (<< 2~)`, `python3-lxml (>= 5)`, `python3-signxml (>= 4.0), (<< 5~)`, `python3-requests (>= 2.31)`, `python3-pil (>= 10)`, `python3-reportlab (>= 4)`, `fonts-dejavu-core`, `pcscd` | `berigna-nautilus`, `libccid`, `opensc-pkcs11` (*backend* PKCS#11, ADR-0012) |
 | `berigna-nautilus` | Extensión de Nautilus | `berigna (= ${binary:Version})`, `python3-nautilus` | — |
 | `python3-pyhanko` (\*) | pyHanko 0.25.1 | Las dependencias oficiales de Debian 13 (SPK-05) | — |
 
