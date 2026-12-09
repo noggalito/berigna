@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-UX-001 |
-| Versión | 0.8.1 |
+| Versión | 0.8.2 |
 | Estado | Borrador (bocetos de baja fidelidad) |
-| Fecha | 2026-11-18 |
+| Fecha | 2026-12-09 |
 | Responsable | noggalito |
 
 ## 1. Principios de UX
@@ -227,7 +227,7 @@ Implementados en la Fase 3, incremento 6. Historial (RF-082; menú principal →
 
 - [x] ~~Prototipo de alta fidelidad (Figma o Penpot) de las cinco vistas.~~ Descartado (2026-10-29): la interfaz ya está implementada; la aplicación real sustituye al prototipo.
 - [x] Icono de la aplicación según la guía de iconos de GNOME (BRG-UX-002 §2).
-- [ ] Prueba de usabilidad (RNF-USA-06) en la Fase 3.
+- [x] Prueba de usabilidad (RNF-USA-06) en la Fase 3: 6 participantes, SUS medio de 90 (BRG-CAL-005 §8.1, 2026-12-07).
 - [x] Microcopia completa de errores (catálogo `ERR-xxx`, con su mensaje, su causa y la acción sugerida) en es_PE y en quechua (`core.report.explanations`; una prueba exige un mensaje por código y los catálogos completos).
 - [x] Aviso de traducción sin revisar en la ventana principal, en el informe PDF en quechua y "Leer en español" en el diálogo del PIN y en el resultado de la verificación (§4.2).
 - [x] Glosario terminológico para traductores: el del quechua es BRG-UX-003; el del inglés se hace con la traducción de la versión 1.1.
