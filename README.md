@@ -19,7 +19,7 @@ Aplicación de escritorio para GNU/Linux (Debian) que permite firmar digitalment
 | Distribución | Paquete `.deb` en un repositorio propio y en el archivo oficial de Debian (desde la v1.0); Flatpak en la 1.1 |
 | Idiomas | Español del Perú (es_PE) y quechua sureño, ambos completos; inglés (en_US) en la versión 1.1 |
 | Licencia | GPL-3.0-or-later, con un permiso adicional para tiendas de aplicaciones |
-| Titular | noggalito (persona jurídica) |
+| Titular | noggalito (Noggalito S.A.C.S., RUC 20616795105) |
 | Sitio y contacto | <https://berigna.noggalito.com> · `berigna@noggalito.com` |
 
 ## Instalación (Debian 13 y Ubuntu 26.04)
