@@ -3,7 +3,7 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-GEN-000 |
-| Versión | 0.23.2 |
+| Versión | 0.23.3 |
 | Estado | Borrador |
 | Fecha | 2026-12-09 |
 | Responsable | noggalito |
@@ -109,7 +109,7 @@ Algunos documentos públicos citan identificadores cuyo detalle está en la docu
 
 ## 7. Estado de implementación (2026-12-09)
 
-Fases 0, 1 y 2 cerradas. Fase 4: cerrada el 2026-11-04. Fase 3: cerrada el 2026-12-09, con los incrementos 1 a 7 hechos y la prueba de usabilidad hecha con 6 personas, con un SUS medio de 90 (BRG-CAL-005 §8.1). La autenticación con la TSA en Preferencias (RF-062) se hará para la v1.0. Fase 5 (escritorio y empaquetado): cerrada el 2026-11-09. Incrementos 1 a 4 (metainfo de AppStream y entrada de escritorio; paquete `python3-pyhanko`; paquete `berigna`; extensión de Nautilus) e incremento 5 (repositorio APT de noggalito en `https://noggalito.com/apps/deb/`, DP-24, publicado el 2026-11-08). El incremento 6, la VM del criterio de salida desde el repositorio, se cumplió el 2026-11-09 en una Debian 13 limpia —instalación como usuario nuevo, Nautilus, firma con el DNIe real verificada en berigna y en Firma Perú, y piuparts PASS con los tres paquetes— y en Ubuntu 26.04.1 —instalación, interfaz y Nautilus; la firma con el lector queda pendiente del passthrough USB de QEMU—. Evidencia y hallazgos: BRG-CAL-007.
+Fases 0, 1 y 2 cerradas. Fase 4: cerrada el 2026-11-04. Fase 3: cerrada el 2026-12-09, con los incrementos 1 a 7 hechos y la prueba de usabilidad hecha con 6 personas, con un SUS medio de 90 (BRG-CAL-005 §8.1). La autenticación con la TSA en Preferencias (RF-062) se hará para la v1.0. Fase 5 (escritorio y empaquetado): cerrada el 2026-11-09. Incrementos 1 a 4 (metainfo de AppStream y entrada de escritorio; paquete `python3-pyhanko`; paquete `berigna`; extensión de Nautilus) e incremento 5 (repositorio APT de noggalito en `https://noggalito.com/apps/deb/`, DP-24, publicado el 2026-11-08). El incremento 6, la VM del criterio de salida desde el repositorio, se cumplió el 2026-11-09 en una Debian 13 limpia —instalación como usuario nuevo, Nautilus, firma con el DNIe real verificada en berigna y en Firma Perú, y piuparts PASS con los tres paquetes— y en Ubuntu 26.04.1 —instalación, interfaz y Nautilus; la firma con el lector, que quedaba pendiente del passthrough USB de QEMU, se cumplió el 2026-12-09 con la redirección USB de SPICE—. Evidencia y hallazgos: BRG-CAL-007.
 
 Fase 4 (CAdES y XAdES), iniciada el 2026-10-29 y cerrada el 2026-11-04, en ocho incrementos:
 
