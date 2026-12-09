@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-REQ-001 |
-| Versión | 0.5.2 |
+| Versión | 0.6.0 |
 | Estado | Borrador |
-| Fecha | 2026-11-18 |
+| Fecha | 2026-12-09 |
 | Responsable | noggalito |
 
 Prioridades según MoSCoW (ver convenciones). Cada requisito tiene criterios de aceptación verificables. La columna CU indica los casos de uso relacionados.
@@ -237,6 +237,11 @@ Prioridades según MoSCoW (ver convenciones). Cada requisito tiene criterios de 
 ### RF-062: Configuración de la TSA
 
 - Prioridad: Debe. Descripción: URL, autenticación opcional (usuario y contraseña, o certificado de cliente), algoritmo de *hash* y tiempo de espera. Incluye un botón "Probar", que comprueba que la TSA responde con un sello válido y que es de confianza, igual que la firma antes del PIN (R-DES-20, ERR-314).
+- Estado (2026-12-09): autenticación con usuario y contraseña implementada.
+  - Preferencias → Red tiene "Autenticación" (Ninguna, o Usuario y contraseña).
+  - El usuario y la contraseña se guardan en el llavero de la sesión, asociados a la dirección de la TSA. Si la dirección cambia, no se envían a la nueva.
+  - Si la TSA los rechaza, berigna lo dice antes de pedir el PIN (ERR-316).
+  - El certificado de cliente todavía no se ofrece en la interfaz: ninguna de las TSA consultadas lo pide (DP-02).
 
 ### RF-063: OCSP y CRL
 

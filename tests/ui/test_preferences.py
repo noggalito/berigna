@@ -13,8 +13,10 @@ from berigna.core.trust import TrustStore
 from berigna.core.trust.cache import TslCache
 from berigna.core.trust.tsl import TrustedList, load_tsl
 from berigna.ui.application import BerignaApplication
+from berigna.ui.credentials import Credentials
 from berigna.ui.preferences import PreferencesDialog
 from conftest import FakeReaders, drive, wait_until
+from support.credentials import MemoryCredentials
 from support.pki import Pki
 from support.tsa import make_timestamper, unknown_timestamper
 from support.tsl import Service, TslContent, TslPki, build_tsl, build_tsl_pki
@@ -266,3 +268,69 @@ def test_without_a_trusted_list(
 def test_default_cache_lives_in_the_user_data_folder() -> None:
     app = BerignaApplication(unique=False)
     assert app.tsl_cache().directory.parts[-2:] == ("berigna", "tsl")
+
+
+def test_tsa_credentials(readers: FakeReaders, pki: Pki) -> None:
+    """RF-062: the user name and password go to the keyring under the address of the TSA,
+    never to GSettings; the TSA of the preferences sends them, and only to that address."""
+    credentials = MemoryCredentials()
+    app = BerignaApplication(
+        status_source=lambda: readers,
+        trust_store=lambda: pki.store,
+        credentials=credentials,
+        online=False,
+        unique=False,
+    )
+    toasts: list[str] = []
+    tsa, other = "https://tsa.example/tsp", "https://otra.example/tsp"
+
+    def script(app: BerignaApplication) -> Generator[None, None, None]:
+        dialog = yield from _open(app)
+        dialog.toast = toasts.append  # type: ignore[method-assign]
+        settings = app.settings
+        assert settings is not None
+        assert not dialog.tsa_user.get_visible()  # no authentication by default
+        dialog.save_tsa_credentials()  # no address yet
+        dialog.tsa_url.set_text(tsa)
+        dialog.tsa_url.emit("apply")
+        dialog.tsa_auth.set_selected(1)
+        assert settings.get_string("tsa-auth") == "basic"
+        assert dialog.tsa_user.get_visible()
+        assert dialog.tsa_password.get_visible()
+        dialog.tsa_user.set_text("usuario")
+        dialog.tsa_password.emit("apply")  # without the password
+        dialog.tsa_password.set_text("clave")
+        dialog.tsa_password.emit("apply")
+        assert credentials.items == {tsa: Credentials("usuario", "clave")}
+        assert dialog.tsa_password.get_text() == ""  # it does not stay in the form
+        assert app.timestamper().auth == ("usuario", "clave")  # type: ignore[union-attr]
+        # Another address: its own credentials (none), never those of the first one.
+        dialog.tsa_url.set_text(other)
+        dialog.tsa_url.emit("apply")
+        assert dialog.tsa_user.get_text() == ""
+        assert app.timestamper().auth is None  # type: ignore[union-attr]
+        dialog.tsa_url.set_text(tsa)
+        dialog.tsa_url.emit("apply")
+        assert dialog.tsa_user.get_text() == "usuario"  # the user name, never the password
+        dialog.forget_tsa_credentials()
+        assert credentials.items == {}
+        # A keyring that cannot be used: said when saving; the TSA gets no credentials.
+        credentials.fail = True
+        dialog.tsa_user.set_text("usuario")
+        dialog.tsa_password.set_text("clave")
+        dialog.tsa_password.emit("apply")
+        assert app.timestamper().auth is None  # type: ignore[union-attr]
+        dialog.tsa_auth.set_selected(0)
+        assert not dialog.tsa_user.get_visible()
+        for key in ("tsa-url", "tsa-auth"):
+            settings.reset(key)
+
+    drive(app, script)
+    assert toasts == [
+        "Primero escribe la dirección de la autoridad de sellado de tiempo.",
+        "Escribe el usuario y la contraseña.",
+        "Se guardaron el usuario y la contraseña en el llavero de la sesión.",
+        "Se borraron el usuario y la contraseña del llavero.",
+        "No se pueden guardar el usuario y la contraseña: el llavero de la sesión no está "
+        "disponible.",
+    ]

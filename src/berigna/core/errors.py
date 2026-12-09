@@ -216,6 +216,13 @@ class TsaError(SigningError):
     code = "ERR-305"
 
 
+class TsaAuthenticationError(TsaError):
+    """The TSA refused the user name and password of the preferences (HTTP 401 or 403), or
+    asked for them when none are configured (RF-062). Checked before the PIN."""
+
+    code = "ERR-316"
+
+
 class LevelNotAvailableError(SigningError):
     """The requested signature level cannot be produced (no TSA, or revocation not checked)."""
 

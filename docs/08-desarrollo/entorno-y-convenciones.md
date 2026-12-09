@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-DES-001 |
-| Versión | 0.11.8 |
+| Versión | 0.11.9 |
 | Estado | Borrador |
-| Fecha | 2026-11-18 |
+| Fecha | 2026-12-09 |
 | Responsable | noggalito |
 
 ## 1. Estructura del repositorio
@@ -87,7 +87,7 @@ Lista preliminar; SPK-05 la confirma:
 ```bash
 sudo apt install \
   python3 python3-gi python3-gi-cairo gir1.2-gtk-4.0 gir1.2-adw-1 \
-  gir1.2-poppler-0.18 blueprint-compiler meson ninja-build gettext itstool \
+  gir1.2-poppler-0.18 gir1.2-secret-1 blueprint-compiler meson ninja-build gettext itstool \
   locales \
   desktop-file-utils appstream \
   pcscd libccid pcsc-tools opensc softhsm2 \
@@ -114,7 +114,7 @@ python3 -m venv --system-site-packages .venv
 
 pyscard no tiene un *wheel* para Python 3.13 en PyPI y compilarlo requiere `libpcsclite-dev` y `swig`. Se usa `python3-pyscard` de Debian (`sudo apt install python3-pyscard`), que el entorno virtual ve gracias a `--system-site-packages`.
 
-La interfaz necesita además `meson ninja-build blueprint-compiler libglib2.0-bin libglib2.0-dev-bin gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-poppler-0.18 python3-gi` y, para sus pruebas sin escritorio, `xvfb`. Para lanzarla desde el árbol de trabajo: `scripts/ejecutar.sh [archivo.pdf]`, que compila las vistas en `build/meson` y guarda las preferencias en dconf como el programa instalado. Al añadir un archivo al paquete `berigna` hay que reconfigurar Meson (`meson setup --reconfigure build/meson`), porque la lista se lee al configurar.
+La interfaz necesita además `meson ninja-build blueprint-compiler libglib2.0-bin libglib2.0-dev-bin gir1.2-gtk-4.0 gir1.2-adw-1 gir1.2-poppler-0.18 gir1.2-secret-1 python3-gi` y, para sus pruebas sin escritorio, `xvfb`. Para lanzarla desde el árbol de trabajo: `scripts/ejecutar.sh [archivo.pdf]`, que compila las vistas en `build/meson` y guarda las preferencias en dconf como el programa instalado. Al añadir un archivo al paquete `berigna` hay que reconfigurar Meson (`meson setup --reconfigure build/meson`), porque la lista se lee al configurar.
 
 Comprobaciones antes de cada commit:
 

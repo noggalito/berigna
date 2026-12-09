@@ -37,6 +37,7 @@ SYSTEM = (
     "gir1.2-gtk-4.0",
     "gir1.2-adw-1",
     "gir1.2-poppler-0.18",
+    "gir1.2-secret-1",
     "fonts-dejavu-core",
     "pcscd",
     "libccid",

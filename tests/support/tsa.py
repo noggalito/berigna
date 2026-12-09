@@ -2,6 +2,7 @@
 # SPDX-FileCopyrightText: 2026 noggalito
 """Test time-stamping units: in memory, failing on demand, and over HTTP on localhost."""
 
+import base64
 import threading
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
@@ -70,16 +71,27 @@ def local_tsa(
     *,
     content_type: str = "application/timestamp-reply",
     answer: Callable[[int, bytes], bytes] | None = None,
+    credentials: tuple[str, str] | None = None,
 ) -> Iterator[str]:
     """Serve ``stamper`` over HTTP on 127.0.0.1 (RFC 3161 §3.4); yields the URL.
 
     ``answer`` receives the number of the request (from 1) and the DER of the answer, and
-    returns what is sent instead: the damaged answers of R-DES-07."""
+    returns what is sent instead: the damaged answers of R-DES-07. With ``credentials``, a
+    request without that user name and password gets HTTP 401, as a commercial TSA answers
+    (RF-062)."""
     requests_seen = [0]
 
     class Handler(BaseHTTPRequestHandler):
         def do_POST(self) -> None:
             body = self.rfile.read(int(self.headers["Content-Length"]))
+            if credentials is not None:
+                expected = base64.b64encode(":".join(credentials).encode()).decode()
+                if self.headers.get("Authorization") != f"Basic {expected}":
+                    self.send_response(401)
+                    self.send_header("WWW-Authenticate", 'Basic realm="tsa"')
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return
             sent = stamper.request_tsa_response(tsp.TimeStampReq.load(body)).dump()
             requests_seen[0] += 1
             if answer is not None:
