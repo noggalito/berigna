@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-CAL-006 |
-| Versión | 0.8.2 |
+| Versión | 0.9.0 |
 | Estado | En curso |
-| Fecha | 2026-11-18 |
+| Fecha | 2026-12-10 |
 | Responsable | noggalito |
 
 ## 1. Objetivo
@@ -203,8 +203,24 @@ Conclusiones:
 - El validador web de Firma Perú solo acepta firmas separadas `*.p7s`: con una `.xsig` o una `.p7m` dice "sin firma embebida" y pide una `.p7s`. Al validar contra una firma que no es la del archivo da HASH_FAILURE, que es lo correcto.
 - La `.p7m` es un CMS *signed-data* DER estándar con el contenido incrustado. `openssl cms -verify` también la verifica y extrae el original. El mismo archivo, sin tocar un byte y con la extensión cambiada a `.p7s`, es válido en Firma Perú subiendo antes el original: solo falla la extensión. Decisión del titular (2026-11-03): berigna mantiene la extensión estándar `.p7m` y avisa de la diferencia al elegir esa variante, igual que con la `.xsig` (BRG-UX-001 §3.2).
 - Contraste con el firmador de Firma Perú: su CAdES *enveloping* lleva el contenido dentro, pero el firmador la nombra `.p7s`, y su validador web la da por válida solo si se sube antes el original, como una separada. En el ecosistema de Firma Perú toda CAdES se llama `.p7s` y se valida con el original; la extensión `.p7m` no se reconoce. berigna verifica esa firma del firmador de Firma Perú: reconoce por el contenido que es envuelta, no pide el original, da TOTAL-PASSED en línea y extrae el contenido idéntico.
-- Por encima de B-B hace falta una TSA (DP-02). Con el DNIe real la matriz queda en B-B; de B-T a B-LTA está validada con tarjeta simulada y TSA de pruebas (§3.9). Cuando haya una TSA acreditada, se repetirá con el mismo *script* (`--nivel`, `--tsa`).
+- Por encima de B-B hace falta una TSA (DP-02). Con el DNIe real la matriz queda en B-B; de B-T a B-LTA está validada con tarjeta simulada y TSA de pruebas (§3.9). Con una TSA comercial se hizo desde la interfaz el 2026-12-10 (§3.11).
+
+### 3.11 B-LTA con el DNIe real y una TSA comercial (2026-12-10)
+
+Con la TSA de GIRASOL (bolsa de sellos de DP-02) y su usuario y contraseña en el llavero (RF-062), el titular firmó desde la interfaz, con su DNIe v2 real, un archivo de texto en CAdES separada (`.p7s`) y un XML en XAdES separada (`.xsig`), las dos en B-LTA. Como en §3.10, las firmas llevan datos personales y quedan en la documentación interna.
+
+| Variante | DSS 6.2 (anclas de la TSL de INDECOPI, revocación en línea) | berigna (en línea, con la TSL de INDECOPI) |
+| --- | --- | --- |
+| CAdES separada (`.p7s`) | CAdES-BASELINE-LTA, TOTAL_PASSED | TOTAL-PASSED; sello de firma y sello de archivo TOTAL-PASSED |
+| XAdES separada (`.xsig`) | XAdES-BASELINE-LTA, TOTAL_PASSED | TOTAL-PASSED; sello de firma y sello de archivo TOTAL-PASSED |
+
+Conclusiones:
+
+- Con una TSA real, CAdES y XAdES llegan a B-LTA con el DNIe real y las dos firmas son válidas en DSS 6.2 y en berigna. B-LTA contiene los sellos y los datos de validación de B-T y B-LT, que quedan comprobados con ella.
+- El certificado de la TSA (FirmEasy TSU, bajo FirmEasy RootCA) solo se reconoce con la TSL de INDECOPI cargada, como hace la interfaz (ADR-0022). Solo con las anclas que trae el paquete, berigna da INDETERMINATE/NO_CERTIFICATE_CHAIN_FOUND, que es lo correcto sin la TSL.
+- Sin la TSL, la consulta en línea hace fallar a pyhanko-certvalidator con `TypeError: unhashable type: 'Name'`, al buscar el emisor de una CRL de la TSA. berigna lo trata como un fallo de los datos de la red y repite la validación sin ellos (R-DES-07), así que el resultado sigue siendo INDETERMINATE y nunca un falso válido.
 
 ## 4. Pendiente
 
-- La matriz con el DNIe real de B-T a B-LTA, cuando haya una TSA acreditada (DP-02): `tests/hil/firmar_matriz_con_pin.py --nivel B-LTA --tsa URL`.
+- La CAdES B-LTA de §3.11 en el validador web de Firma Perú; la XAdES separada no se puede subir allí (§3.10).
+- La XAdES envuelta o envolvente en B-LTA con el DNIe real, que Firma Perú sí admite.
