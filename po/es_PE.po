@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berigna\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 12:38-0500\n"
+"POT-Creation-Date: 2026-12-10 18:25-0500\n"
 "PO-Revision-Date: 2026-10-27 23:38-0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -475,13 +475,13 @@ msgid "Signature verification report"
 msgstr "Informe de verificación de firmas"
 
 #: src/berigna/core/report/messages.py:152
-#: src/berigna/core/report/messages.py:286
-#: src/berigna/core/report/messages.py:305
+#: src/berigna/core/report/messages.py:287
+#: src/berigna/core/report/messages.py:306
 msgid "File"
 msgstr "Archivo"
 
 #: src/berigna/core/report/messages.py:153
-#: src/berigna/core/report/messages.py:306
+#: src/berigna/core/report/messages.py:307
 msgid "SHA-256 of the file"
 msgstr "SHA-256 del archivo"
 
@@ -526,14 +526,14 @@ msgid "Archive time-stamps"
 msgstr "Sellos de archivo"
 
 #: src/berigna/core/report/messages.py:163
-#: src/berigna/core/report/messages.py:289
-#: src/berigna/core/report/messages.py:307 src/berigna/ui/verification.py:311
+#: src/berigna/core/report/messages.py:290
+#: src/berigna/core/report/messages.py:308 src/berigna/ui/verification.py:315
 msgid "Signed file"
 msgstr "Archivo firmado"
 
 #: src/berigna/core/report/messages.py:164
-#: src/berigna/core/report/messages.py:288
-#: src/berigna/core/report/messages.py:312
+#: src/berigna/core/report/messages.py:289
+#: src/berigna/core/report/messages.py:313
 msgid "Result"
 msgstr "Resultado"
 
@@ -542,7 +542,7 @@ msgid "ETSI EN 319 102-1 code"
 msgstr "Código ETSI EN 319 102-1"
 
 #: src/berigna/core/report/messages.py:166
-#: src/berigna/core/report/messages.py:310
+#: src/berigna/core/report/messages.py:311
 msgid "Signer"
 msgstr "Firmante"
 
@@ -581,7 +581,7 @@ msgid "{date} at {hour}h{minute} {zone}"
 msgstr "{date} a las {hour}h{minute} {zone}"
 
 #: src/berigna/core/report/messages.py:176 src/berigna/ui/presentation.py:415
-#: src/berigna/ui/verification.py:277
+#: src/berigna/ui/verification.py:281
 msgid "Document time-stamps"
 msgstr "Sellos de tiempo de documento"
 
@@ -849,7 +849,15 @@ msgstr ""
 "es para sellos de tiempo, venció o fue revocado. Revisa la TSA en "
 "Preferencias o firma sin sello de tiempo (B-B)."
 
-#: src/berigna/core/report/messages.py:276
+#: src/berigna/core/report/messages.py:275
+#, python-brace-format
+msgid ""
+"This file is too large for berigna (more than {limit}). Use a smaller file."
+msgstr ""
+"Este archivo es demasiado grande para berigna (más de {limit}). Abre uno más "
+"pequeño."
+
+#: src/berigna/core/report/messages.py:277
 msgid ""
 "The author certified this document so that it cannot be changed: it does not "
 "accept more signatures."
@@ -857,77 +865,77 @@ msgstr ""
 "El autor certificó este documento para que no se pueda modificar: no admite "
 "más firmas."
 
-#: src/berigna/core/report/messages.py:279
+#: src/berigna/core/report/messages.py:280
 msgid "The document could not be verified."
 msgstr "No se pudo verificar el documento."
 
-#: src/berigna/core/report/messages.py:280
+#: src/berigna/core/report/messages.py:281
 msgid "The file is not a document that berigna can read, or it is damaged."
 msgstr "El archivo no es un documento que berigna pueda leer, o está dañado."
 
-#: src/berigna/core/report/messages.py:281
+#: src/berigna/core/report/messages.py:282
 msgid "The signature cannot be read, or it is not a CAdES or XAdES signature."
 msgstr "La firma no se puede leer, o no es una firma CAdES ni XAdES."
 
-#: src/berigna/core/report/messages.py:287
+#: src/berigna/core/report/messages.py:288
 msgid "Folder"
 msgstr "Carpeta"
 
-#: src/berigna/core/report/messages.py:290
-#: src/berigna/core/report/messages.py:309 src/berigna/ui/presentation.py:503
+#: src/berigna/core/report/messages.py:291
+#: src/berigna/core/report/messages.py:310 src/berigna/ui/presentation.py:503
 msgid "Level"
 msgstr "Nivel"
 
-#: src/berigna/core/report/messages.py:291
-#: src/berigna/core/report/messages.py:308
+#: src/berigna/core/report/messages.py:292
+#: src/berigna/core/report/messages.py:309
 msgid "SHA-256 of the signed file"
 msgstr "SHA-256 del archivo firmado"
 
-#: src/berigna/core/report/messages.py:292
+#: src/berigna/core/report/messages.py:293
 msgid "Code"
 msgstr "Código"
 
-#: src/berigna/core/report/messages.py:293
+#: src/berigna/core/report/messages.py:294
 msgid "Explanation"
 msgstr "Explicación"
 
-#: src/berigna/core/report/messages.py:296
+#: src/berigna/core/report/messages.py:297
 msgid "Signed"
 msgstr "Firmado"
 
-#: src/berigna/core/report/messages.py:297
+#: src/berigna/core/report/messages.py:298
 msgid "Not signed"
 msgstr "No firmado"
 
-#: src/berigna/core/report/messages.py:298
+#: src/berigna/core/report/messages.py:299
 msgid "Skipped"
 msgstr "Omitido"
 
-#: src/berigna/core/report/messages.py:303
+#: src/berigna/core/report/messages.py:304
 msgid "Date (UTC)"
 msgstr "Fecha (UTC)"
 
-#: src/berigna/core/report/messages.py:304
+#: src/berigna/core/report/messages.py:305
 msgid "Operation"
 msgstr "Operación"
 
-#: src/berigna/core/report/messages.py:311
+#: src/berigna/core/report/messages.py:312
 msgid "Certificate serial number"
 msgstr "Número de serie del certificado"
 
-#: src/berigna/core/report/messages.py:313
+#: src/berigna/core/report/messages.py:314
 msgid "Detail"
 msgstr "Detalle"
 
-#: src/berigna/core/report/messages.py:316
+#: src/berigna/core/report/messages.py:317
 msgid "Signature"
 msgstr "Firma"
 
-#: src/berigna/core/report/messages.py:317
+#: src/berigna/core/report/messages.py:318
 msgid "Signature in a batch"
 msgstr "Firma en un lote"
 
-#: src/berigna/core/report/messages.py:318
+#: src/berigna/core/report/messages.py:319
 msgid "Verification"
 msgstr "Verificación"
 
@@ -952,7 +960,7 @@ msgid "Other Files"
 msgstr "Otros archivos"
 
 #: src/berigna/ui/batch.py:142 src/berigna/ui/pin_dialog.py:105
-#: src/berigna/ui/signing.py:220 src/berigna/ui/verification.py:89
+#: src/berigna/ui/signing.py:220 src/berigna/ui/verification.py:93
 msgid "_Sign"
 msgstr "_Firmar"
 
@@ -1056,7 +1064,7 @@ msgstr "Mostrar en la _carpeta"
 msgid "Sign _Other Documents"
 msgstr "Firmar _otros documentos"
 
-#: src/berigna/ui/batch.py:494 src/berigna/ui/verification.py:86
+#: src/berigna/ui/batch.py:494 src/berigna/ui/verification.py:90
 msgid "Export Report"
 msgstr "Exportar el informe"
 
@@ -1358,7 +1366,7 @@ msgstr "Cargada"
 msgid "No image"
 msgstr "Sin imagen"
 
-#: src/berigna/ui/preferences.py:311 src/berigna/ui/verification.py:427
+#: src/berigna/ui/preferences.py:311 src/berigna/ui/verification.py:431
 #, python-brace-format
 msgid "{name} could not be saved."
 msgstr "No se pudo guardar {name}."
@@ -2186,69 +2194,69 @@ msgstr "Solo se muestra el comienzo del archivo ({size})."
 msgid "Content of the file"
 msgstr "Contenido del archivo"
 
-#: src/berigna/ui/verification.py:54
+#: src/berigna/ui/verification.py:58
 #, python-brace-format
 msgid "{stem} - verification report.pdf"
 msgstr "{stem} - informe de verificación.pdf"
 
-#: src/berigna/ui/verification.py:55
+#: src/berigna/ui/verification.py:59
 #, python-brace-format
 msgid "{stem} - verification report (Quechua).pdf"
 msgstr "{stem} - informe de verificación (quechua).pdf"
 
-#: src/berigna/ui/verification.py:56
+#: src/berigna/ui/verification.py:60
 #, python-brace-format
 msgid "{stem} - verification report.json"
 msgstr "{stem} - informe de verificación.json"
 
-#: src/berigna/ui/verification.py:58
+#: src/berigna/ui/verification.py:62
 #, python-brace-format
 msgid "{stem} - signed version {number}.pdf"
 msgstr "{stem} - versión firmada {number}.pdf"
 
-#: src/berigna/ui/verification.py:82
+#: src/berigna/ui/verification.py:86
 msgid "PDF Report in Spanish"
 msgstr "Informe PDF en español"
 
-#: src/berigna/ui/verification.py:83
+#: src/berigna/ui/verification.py:87
 msgid "PDF Report in Quechua"
 msgstr "Informe PDF en quechua"
 
-#: src/berigna/ui/verification.py:84
+#: src/berigna/ui/verification.py:88
 msgid "JSON Report"
 msgstr "Informe JSON"
 
-#: src/berigna/ui/verification.py:86
+#: src/berigna/ui/verification.py:90
 msgid "Export"
 msgstr "Exportar"
 
-#: src/berigna/ui/verification.py:92
+#: src/berigna/ui/verification.py:96
 msgid "Add your signature to this document"
 msgstr "Añadir tu firma a este documento"
 
-#: src/berigna/ui/verification.py:99
+#: src/berigna/ui/verification.py:103
 msgid "Verify Again"
 msgstr "Verificar de nuevo"
 
-#: src/berigna/ui/verification.py:106
+#: src/berigna/ui/verification.py:110
 msgid "Verifying signatures…"
 msgstr "Verificando las firmas…"
 
-#: src/berigna/ui/verification.py:107
+#: src/berigna/ui/verification.py:111
 msgid "Checking the certificates may take a few seconds."
 msgstr "La comprobación de los certificados puede tardar unos segundos."
 
-#: src/berigna/ui/verification.py:159 src/berigna/ui/window.py:112
-#: src/berigna/ui/window.py:233
+#: src/berigna/ui/verification.py:163 src/berigna/ui/window.py:116
+#: src/berigna/ui/window.py:237
 #, python-brace-format
 msgid "{name} could not be opened."
 msgstr "No se pudo abrir {name}."
 
-#: src/berigna/ui/verification.py:177
+#: src/berigna/ui/verification.py:181
 msgid "Choose the signed file"
 msgstr "Elige el archivo firmado"
 
-#: src/berigna/ui/verification.py:179
+#: src/berigna/ui/verification.py:183
 #, python-brace-format
 msgid ""
 "{name} is a detached signature: the file it signs is not next to it with the "
@@ -2257,43 +2265,43 @@ msgstr ""
 "{name} es una firma separada: el archivo que firma no está a su lado con el "
 "mismo nombre. Elige ese archivo para verificar la firma."
 
-#: src/berigna/ui/verification.py:184
+#: src/berigna/ui/verification.py:188
 msgid "_Choose File…"
 msgstr "_Elegir archivo…"
 
-#: src/berigna/ui/verification.py:197
+#: src/berigna/ui/verification.py:201
 msgid "Choose the Signed File"
 msgstr "Elige el archivo firmado"
 
-#: src/berigna/ui/verification.py:218
+#: src/berigna/ui/verification.py:222
 msgid "The document could not be verified"
 msgstr "No se pudo verificar el documento"
 
-#: src/berigna/ui/verification.py:320
+#: src/berigna/ui/verification.py:324
 msgid "Choose Another File"
 msgstr "Elegir otro archivo"
 
-#: src/berigna/ui/verification.py:330 src/berigna/ui/verification.py:337
+#: src/berigna/ui/verification.py:334 src/berigna/ui/verification.py:341
 msgid "Save the Signed Content"
 msgstr "Guardar el contenido firmado"
 
-#: src/berigna/ui/verification.py:331
+#: src/berigna/ui/verification.py:335
 msgid "The file inside the signature, as it was signed"
 msgstr "El archivo que está dentro de la firma, tal como se firmó"
 
-#: src/berigna/ui/verification.py:350
+#: src/berigna/ui/verification.py:354
 msgid "Technical Details"
 msgstr "Detalles técnicos"
 
-#: src/berigna/ui/verification.py:357 src/berigna/ui/verification.py:365
+#: src/berigna/ui/verification.py:361 src/berigna/ui/verification.py:369
 msgid "Save the Signed Version"
 msgstr "Guardar la versión firmada"
 
-#: src/berigna/ui/verification.py:366
+#: src/berigna/ui/verification.py:370
 msgid "The document as this signature left it"
 msgstr "El documento tal como quedó con esta firma"
 
-#: src/berigna/ui/verification.py:429
+#: src/berigna/ui/verification.py:433
 #, python-brace-format
 msgid "Saved {name}"
 msgstr "Se guardó {name}"
@@ -2335,11 +2343,11 @@ msgstr "Documentos XML"
 msgid "Signatures (.p7s, .p7m, .xsig)"
 msgstr "Firmas (.p7s, .p7m, .xsig)"
 
-#: src/berigna/ui/window.py:159 src/berigna/ui/window.py:200
+#: src/berigna/ui/window.py:163 src/berigna/ui/window.py:204
 msgid "Only files on this computer can be opened."
 msgstr "Solo se pueden abrir archivos de este equipo."
 
-#: src/berigna/ui/window.py:179
+#: src/berigna/ui/window.py:183
 msgid "Open Document"
 msgstr "Abrir documento"
 
