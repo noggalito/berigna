@@ -12,6 +12,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   - Nueva dependencia del paquete: `gir1.2-secret-1`.
 - El Diagnóstico distingue un lector conectado que el servicio de tarjetas no puede abrir de un lector ausente, y pide desconectarlo y volver a conectarlo ([#100](https://github.com/noggalito/berigna/issues/100)). Le pasa en Ubuntu a un lector que ya estaba conectado cuando se instaló `libccid`; el README lo advierte en la instalación.
 
+### Corregido
+
+- El informe del Diagnóstico y el de fallos se copian al portapapeles solo en UTF-8 ([#101](https://github.com/noggalito/berigna/issues/101)). Antes, quien pedía `text/plain` recibía el texto convertido a Latin-1, y las tildes y los símbolos ✓ y → llegaban dañados, por ejemplo al pegarlo fuera de una VM a través de SPICE.
+
 ## [0.3.1] - 2026-11-09
 
 ### Añadido

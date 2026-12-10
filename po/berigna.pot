@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 18:39-0500\n"
+"POT-Creation-Date: 2026-12-09 18:55-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -971,15 +971,15 @@ msgstr ""
 msgid "Report saved."
 msgstr ""
 
-#: src/berigna/ui/diagnostics.py:51
+#: src/berigna/ui/diagnostics.py:62
 msgid "Report copied. It has no PIN, and the DNI only masked."
 msgstr ""
 
-#: src/berigna/ui/diagnostics.py:62
+#: src/berigna/ui/diagnostics.py:73
 msgid "berigna Failed Unexpectedly Last Time"
 msgstr ""
 
-#: src/berigna/ui/diagnostics.py:64
+#: src/berigna/ui/diagnostics.py:75
 #, python-brace-format
 msgid ""
 "You can copy the report and send it as an issue at {url}. It has no PIN, and "
@@ -987,32 +987,32 @@ msgid ""
 "folders. Nothing is sent on its own."
 msgstr ""
 
-#: src/berigna/ui/diagnostics.py:69 src/berigna/ui/widgets.py:16
+#: src/berigna/ui/diagnostics.py:80 src/berigna/ui/widgets.py:16
 msgid "_Close"
 msgstr ""
 
-#: src/berigna/ui/diagnostics.py:70 src/berigna/ui/diagnostics.py:119
+#: src/berigna/ui/diagnostics.py:81 src/berigna/ui/diagnostics.py:130
 msgid "_Copy Report"
 msgstr ""
 
-#: src/berigna/ui/diagnostics.py:97
+#: src/berigna/ui/diagnostics.py:108
 msgid "Check Again"
 msgstr ""
 
-#: src/berigna/ui/diagnostics.py:104 src/berigna/ui/diagnostics.py:129
+#: src/berigna/ui/diagnostics.py:115 src/berigna/ui/diagnostics.py:140
 msgid "Diagnosis"
 msgstr ""
 
-#: src/berigna/ui/diagnostics.py:106
+#: src/berigna/ui/diagnostics.py:117
 msgid ""
 "Checks the reader, the DNIe and the services, in order. The PIN is not asked."
 msgstr ""
 
-#: src/berigna/ui/diagnostics.py:121
+#: src/berigna/ui/diagnostics.py:132
 msgid "Open the _Log Folder"
 msgstr ""
 
-#: src/berigna/ui/diagnostics.py:136
+#: src/berigna/ui/diagnostics.py:147
 msgid "Checking…"
 msgstr ""
 

@@ -32,6 +32,8 @@ from berigna.ui.widgets import brand_markup, named  # noqa: E402
 if TYPE_CHECKING:
     from berigna.ui.window import MainWindow
 
+REPORT_FORMATS = ("text/plain;charset=utf-8", "text/plain")
+
 
 def system_description(os_release: Path = Path("/etc/os-release")) -> str:
     """The operating system, as /etc/os-release names it, and the Python version."""
@@ -46,8 +48,17 @@ def system_description(os_release: Path = Path("/etc/os-release")) -> str:
 
 
 def copy_report(window: "MainWindow", report: str) -> None:
-    """Put a support report on the clipboard and say what it holds."""
-    Gdk.Display.get_default().get_clipboard().set(report)
+    """Put a support report on the clipboard and say what it holds.
+
+    Only as UTF-8 (#101): given as a string, GTK also offers ``text/plain`` and converts it to
+    Latin-1 for whoever asks for that, so the accents and the ✓ and → marks arrived broken
+    through SPICE. Plain ``text/plain`` is offered too, with the same UTF-8 bytes, for whoever
+    asks only for that (BRG-CAL-007 §5.6)."""
+    data = GLib.Bytes.new(report.encode("utf-8"))
+    provider = Gdk.ContentProvider.new_union(
+        [Gdk.ContentProvider.new_for_bytes(mime, data) for mime in REPORT_FORMATS]
+    )
+    Gdk.Display.get_default().get_clipboard().set_content(provider)
     window.toast(_("Report copied. It has no PIN, and the DNI only masked."))
 
 

@@ -3,7 +3,7 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-CAL-007 |
-| Versión | 0.2.1 |
+| Versión | 0.2.2 |
 | Estado | Borrador |
 | Fecha | 2026-12-09 |
 | Responsable | noggalito |
@@ -68,7 +68,7 @@ En Ubuntu 26.04, pcscd corre como el usuario `pcscd`, y el acceso al lector lo d
 
 ### 5.6 Portapapeles entre la VM y la estación
 
-El informe del Diagnóstico, copiado en la VM y pegado en la estación a través del portapapeles de SPICE, llegó convertido a Latin-1: las tildes como `�` y los símbolos ✓ y → como `\u2713` y `\u2192`. La VM usa `es_ES.UTF-8`. La conversión ocurre porque quien pega pide `text/plain` sin juego de caracteres, y GTK convierte el texto a Latin-1. Se corrige ofreciendo el informe solo en UTF-8 ([#101](https://github.com/noggalito/berigna/issues/101)).
+El informe del Diagnóstico, copiado en la VM y pegado en la estación a través del portapapeles de SPICE, llegó convertido a Latin-1: las tildes como `�` y los símbolos ✓ y → como `\u2713` y `\u2192`. La VM usa `es_ES.UTF-8`. La conversión ocurre porque quien pega pide `text/plain` sin juego de caracteres, y GTK convierte el texto a Latin-1. Se corrigió ofreciendo el informe solo en UTF-8, como `text/plain;charset=utf-8` y como `text/plain` con los mismos bytes ([#101](https://github.com/noggalito/berigna/issues/101)); falta repetir el pegado a través de SPICE.
 
 ## 6. Conclusión
 
