@@ -4,6 +4,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+## [0.4.0] - 2026-12-10
+
 ### Añadido
 
 - Autoridad de sellado de tiempo con usuario y contraseña (RF-062), como las TSA comerciales acreditadas (DP-02: cada usuario configura la suya). En Preferencias → Red se elige la autenticación y se escriben el usuario y la contraseña.
