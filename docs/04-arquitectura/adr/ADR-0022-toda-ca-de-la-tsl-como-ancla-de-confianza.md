@@ -1,7 +1,7 @@
 # ADR-0022: Toda CA acreditada en la TSL como ancla de confianza
 
 - Estado: Aceptado, enmendado el 2026-12-10 (ver «Enmienda del 2026-12-10»)
-- Fecha: 2026-11-18
+- Fecha: 2026-12-10 (enmienda); 2026-11-18 (aceptación)
 - Origen: Corrección del fallo de construcción de ruta en sellos de tiempo de prestadores acreditados (2026-10-30); complementa [ADR-0009](ADR-0009-almacen-confianza-propio.md) y [ADR-0014](ADR-0014-tsl-indecopi-fuente-de-confianza.md)
 
 ## Contexto
