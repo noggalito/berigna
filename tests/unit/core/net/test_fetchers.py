@@ -77,9 +77,13 @@ class Mirrors:
         self.behaviour = behaviour
         self.crl = crl
         self.calls: list[str] = []
+        self.limits: list[int | None] = []
 
-    def __call__(self, url: str, timeouts: tuple[float, float]) -> asn1_crl.CertificateList:
+    def __call__(
+        self, url: str, timeouts: tuple[float, float], limit: int | None
+    ) -> asn1_crl.CertificateList:
         self.calls.append(url)
+        self.limits.append(limit)
         delay, works = self.behaviour[url]
         time.sleep(delay)
         if not works:
@@ -100,6 +104,18 @@ def test_end_entity_crls_are_never_downloaded(pki: Pki, crl: asn1_crl.Certificat
     assert mirrors.calls == []
 
 
+def test_the_crl_of_a_time_stamping_unit_is_downloaded_with_a_cap(
+    pki: Pki, crl: asn1_crl.CertificateList
+) -> None:
+    """The TSA of GIRASOL ("FirmEasy TSU") publishes only a CRL, of ~800 bytes (2026-12-10)."""
+    cert, _ = pki.tsa(crl_only=True)
+    tsa = asn1_x509.Certificate.load(cert.public_bytes(serialization.Encoding.DER))
+    url = "http://127.0.0.1:9/ca.crl"
+    mirrors = Mirrors({url: (0, True)}, crl)
+    assert asyncio.run(CaOnlyCrlFetcher(TIMEOUTS, download=mirrors).fetch(tsa)) == [crl]
+    assert (mirrors.calls, mirrors.limits) == ([url], [fetchers.TSA_CRL_LIMIT])
+
+
 def test_crl_is_fetched_once_and_cached(crl: asn1_crl.CertificateList) -> None:
     ca = _ca("http://crl.example/ca.crl")
     mirrors = Mirrors({"http://crl.example/ca.crl": (0, True)}, crl)
@@ -107,6 +123,7 @@ def test_crl_is_fetched_once_and_cached(crl: asn1_crl.CertificateList) -> None:
     assert asyncio.run(fetcher.fetch(ca)) == [crl]
     assert asyncio.run(fetcher.fetch(ca)) == [crl]
     assert mirrors.calls == ["http://crl.example/ca.crl"]
+    assert mirrors.limits == [None]  # the CRL of a CA has no cap
     assert list(fetcher.fetched_crls()) == [crl]
     assert list(fetcher.fetched_crls_for_cert(ca)) == [crl]
 
@@ -146,7 +163,9 @@ def test_all_mirrors_failing_is_retried_once(
     url = "http://crl.example/ca.crl"
     rounds = iter([False, second_round_works])
 
-    def download(u: str, timeouts: tuple[float, float]) -> asn1_crl.CertificateList:
+    def download(
+        u: str, timeouts: tuple[float, float], limit: int | None
+    ) -> asn1_crl.CertificateList:
         if not next(rounds):
             raise CRLFetchError("timed out")
         return crl
@@ -215,6 +234,14 @@ def test_download_der_and_pem(pki: Pki, armoured: bool) -> None:
     body = pem.armor("X509 CRL", der) if armoured else der
     with serving(200, body) as url:
         assert fetchers._download_crl(url, TIMEOUTS).dump() == der
+
+
+def test_download_with_a_cap(pki: Pki) -> None:
+    der = pki.arl()
+    with serving(200, der) as url:
+        assert fetchers._download_crl(url, TIMEOUTS, len(der)).dump() == der
+    with serving(200, der) as url, pytest.raises(CRLFetchError, match="exceeds"):
+        fetchers._download_crl(url, TIMEOUTS, len(der) - 1)
 
 
 def test_download_errors() -> None:

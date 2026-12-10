@@ -48,6 +48,7 @@ from signxml.verifier import SignatureConfiguration, XMLVerifier
 from berigna.core.certs import to_asn1
 from berigna.core.errors import UNREADABLE_DATA, TrustStoreIntegrityError, TslError, TslExpiredError
 from berigna.core.trust.store import (
+    Role,
     TrustedCertificate,
     TrustStore,
     _fingerprint,
@@ -359,17 +360,42 @@ def load_tsl(
 
 
 def extend_store(store: TrustStore, trusted_list: TrustedList) -> TrustStore:
-    """``store`` plus the CA certificates of ``trusted_list`` it does not have yet, all as
-    trust anchors (ADR-0022): in a trusted list (ETSI TS 119 612) the certificate of a service
-    is the anchor of that service, also when it is not self-issued and its own root is not
-    published, as the TSA of Camerfirma (issued by "Chambers of Commerce Root - 2008")."""
+    """``store`` plus the CA certificates of ``trusted_list`` it does not have yet (ADR-0022).
+
+    In a trusted list (ETSI TS 119 612) the certificate of a service is the anchor of that
+    service, also when it is not self-issued and its own root is not published, as the TSA of
+    Camerfirma (issued by "Chambers of Commerce Root - 2008"). When its issuer is at hand (in
+    ``store`` or in the list) and signed it, it goes in as an intermediate instead, and paths
+    end at that issuer: pyhanko-certvalidator cannot validate a CRL signed by the anchor of
+    the path it checks, so a TSA whose certificate only publishes a CRL, issued by a listed CA
+    under a listed root ("FirmEasy TSA" under "FirmEasy RootCA"), had no revocation and B-LT
+    fell back to B-T (2026-12-10)."""
     known = {entry.sha256 for entry in store.entries}
-    extra = [
-        TrustedCertificate(cert, "root", "TSL")
-        for cert in trusted_list.ca_certificates()
-        if _fingerprint(cert) not in known
-    ]
+    listed = trusted_list.ca_certificates()
+    issuers = [entry.certificate for entry in store.entries] + list(listed)
+    extra = []
+    for cert in listed:
+        if _fingerprint(cert) in known:
+            continue
+        known.add(_fingerprint(cert))
+        role: Role = "intermediate" if _issued_by_one_of(cert, issuers) else "root"
+        extra.append(TrustedCertificate(cert, role, "TSL"))
     return TrustStore((*store.entries, *extra))
+
+
+def _issued_by_one_of(cert: x509.Certificate, issuers: list[x509.Certificate]) -> bool:
+    """Whether a certificate other than ``cert`` itself among ``issuers`` signed it."""
+    if cert.issuer == cert.subject:
+        return False
+    for issuer in issuers:
+        if issuer.subject != cert.issuer or issuer == cert:
+            continue
+        try:
+            cert.verify_directly_issued_by(issuer)
+        except (ValueError, TypeError, InvalidSignature):
+            continue
+        return True
+    return False
 
 
 def _download(url: str, timeout: float, limit: int) -> bytes:

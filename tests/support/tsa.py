@@ -46,9 +46,9 @@ def _asn1(cert: x509.Certificate) -> asn1_x509.Certificate:
 
 
 def make_timestamper(
-    pki: Pki, fail_on: frozenset[int] = frozenset()
+    pki: Pki, fail_on: frozenset[int] = frozenset(), *, crl_only: bool = False
 ) -> tuple[FlakyTimeStamper, x509.Certificate]:
-    cert, key = pki.tsa()
+    cert, key = pki.tsa(crl_only=crl_only)
     der_key = key.private_bytes(
         serialization.Encoding.DER,
         serialization.PrivateFormat.PKCS8,

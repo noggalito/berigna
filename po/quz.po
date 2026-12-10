@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berigna\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 22:38-0500\n"
+"POT-Creation-Date: 2026-12-10 11:15-0500\n"
 "PO-Revision-Date: 2026-10-27 23:37-0500\n"
 "Last-Translator: noggalito <berigna@noggalito.com>\n"
 "Language-Team: none\n"
@@ -81,7 +81,7 @@ msgid "firma digital"
 msgstr "firma digital"
 
 #: data/com.noggalito.Berigna.metainfo.xml.in:24
-#: src/berigna/ui/presentation.py:587
+#: src/berigna/ui/presentation.py:588
 msgid "DNIe"
 msgstr "DNIe"
 
@@ -1787,68 +1787,68 @@ msgstr "{name} sutiwan waqaychasqa, {level} pata."
 
 #: src/berigna/ui/presentation.py:549
 msgid ""
-"The validation data could not be added because the revocation services did "
-"not answer."
+"The validation data could not be added: the revocation status of a "
+"certificate could not be obtained. The technical log has the details."
 msgstr ""
-"Manan atikurqanchu chiqaqchay willakuykunata yapayta, anulasqa servicioskuna "
-"mana kutichisqankurayku."
+"Manan atikurqanchu chiqaqchay willakuykunata yapayta: manan tarikurqanchu "
+"huk certificado anulasqa kasqanta. Registropi astawan willakuy kachkan."
 
-#: src/berigna/ui/presentation.py:552
+#: src/berigna/ui/presentation.py:553
 msgid "The document time-stamp could not be added."
 msgstr "Manan atikurqanchu qillqaq pacha sellonta yapayta."
 
-#: src/berigna/ui/presentation.py:562
+#: src/berigna/ui/presentation.py:563
 msgid "Checking the trusted list…"
 msgstr "Iñisqa listata qhawarishan…"
 
-#: src/berigna/ui/presentation.py:566
+#: src/berigna/ui/presentation.py:567
 msgid "Not available"
 msgstr "Manan kanchu"
 
-#: src/berigna/ui/presentation.py:567
+#: src/berigna/ui/presentation.py:568
 msgid "Only the root certificates included in berigna are used."
 msgstr "berignawan hamuq saphi certificadokunallam llamk'achikun."
 
-#: src/berigna/ui/presentation.py:571
+#: src/berigna/ui/presentation.py:572
 #, python-brace-format
 msgid "List {sequence}, issued on {date}"
 msgstr "Lista {sequence}, {date} p'unchawpi qusqa"
 
-#: src/berigna/ui/presentation.py:575
+#: src/berigna/ui/presentation.py:576
 #, python-brace-format
 msgid "Valid until {date}. {n} accredited certification authority."
 msgid_plural "Valid until {date}. {n} accredited certification authorities."
 msgstr[0] "{date} p'unchawkama allin. {n} chiqaqchasqa certificación entidad."
 
-#: src/berigna/ui/presentation.py:585
+#: src/berigna/ui/presentation.py:586
 msgid "Smart Card Service (pcscd)"
 msgstr "Tarjetakunaq servicion (pcscd)"
 
-#: src/berigna/ui/presentation.py:586
+#: src/berigna/ui/presentation.py:587
 msgid "Card Reader"
 msgstr "Tarjeta lector"
 
-#: src/berigna/ui/presentation.py:588
+#: src/berigna/ui/presentation.py:589
 msgid "Signing Certificate"
 msgstr "Firmanapaq certificado"
 
-#: src/berigna/ui/presentation.py:589
+#: src/berigna/ui/presentation.py:590
 msgid "Trust and Revocation"
 msgstr "Iñiy, anulasqa kaypas"
 
-#: src/berigna/ui/presentation.py:590
+#: src/berigna/ui/presentation.py:591
 msgid "Time-Stamping Authority"
 msgstr "Pacha sello churaq"
 
-#: src/berigna/ui/presentation.py:614
+#: src/berigna/ui/presentation.py:615
 msgid "Not checked: an earlier step failed."
 msgstr "Manan qhawarisqachu, ñawpaq kaq pantasqanrayku."
 
-#: src/berigna/ui/presentation.py:619
+#: src/berigna/ui/presentation.py:620
 msgid "The service is running."
 msgstr "Servicioqa llamk'ashanmi."
 
-#: src/berigna/ui/presentation.py:621
+#: src/berigna/ui/presentation.py:622
 msgid ""
 "The service is not running. Install it and start it: sudo apt install pcscd "
 "&& sudo systemctl enable --now pcscd.socket"
@@ -1856,12 +1856,12 @@ msgstr ""
 "Servicioqa manan llamk'ashanchu. Churay, kawsachiypas: sudo apt install "
 "pcscd && sudo systemctl enable --now pcscd.socket"
 
-#: src/berigna/ui/presentation.py:626
+#: src/berigna/ui/presentation.py:627
 #, python-brace-format
 msgid "Connected: {readers}."
 msgstr "Tinkusqa: {readers}."
 
-#: src/berigna/ui/presentation.py:629
+#: src/berigna/ui/presentation.py:630
 msgid ""
 "A card reader is plugged in, but the smart card service cannot open it. "
 "Unplug it and plug it in again."
@@ -1869,17 +1869,17 @@ msgstr ""
 "Huk lectorqa tinkusqam, ichaqa tarjetakunaq servicionqa manan kichayta "
 "atinchu. T'aqay, hinaspa wakmanta tinkuchiy."
 
-#: src/berigna/ui/presentation.py:632
+#: src/berigna/ui/presentation.py:633
 msgid "No card reader is connected. Connect a USB smart card reader."
 msgstr ""
 "Manan ni huk lectorpas tinkusqachu. Huk USB tarjeta lectorta tinkuchiy."
 
-#: src/berigna/ui/presentation.py:635
+#: src/berigna/ui/presentation.py:636
 #, python-brace-format
 msgid "A DNIe is in {reader}."
 msgstr "{reader} nisqapi huk DNIe kashan."
 
-#: src/berigna/ui/presentation.py:638
+#: src/berigna/ui/presentation.py:639
 #, python-brace-format
 msgid ""
 "The card in the reader is not a supported DNIe (ATR {atr}). Only the DNIe "
@@ -1888,11 +1888,11 @@ msgstr ""
 "Lectorpi kaq tarjetaqa manan llamk'aq DNIechu (ATR {atr}). Kunanqa 2 versión "
 "DNIe nisqallam chaskikun."
 
-#: src/berigna/ui/presentation.py:641
+#: src/berigna/ui/presentation.py:642
 msgid "There is no card in the reader. Insert your DNIe."
 msgstr "Lectorpiqa manan ni huk tarjetapas kanchu. DNIeykita satiy."
 
-#: src/berigna/ui/presentation.py:647
+#: src/berigna/ui/presentation.py:648
 #, python-brace-format
 msgid ""
 "{signer}: the certificate expired on {date}. Renew it on RENIEC's Ciudadano "
@@ -1901,7 +1901,7 @@ msgstr ""
 "{signer}: certificadoq pachan {date} p'unchawpi tukurqan. RENIECpa Ciudadano "
 "Digital plataformanpi musuqchay."
 
-#: src/berigna/ui/presentation.py:652
+#: src/berigna/ui/presentation.py:653
 #, python-brace-format
 msgid ""
 "{signer}: the certificate expires on {date}, in {n} day. Renew it on "
@@ -1913,21 +1913,21 @@ msgstr[0] ""
 "{signer}: certificadoq pachan {date} p'unchawpi tukukunqa, {n} "
 "p'unchawmanta. RENIECpa Ciudadano Digital plataformanpi musuqchay."
 
-#: src/berigna/ui/presentation.py:658
+#: src/berigna/ui/presentation.py:659
 #, python-brace-format
 msgid "{signer}, valid until {date}."
 msgstr "{signer}, {date} p'unchawkama allin."
 
-#: src/berigna/ui/presentation.py:661
+#: src/berigna/ui/presentation.py:662
 msgid "Your certificate is trusted and was not revoked (checked online)."
 msgstr "Certificadoykiqa iñisqam, manataq anulasqachu (internetpi qhawarisqa)."
 
-#: src/berigna/ui/presentation.py:663
+#: src/berigna/ui/presentation.py:664
 msgid "Revocation was not checked: berigna is working without network access."
 msgstr ""
 "Anulasqa kasqanqa manan qhawarisqachu: berignaqa mana llikayuq llamk'ashan."
 
-#: src/berigna/ui/presentation.py:665
+#: src/berigna/ui/presentation.py:666
 msgid ""
 "RENIEC could not be asked whether your certificate is revoked. Check the "
 "connection; meanwhile only basic signatures (B-B) are possible."
@@ -1935,11 +1935,11 @@ msgstr ""
 "Manan atikurqanchu RENIECta tapuyta certificadoyki anulasqa kasqanta. "
 "Tinkuyta qhawariy; chaykamaqa sapalla firmallam (B-B) atikun."
 
-#: src/berigna/ui/presentation.py:670
+#: src/berigna/ui/presentation.py:671
 msgid "The time-stamping authority answered and is trusted."
 msgstr "Pacha sello churaqqa kutichirqanmi, iñisqataqmi."
 
-#: src/berigna/ui/presentation.py:673
+#: src/berigna/ui/presentation.py:674
 msgid ""
 "No time-stamping authority is configured: only basic signatures (B-B) are "
 "possible. Configure one in Preferences → Network."
@@ -1947,41 +1947,41 @@ msgstr ""
 "Manan ni huk pacha sello churaqpas churasqachu: sapalla firmallam (B-B) "
 "atikun. Akllanakuna → Llika nisqapi churay."
 
-#: src/berigna/ui/presentation.py:676
+#: src/berigna/ui/presentation.py:677
 msgid "Not checked: berigna is working without network access."
 msgstr "Manan qhawarisqachu: berignaqa mana llikayuq llamk'ashan."
 
-#: src/berigna/ui/presentation.py:682
+#: src/berigna/ui/presentation.py:683
 #, python-brace-format
 msgid "berigna {version} diagnosis, {moment}"
 msgstr "berigna {version} t'aqwiy, {moment}"
 
-#: src/berigna/ui/presentation.py:698
+#: src/berigna/ui/presentation.py:699
 #, python-brace-format
 msgid "berigna {version} failure report, {moment}"
 msgstr "berigna {version} pantay willakuy, {moment}"
 
-#: src/berigna/ui/presentation.py:711
+#: src/berigna/ui/presentation.py:712
 msgid "Included in berigna"
 msgstr "berignawan hamuqkuna"
 
-#: src/berigna/ui/presentation.py:712
+#: src/berigna/ui/presentation.py:713
 msgid "From the INDECOPI trusted list"
 msgstr "INDECOPIpa iñisqa listanmanta"
 
-#: src/berigna/ui/presentation.py:713
+#: src/berigna/ui/presentation.py:714
 msgid "Added by you"
 msgstr "Qampa yapasqaykikuna"
 
-#: src/berigna/ui/presentation.py:736
+#: src/berigna/ui/presentation.py:737
 msgid "Intermediate"
 msgstr "Chawpi"
 
-#: src/berigna/ui/presentation.py:736
+#: src/berigna/ui/presentation.py:737
 msgid "Root"
 msgstr "Saphi"
 
-#: src/berigna/ui/presentation.py:741
+#: src/berigna/ui/presentation.py:742
 #, python-brace-format
 msgid "{role} · valid until {date}"
 msgstr "{role} · {date} p'unchawkama allin"
@@ -2329,6 +2329,13 @@ msgstr "berignawan firmay"
 #: src/berigna_nautilus.py:71
 msgid "Verificar firma"
 msgstr "Firmata chiqaqchay"
+
+#~ msgid ""
+#~ "The validation data could not be added because the revocation services "
+#~ "did not answer."
+#~ msgstr ""
+#~ "Manan atikurqanchu chiqaqchay willakuykunata yapayta, anulasqa "
+#~ "servicioskuna mana kutichisqankurayku."
 
 #~ msgid ""
 #~ "The time-stamping authority is not trusted: its certificate does not lead "

@@ -290,6 +290,34 @@ def test_signs_b_lt_with_a_tsa(pki: Pki, document: tuple[Path, str]) -> None:
     assert report.indication is Indication.TOTAL_PASSED
 
 
+def test_signs_b_lta_with_a_tsa_that_only_publishes_a_crl(
+    pki: Pki, document: tuple[Path, str]
+) -> None:
+    """#107: the TSA of GIRASOL has no OCSP, only a CRL; B-LT fell back to B-T."""
+    source, sha = document
+    card, leaf = make_card(pki, "FIRMANTE TSA CON CRL")
+    stamper, _ = make_timestamper(pki, crl_only=True)
+    output = source.with_name("b-lta-crl.pdf")
+    with DnieV2Token(card) as token:
+        result = sign_pdf_file(
+            source,
+            output,
+            expected_sha256=sha,
+            token=token,
+            store=pki.store,
+            ask_pin=PinPrompt(),
+            level=SignatureLevel.B_LTA,
+            timestamper=stamper,
+            online=False,
+            ocsp_responses=[pki.ocsp(leaf)],
+            crls=[pki.arl(), pki.crl()],
+        )
+    assert result.level is SignatureLevel.B_LTA
+    assert result.level_note is None
+    [report] = verify_pdf(output.read_bytes(), pki.store, online=False).signatures
+    assert report.indication is Indication.TOTAL_PASSED
+
+
 def _refused_before_the_pin(
     pki: Pki,
     document: tuple[Path, str],

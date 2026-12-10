@@ -6,6 +6,9 @@ Two rules apply everywhere berigna goes online for OCSP or CRLs:
 
 - the CRL of an end-entity certificate is never downloaded: for the DNIe it weighs ~109 MB
   (RF-063). End-entity certificates are checked with OCSP; CRLs are fetched for CAs only.
+  The exception is a time-stamping unit (extended key usage ``timeStamping``): some
+  accredited TSAs publish only a CRL for it, of a few hundred bytes, and without it B-LT
+  cannot be reached (2026-12-10). Its CRL is capped at ``TSA_CRL_LIMIT``.
 - a failed request is retried once after a short pause. RENIEC's services have failed the
   first request after a while without use and answered the next one in ~1 s (R-17).
 
@@ -56,17 +59,31 @@ from pyhanko_certvalidator.util import get_relevant_crl_dps, issuer_serial
 
 RETRY_PAUSE = 0.5  # seconds
 HEDGE_DELAY = 2.0  # seconds before trying the next CRL mirror
+TSA_CRL_LIMIT = 1024 * 1024  # bytes; the CRL of a time-stamping unit, never that of the DNIe
 CONNECT_TIMEOUT = 20.0  # seconds; covers the SYN retransmission at 15 s
 
 Timeouts = tuple[float, float]  # (connect, read), as requests takes them
 
 
-def _download_crl(url: str, timeouts: Timeouts) -> asn1_crl.CertificateList:
+def _download_crl(
+    url: str, timeouts: Timeouts, limit: int | None = None
+) -> asn1_crl.CertificateList:
     try:
-        response = requests.get(url, timeout=timeouts, headers={"Accept": "application/pkix-crl"})
+        response = requests.get(
+            url, timeout=timeouts, headers={"Accept": "application/pkix-crl"}, stream=True
+        )
         if response.status_code != 200:
             raise CRLFetchError(f"{url}: HTTP {response.status_code}")
-        data = response.content
+        if limit is None:
+            data = response.content
+        else:
+            received = bytearray()
+            for chunk in response.iter_content(64 * 1024):
+                received += chunk
+                if len(received) > limit:
+                    response.close()
+                    raise CRLFetchError(f"{url}: the CRL exceeds {limit} bytes")
+            data = bytes(received)
         if pem.detect(data):
             _, _, data = pem.unarmor(data)
         return asn1_crl.CertificateList.load(data)
@@ -101,14 +118,15 @@ def _in_daemon_thread(
 
 
 class CaOnlyCrlFetcher(CRLFetcher):
-    """CRLs of CA certificates only, hedged over the mirrors, one retry if none answers."""
+    """CRLs of CA certificates and of time-stamping units only, hedged over the mirrors, one
+    retry if none answers."""
 
     def __init__(
         self,
         timeouts: Timeouts,
         pause: float = RETRY_PAUSE,
         hedge: float = HEDGE_DELAY,
-        download: Callable[[str, Timeouts], asn1_crl.CertificateList] = _download_crl,
+        download: Callable[[str, Timeouts, int | None], asn1_crl.CertificateList] = _download_crl,
     ) -> None:
         self._timeouts = timeouts
         self._pause = pause
@@ -116,12 +134,14 @@ class CaOnlyCrlFetcher(CRLFetcher):
         self._download = download
         self._by_cert: dict[Any, list[asn1_crl.CertificateList]] = {}
 
-    async def _first(self, urls: list[str]) -> asn1_crl.CertificateList:
+    async def _first(self, urls: list[str], limit: int | None = None) -> asn1_crl.CertificateList:
         """First CRL obtained; the next mirror starts after the hedge delay or a failure."""
         failures: list[CRLFetchError] = []
         pending: set[asyncio.Future[asn1_crl.CertificateList]] = set()
         for index, url in enumerate(urls):
-            pending.add(_in_daemon_thread(functools.partial(self._download, url, self._timeouts)))
+            pending.add(
+                _in_daemon_thread(functools.partial(self._download, url, self._timeouts, limit))
+            )
             last = index == len(urls) - 1
             while pending:
                 done, pending = await asyncio.wait(
@@ -141,8 +161,11 @@ class CaOnlyCrlFetcher(CRLFetcher):
     async def fetch(
         self, cert: Any, *, use_deltas: Any = None
     ) -> Iterable[asn1_crl.CertificateList]:
-        if not isinstance(cert, asn1_x509.Certificate) or not cert.ca:
+        if not isinstance(cert, asn1_x509.Certificate) or not (
+            cert.ca or _is_time_stamping_unit(cert)
+        ):
             raise CRLFetchError("CRLs of end-entity certificates are never downloaded")
+        limit = None if cert.ca else TSA_CRL_LIMIT
         key = issuer_serial(cert)
         if key in self._by_cert:
             return self._by_cert[key]
@@ -154,10 +177,10 @@ class CaOnlyCrlFetcher(CRLFetcher):
         if not urls:
             raise CRLFetchError("the certificate has no HTTP CRL distribution point")
         try:
-            found = await self._first(urls)
+            found = await self._first(urls, limit)
         except CRLFetchError:
             await asyncio.sleep(self._pause)
-            found = await self._first(urls)
+            found = await self._first(urls, limit)
         self._by_cert[key] = [found]
         return self._by_cert[key]
 
@@ -166,6 +189,11 @@ class CaOnlyCrlFetcher(CRLFetcher):
 
     def fetched_crls_for_cert(self, cert: Any) -> Iterable[asn1_crl.CertificateList]:
         return self._by_cert[issuer_serial(cert)]
+
+
+def _is_time_stamping_unit(cert: asn1_x509.Certificate) -> bool:
+    usages = cert.extended_key_usage_value
+    return usages is not None and "time_stamping" in usages.native
 
 
 def _caused_by_connect_timeout(error: BaseException) -> bool:

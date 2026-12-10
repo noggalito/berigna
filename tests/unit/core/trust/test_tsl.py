@@ -130,8 +130,17 @@ def test_accepted_ca_certificates_extend_the_store(pki: Pki, tsl_pki: TslPki) ->
     store = extend_store(base, trusted)
     assert [(e.role, e.hierarchy) for e in store.entries] == [
         ("root", "IOFE"),  # already known: not added twice
-        ("root", "TSL"),  # a listed CA is an anchor, self-issued or not (ADR-0022)
+        ("intermediate", "TSL"),  # its issuer is at hand: paths end at the root (ADR-0022)
     ]
+    alone = extend_store(TrustStore([]), trusted)
+    assert [(e.role, e.hierarchy) for e in alone.entries] == [
+        ("root", "TSL"),
+        ("intermediate", "TSL"),  # the issuer is in the list itself
+    ]
+    only_ca = load_tsl(
+        build_tsl(tsl_pki, TslContent(services=[Service(pki.ca)])), root=tsl_pki.root
+    )
+    assert [e.role for e in extend_store(TrustStore([]), only_ca).entries] == ["root"]
 
 
 def test_signature_from_a_trusted_list_root_verifies_a_document(pki: Pki, tsl_pki: TslPki) -> None:

@@ -17,6 +17,7 @@ from berigna.core.validation.pdf import (
     verify_pdf,
 )
 from berigna.core.validation.preflight import (
+    LONG_TERM_POLICY,
     RevocationNote,
     SignerCheck,
     check_signer,
@@ -30,6 +31,7 @@ from berigna.core.validation.xades import (
 )
 
 __all__ = [
+    "LONG_TERM_POLICY",
     "CadesSignatureReport",
     "CadesVerification",
     "Indication",

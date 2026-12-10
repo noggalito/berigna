@@ -114,7 +114,7 @@ def test_pin_warnings(tries: int | None, checked: bool, expected: list[str]) -> 
     ("reached", "requested", "ending"),
     [
         (SignatureLevel.B_LT, SignatureLevel.B_LT, "nivel Validación a largo plazo (B-LT)."),
-        (SignatureLevel.B_T, SignatureLevel.B_LT, "los servicios de revocación no respondieron."),
+        (SignatureLevel.B_T, SignatureLevel.B_LT, "El detalle está en el registro técnico."),
         (SignatureLevel.B_LT, SignatureLevel.B_LTA, "sello de tiempo del documento."),
     ],
 )

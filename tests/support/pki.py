@@ -17,6 +17,7 @@ from berigna.core.trust import TrustedCertificate, TrustStore
 NOW = dt.datetime.now(dt.UTC).replace(microsecond=0)
 OCSP_URL = "http://127.0.0.1:9/ocsp"  # never contacted: tests run offline
 CRL_URL = "http://127.0.0.1:9/arl.crl"
+CA_CRL_URL = "http://127.0.0.1:9/ca.crl"  # CRL of the CA, for a TSA without OCSP
 
 
 def _key() -> rsa.RSAPrivateKey:
@@ -116,9 +117,27 @@ class Pki:
         )
         return response.public_bytes(serialization.Encoding.DER)
 
-    def tsa(self) -> tuple[x509.Certificate, rsa.RSAPrivateKey]:
-        """A time-stamping unit issued by the CA (critical EKU timeStamping, RFC 3161)."""
+    def tsa(self, *, crl_only: bool = False) -> tuple[x509.Certificate, rsa.RSAPrivateKey]:
+        """A time-stamping unit issued by the CA (critical EKU timeStamping, RFC 3161), with
+        OCSP or, with ``crl_only``, only a CRL distribution point (as "FirmEasy TSU")."""
         key = _key()
+        revinfo: x509.ExtensionType = (
+            x509.CRLDistributionPoints(
+                [
+                    x509.DistributionPoint(
+                        [x509.UniformResourceIdentifier(CA_CRL_URL)], None, None, None
+                    )
+                ]
+            )
+            if crl_only
+            else x509.AuthorityInformationAccess(
+                [
+                    x509.AccessDescription(
+                        AuthorityInformationAccessOID.OCSP, x509.UniformResourceIdentifier(OCSP_URL)
+                    )
+                ]
+            )
+        )
         cert = (
             x509.CertificateBuilder()
             .subject_name(_name("TEST TSA"))
@@ -132,20 +151,32 @@ class Pki:
             .add_extension(
                 x509.ExtendedKeyUsage([ExtendedKeyUsageOID.TIME_STAMPING]), critical=True
             )
-            .add_extension(
-                x509.AuthorityInformationAccess(
-                    [
-                        x509.AccessDescription(
-                            AuthorityInformationAccessOID.OCSP,
-                            x509.UniformResourceIdentifier(OCSP_URL),
-                        )
-                    ]
-                ),
-                critical=False,
-            )
+            .add_extension(revinfo, critical=False)
             .sign(self.ca_key, hashes.SHA256())
         )
         return cert, key
+
+    def crl(self, *, revoked: tuple[x509.Certificate, ...] = ()) -> bytes:
+        """CRL of the CA (the one a TSA without OCSP points to)."""
+        builder = (
+            x509.CertificateRevocationListBuilder()
+            .issuer_name(self.ca.subject)
+            .last_update(NOW - dt.timedelta(hours=1))
+            .next_update(NOW + dt.timedelta(days=1))
+            .add_extension(x509.CRLNumber(1), critical=False)
+            .add_extension(
+                x509.AuthorityKeyIdentifier.from_issuer_public_key(self.ca_key.public_key()),
+                critical=False,
+            )
+        )
+        for cert in revoked:
+            builder = builder.add_revoked_certificate(
+                x509.RevokedCertificateBuilder()
+                .serial_number(cert.serial_number)
+                .revocation_date(NOW - dt.timedelta(days=1))
+                .build()
+            )
+        return builder.sign(self.ca_key, hashes.SHA256()).public_bytes(serialization.Encoding.DER)
 
     def arl(self, *, revoke_ca: bool = False) -> bytes:
         builder = (
