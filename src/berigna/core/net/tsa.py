@@ -21,7 +21,12 @@ from pyhanko.sign.timestamps.common_utils import TimestampRequestError, handle_t
 from pyhanko.sign.validation.errors import SignatureValidationError
 from pyhanko.sign.validation.generic_cms import extract_certs_for_validation, validate_sig_integrity
 
-from berigna.core.errors import UNREADABLE_DATA, TsaAuthenticationError, TsaError
+from berigna.core.errors import (
+    UNREADABLE_DATA,
+    TsaAuthenticationError,
+    TsaError,
+    TsaQuotaExhaustedError,
+)
 
 
 @dataclass(frozen=True)
@@ -104,6 +109,8 @@ class _HttpTimeStamper(HTTPTimeStamper):
             raise TsaAuthenticationError(
                 f"the TSA refused the credentials (HTTP {response.status_code})"
             )
+        if response.status_code == 402:  # a commercial TSA whose bag of time-stamps is used up
+            raise TsaQuotaExhaustedError("the bag of time-stamps of the TSA is used up (HTTP 402)")
         if response.headers.get("Content-Type") != "application/timestamp-reply":
             raise TimestampRequestError("Timestamp server response is malformed.", response)
         try:
@@ -166,7 +173,7 @@ def probe(
     worker.join(deadline)
     if not outcome:
         raise TsaError(f"the TSA did not answer within {deadline:g} s")
-    if isinstance(outcome[0], TsaError):  # already says what went wrong (ERR-316)
+    if isinstance(outcome[0], TsaError):  # already says what went wrong (ERR-316, ERR-317)
         raise outcome[0]
     if outcome[0] is not None:
         raise TsaError(f"the TSA did not issue a time-stamp: {outcome[0]}") from outcome[0]

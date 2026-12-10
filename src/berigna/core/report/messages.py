@@ -242,6 +242,10 @@ ERRORS: dict[str, str] = {
         "The time-stamping authority did not accept the user name and password. Check them in "
         "Preferences → Network, or sign without a time-stamp (B-B)."
     ),
+    "ERR-317": N_(
+        "The time-stamps you bought from the time-stamping authority are used up. Buy more "
+        "from your provider, or sign without a time-stamp (B-B)."
+    ),
     "ERR-308": N_(
         "The visible signature cannot be drawn: the box is too small, the page is rotated or "
         "the image cannot be read. Make the box larger, use another page or choose another "

@@ -223,6 +223,13 @@ class TsaAuthenticationError(TsaError):
     code = "ERR-316"
 
 
+class TsaQuotaExhaustedError(TsaError):
+    """The TSA answered HTTP 402: the prepaid bag of time-stamps is used up (#109). Checked
+    before the PIN, as ERR-316."""
+
+    code = "ERR-317"
+
+
 class LevelNotAvailableError(SigningError):
     """The requested signature level cannot be produced (no TSA, or revocation not checked)."""
 
