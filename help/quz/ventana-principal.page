@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="ventana-principal" xml:lang="quz-PE">
+  <info>
+    <link type="guide" xref="index#primeros-pasos"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Qillqakunata kichay, DNIe imayna kasqan, hatun menúpas.</desc>
+  </info>
+  <title>Hatun ventana</title>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="aviso.xml"/>
+
+  <p>berignata kichaspaqa huk ventanallam rikukun. Huk qillqataqa kimsa ñanpi kichakun:</p>
+  <list>
+    <item><p><gui>Qillqata kichay…</gui> botónwan.</p></item>
+    <item><p>Archivota ventanaman aysamuspa.</p></item>
+    <item><p>Archivokunaq administradorninmanta, <gui>berignawan firmay</gui> utaq <gui>Firmata chiqaqchay</gui> nisqawan (<link xref="desde-archivos"/>).</p></item>
+  </list>
+  <p>berignaqa qillqaman hina imatachus ruwananta akllan. Firmayuqña qillqataqa ñawpaqta chiqaqchan, chay willakuymantataq huk firmata yapakunman. Mana firmayuq qillqataqa firmanapaq wakichin.</p>
+
+  <section id="estado">
+    <title>Lector, DNIe imayna kasqan</title>
+    <p>Ventanaq uranpi barraqa sapa kutim willan berigna imata tarisqanta:</p>
+    <terms>
+      <item><title><gui>DNIe wakichisqa</gui></title><p>Firmakunmanmi.</p></item>
+      <item><title><gui>DNIeykita lectorman satiy</gui></title><p>Lector kan, ichaqa mana tarjetayuqchu.</p></item>
+      <item><title><gui>Huk tarjeta lectorta tinkuchiy</gui></title><p>Manan ni huk lectorpas tinkusqachu.</p></item>
+      <item><title><gui>Mana llamk'aq tarjeta</gui></title><p>Lectorpi tarjetaqa manan DNIe 2 versionchu.</p></item>
+      <item><title><gui>Tarjetakunaq servicion (pcscd) manan llamk'ashanchu</gui></title><p>Lectorkunawan rimaq sistemap servicion pisin. <link xref="diagnostico-del-lector"/> nisqapi imayna kichariy willakun.</p></item>
+    </terms>
+    <p>Firmakunata chiqaqchanapaqqa manan lectorpas DNIepas necesitakunchu.</p>
+  </section>
+
+  <section id="menu">
+    <title>Hatun menú</title>
+    <p>Hanaq barrapi menú botónpi kaykuna kan:</p>
+    <terms>
+      <item><title><gui>Achka qillqakunata firmay…</gui></title><p><link xref="firma-por-lotes"/></p></item>
+      <item><title><gui>Akllanakuna</gui></title><p><link xref="preferencias"/></p></item>
+      <item><title><gui>Ruwasqakuna</gui></title><p><link xref="historial"/></p></item>
+      <item><title><gui>T'aqwiy</gui></title><p><link xref="diagnostico-del-lector"/></p></item>
+      <item><title><gui>berignamanta willakuy</gui></title><p>Versionnin, licencian, ruwaqkunapas.</p></item>
+    </terms>
+  </section>
+</page>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="idiomas" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="index#primeros-pasos"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Español del Perú y quechua sureño.</desc>
+  </info>
+  <title>Idiomas</title>
+
+  <p>berigna está en español del Perú y en quechua sureño. Usa el idioma del sistema; para cambiarlo, en <guiseq><gui>Preferencias</gui><gui>General</gui><gui>Idioma de la interfaz</gui></guiseq> se elige <gui>Español (Perú)</gui>, <gui>Runasimi (quechua)</gui> o <gui>Usar el idioma del sistema</gui>.</p>
+
+  <section id="quechua">
+    <title>La traducción al quechua</title>
+    <p>La traducción al quechua todavía no está revisada por hablantes; la revisión está prevista para la versión 1.1. Por eso, en caso de duda, prevalece el texto en español:</p>
+    <list>
+      <item><p>El botón <gui>Ver en español</gui> de la ventana cambia toda la interfaz al español.</p></item>
+      <item><p>El botón <gui>Leer en español</gui>, junto al resultado de una verificación o al resumen de la firma, muestra ese texto en español sin cambiar el idioma.</p></item>
+      <item><p>El informe de verificación en PDF puede exportarse en los dos idiomas, y el de quechua lo advierte.</p></item>
+    </list>
+    <p>Las correcciones de hablantes se reciben como incidencias en el repositorio de berigna o por correo a <link href="mailto:berigna@noggalito.com">berigna@noggalito.com</link>.</p>
+  </section>
+
+  <section id="firma">
+    <title>El idioma de la firma visible</title>
+    <p>Los textos fijos de la firma visible, la fecha y los motivos de la lista se escriben en el idioma de la firma, que se elige aparte, en <guiseq><gui>Preferencias</gui><gui>Firma visible</gui><gui>Idioma de la firma</gui></guiseq> (<link xref="firma-visible"/>).</p>
+  </section>
+</page>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="firma-visible" xml:lang="quz-PE">
+  <info>
+    <link type="guide" xref="index#firmar"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>PDFpa huk rapinpi qillqayuq, rúbricayuq, logotipoyuq utaq QR códigoyuq sello.</desc>
+  </info>
+  <title>Rikukuq firma</title>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="aviso.xml"/>
+
+  <p>Rikukuq firmaqa PDFpa huk rapinpi sellota siq'in. Firma digitalqa kikillanmi sellowanpas mana sellowanpas: selloqa qillqata papelpi utaq pantallapi ñawinchaqkunallapaq rikuchin. PDFkunallam rikukuq firmata chaskinku, huñupi firmaypitaq manan kanchu.</p>
+
+  <section id="apariencia">
+    <title>Rikch'ayninta akllay</title>
+    <p>Huk PDFta firmashaspa, <gui>Rikukuq firma</gui> nisqapi <gui>Rikch'ay</gui> akllakun:</p>
+    <terms>
+      <item><title><gui>Mana rikukuq</gui></title><p>Mana selloyuq. Ñawpaqmanta akllasqa kaqmi.</p></item>
+      <item><title><gui>Qillqalla</gui></title><p>«Digitalpi firmasqa», sutin, DNI, p'unchaw, akllasqa kaptintaq imarayku, maypi ima.</p></item>
+      <item><title><gui>Rúbrica (siq'i)</gui></title><p>Qillqa, makiwan ruwasqa rúbricap siq'inwan.</p></item>
+      <item><title><gui>Logotipo</gui></title><p>Qillqa, huk logotipowan.</p></item>
+      <item><title><gui>QR código</gui></title><p>Qillqa, firmap willakuyninkunata, imayna chiqaqchanatapas apaq QR códigowan.</p></item>
+    </terms>
+  </section>
+
+  <section id="recuadro">
+    <title>Sellota churay</title>
+    <p>Ñawpaq qhawanapi huk cuadro rikhurin. Cuadrota aysay kuyuchinapaq, k'uchuntataq hatunyachinapaq utaq huch'uyyachinapaq; rapita aysaspaqa qhawana kuyun. Rapikunataqa ñawpaq qhawanap botónninkunawan t'ikrakun. Aswan sayayuq cuadropiqa siq'i utaq QR código qillqap hanaqninpi rin; aswan kinrayniyuq cuadropitaq, lluq'inpi.</p>
+  </section>
+
+  <section id="preferencias">
+    <title>Ñawpaq akllasqakuna, siq'ikunapas</title>
+    <p><guiseq><gui>Akllanakuna</gui><gui>Rikukuq firma</gui></guiseq> nisqapi kaykuna churakun:</p>
+    <list>
+      <item><p>Firmakuna ñawpaqmanta rikukunankuta utaq manachu, ima rikch'aywantaq.</p></item>
+      <item><p><gui>Firmaq siminqa</gui>: mana t'ikrakuq qillqakunap, p'unchawpa, listap imaraykunkunap siminqa, kastilla simipi utaq qhichwa simipi.</p></item>
+      <item><p><gui>Firmapi DNI</gui>: qhipa tawa yupaykuna (****5678), llapan DNI, utaq ama imapas. Sellopi qillqasqallatam t'ikran: firmasqa PDFpa certificadonqa sapa kutim llapan DNIta apan.</p></item>
+      <item><p><gui>Siq'ikuna</gui>: <gui>Rúbrica</gui>, <gui>Logotipo</gui> ima. Huk kutillam <gui style="button">Siq'ita akllay</gui> nisqawan churakun, berignataq ñawpaq archivop metadatonkunata mana apaspa huk copiata waqaychan.</p></item>
+    </list>
+  </section>
+</page>

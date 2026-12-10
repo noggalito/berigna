@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="preferencias" xml:lang="quz-PE">
+  <info>
+    <link type="guide" xref="index#preferencias"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Akllanakunaq sapa pestañanpi imakuna kasqan.</desc>
+  </info>
+  <title>Akllanakuna</title>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="aviso.xml"/>
+
+  <p><gui>Akllanakuna</gui> hatun menúmanta kichakun. T'ikrasqakunaqa chaypachallam waqaychakun.</p>
+  <terms>
+    <item>
+      <title><gui>Llapanpaq</gui></title>
+      <p>Interfazpa siminqa (<link xref="idiomas"/>), ruwasqakuna ima (<link xref="historial"/>).</p>
+    </item>
+    <item>
+      <title><gui>Firmakuna</gui></title>
+      <p>Ñawpaq akllasqa pata (<link xref="niveles-de-firma"/>), hash algoritmo (<link xref="algoritmo-de-hash"/>), firmasqa archivokunaq qhipa sutin (ñawpaqmantaqa <file>-firmado</file>), carpetanpas (ñawpaqmantaqa ñawpaq archivoq kaq carpetan).</p>
+    </item>
+    <item>
+      <title><gui>Rikukuq firma</gui></title>
+      <p>Ñawpaq akllasqa rikch'ay, firmaq siminqa, DNI imayna rikukunan, rúbricap logotipop siq'inkunapas (<link xref="firma-visible"/>).</p>
+    </item>
+    <item>
+      <title><gui>Llika</gui></title>
+      <p>Pacha sello churaq (<link xref="autoridad-de-sellado-de-tiempo"/>), suyana pacha (<link xref="tiempo-de-espera"/>), proxy ima (<link xref="proxy"/>).</p>
+    </item>
+    <item>
+      <title><gui>Iñiy</gui></title>
+      <p>INDECOPIpa iñisqa listan, firmakunata qhawarinapaq certificadokunapas (<link xref="lista-de-confianza"/>).</p>
+    </item>
+  </terms>
+  <p>Huk técnico akllanap waqtanpi <gui>Aswan willakuy</gui> botónqa, kay yanapaypa chay akllanata sut'inchaq rapinta navegadorpi kichan, llamk'achkaq berigna versionpaq.</p>
+</page>

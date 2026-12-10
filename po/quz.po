@@ -2320,7 +2320,7 @@ msgstr "Qillqata kichay"
 
 #: src/berigna_nautilus.py:69
 msgid "Firmar con berigna"
-msgstr "Berignawan firmay"
+msgstr "berignawan firmay"
 
 #: src/berigna_nautilus.py:71
 msgid "Verificar firma"

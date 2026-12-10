@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="desde-archivos" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="index#primeros-pasos"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Firmar y verificar desde el menú contextual de Archivos.</desc>
+  </info>
+  <title>Firmar y verificar desde Archivos</title>
+
+  <p>Con el paquete <sys>berigna-nautilus</sys> instalado, el menú contextual de Archivos (Nautilus) tiene dos acciones nuevas:</p>
+  <terms>
+    <item>
+      <title><gui>Firmar con berigna</gui></title>
+      <p>Con un archivo seleccionado, lo abre en berigna para firmarlo. Con varios archivos o con una carpeta, abre la firma por lotes (<link xref="firma-por-lotes"/>).</p>
+    </item>
+    <item>
+      <title><gui>Verificar firma</gui></title>
+      <p>Abre en berigna un archivo firmado y muestra el resultado de la verificación. Se ofrece para un solo archivo a la vez.</p>
+    </item>
+  </terms>
+  <p>Si berigna ya está abierto, el archivo se abre en esa misma ventana.</p>
+  <note>
+    <p>Si las acciones no aparecen, hay que cerrar todas las ventanas de Archivos y volver a abrirlo, o cerrar la sesión y entrar de nuevo.</p>
+  </note>
+</page>

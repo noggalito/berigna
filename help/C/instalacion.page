@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="instalacion" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="index#primeros-pasos"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Lo que hace falta y cómo instalar berigna en Debian o Ubuntu.</desc>
+  </info>
+  <title>Instalar berigna</title>
+
+  <section id="requisitos">
+    <title>Qué hace falta</title>
+    <list>
+      <item><p>Un equipo con Debian 13 o Ubuntu 26.04 LTS. El mismo paquete sirve para toda la familia Debian.</p></item>
+      <item><p>Un lector USB de tarjetas inteligentes de contacto, compatible con CCID. La mayoría de lectores que se venden para el DNIe lo son.</p></item>
+      <item><p>Un DNIe versión 2 con sus certificados vigentes y su PIN. Los certificados duran cuatro años, aunque el DNI siga vigente, y se renuevan en la plataforma Ciudadano Digital de RENIEC.</p></item>
+      <item><p>Conexión a internet para los niveles de firma con sello de tiempo y para comprobar la revocación de los certificados. La firma básica (B-B) también funciona sin conexión, con un aviso.</p></item>
+    </list>
+  </section>
+
+  <section id="repositorio">
+    <title>Instalar desde el repositorio de noggalito</title>
+    <p>El repositorio APT de noggalito trae berigna y sus actualizaciones. Los comandos se escriben en una terminal, con una cuenta que pueda usar <cmd>sudo</cmd>. Si <cmd>curl</cmd> no está instalado, se instala antes con <cmd>sudo apt install -y curl</cmd>.</p>
+    <steps>
+      <item>
+        <p>Descargar la clave del repositorio y comprobar su huella:</p>
+        <code>sudo curl -fsSLo /usr/share/keyrings/noggalito-archive-keyring.asc \
+  https://noggalito.com/apps/deb/noggalito-archive-keyring.asc
+gpg --show-keys /usr/share/keyrings/noggalito-archive-keyring.asc</code>
+        <p>La huella debe ser <code>A99859F6A32D8D5DEE5D3609CEA6BD335F594929</code>. Si no coincide, no se debe seguir.</p>
+      </item>
+      <item>
+        <p>Añadir el repositorio e instalar berigna:</p>
+        <code>sudo curl -fsSLo /etc/apt/sources.list.d/noggalito.sources \
+  https://noggalito.com/apps/deb/noggalito.sources
+sudo apt update &amp;&amp; sudo apt install berigna noggalito-archive-keyring</code>
+      </item>
+      <item>
+        <p>Conectar el lector y abrir berigna desde el menú de aplicaciones.</p>
+      </item>
+    </steps>
+    <p>Desde entonces, las versiones nuevas llegan con las actualizaciones del sistema (<cmd>sudo apt upgrade</cmd>). El paquete <sys>berigna-nautilus</sys>, que se instala junto con berigna, añade las acciones de firma al administrador de archivos (<link xref="desde-archivos"/>).</p>
+    <note style="important">
+      <p>En Ubuntu, si el lector ya estaba conectado durante la instalación, hay que desconectarlo y volver a conectarlo para que el servicio de tarjetas inteligentes pueda usarlo.</p>
+    </note>
+  </section>
+</page>

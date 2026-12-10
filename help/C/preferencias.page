@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="preferencias" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="index#preferencias"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Qué hay en cada pestaña de las Preferencias.</desc>
+  </info>
+  <title>Preferencias</title>
+
+  <p>Las <gui>Preferencias</gui> se abren desde el menú principal. Los cambios se guardan al momento.</p>
+  <terms>
+    <item>
+      <title><gui>General</gui></title>
+      <p>El idioma de la interfaz (<link xref="idiomas"/>) y el historial (<link xref="historial"/>).</p>
+    </item>
+    <item>
+      <title><gui>Firmas</gui></title>
+      <p>El nivel por defecto (<link xref="niveles-de-firma"/>), el algoritmo de hash (<link xref="algoritmo-de-hash"/>), el sufijo del nombre de los archivos firmados (por defecto, <file>-firmado</file>) y su carpeta (por defecto, la misma que el original).</p>
+    </item>
+    <item>
+      <title><gui>Firma visible</gui></title>
+      <p>La apariencia por defecto, el idioma de la firma, cómo se muestra el DNI y las imágenes de la rúbrica y el logotipo (<link xref="firma-visible"/>).</p>
+    </item>
+    <item>
+      <title><gui>Red</gui></title>
+      <p>La autoridad de sellado de tiempo (<link xref="autoridad-de-sellado-de-tiempo"/>), el tiempo de espera (<link xref="tiempo-de-espera"/>) y el proxy (<link xref="proxy"/>).</p>
+    </item>
+    <item>
+      <title><gui>Confianza</gui></title>
+      <p>La lista de confianza de INDECOPI y los certificados con los que se comprueban las firmas (<link xref="lista-de-confianza"/>).</p>
+    </item>
+  </terms>
+  <p>El botón <gui>Más información</gui> junto a una opción técnica abre en el navegador la página de esta ayuda que la explica, para la versión de berigna en uso.</p>
+</page>

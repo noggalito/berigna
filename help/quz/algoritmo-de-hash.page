@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="algoritmo-de-hash" xml:lang="quz-PE">
+  <info>
+    <link type="guide" xref="index#preferencias"/>
+    <link type="seealso" xref="preferencias"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>SHA-256, SHA-384 utaq SHA-512.</desc>
+  </info>
+  <title>Hash algoritmo</title>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="aviso.xml"/>
+
+  <p>Firmaspaqa manan llapan qillqatachu cifrakun: <em>hash</em>nintam yupakun, kikin hatun kayniyuq huk pisiyachisqa, qillqap huk byte t'ikrakuptinllapas llapanmanta t'ikrakuq; DNIetaq chay pisiyachisqata firman. Hash algoritmom imayna yupakunanta akllan.</p>
+  <p><guiseq><gui>Akllanakuna</gui><gui>Firmakuna</gui><gui>Hash algoritmo</gui></guiseq> nisqapi <gui>SHA-256</gui>, <gui>SHA-384</gui>, <gui>SHA-512</gui> ima akllakun. Kimsantinmi kunan allin waqaychasqa, Firma Perúpas huk chiqaqchaqkunapas chaskinkum. SHA-256qa, ñawpaqmanta akllasqa, aswan riqsisqam; SHA-384, SHA-512 ima aswan unay waqaychanapaq qillqakunapaq aswan kallpata qun.</p>
+  <p>Akllasqaqa musuq firmakunallapaqmi. Chiqaqchanapaqqa manan imatapas akllanachu: berignaqa sapa firmap algoritmonta riqsin.</p>
+</page>

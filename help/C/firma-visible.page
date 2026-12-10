@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="firma-visible" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="index#firmar"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Un sello con texto, rúbrica, logotipo o código QR en una página del PDF.</desc>
+  </info>
+  <title>Firma visible</title>
+
+  <p>Una firma visible dibuja un sello en una página del PDF. La firma digital es la misma con o sin sello: el sello solo la hace visible a quien lee el documento impreso o en pantalla. Solo los PDF admiten firma visible, y no está disponible en la firma por lotes.</p>
+
+  <section id="apariencia">
+    <title>Elegir la apariencia</title>
+    <p>Al firmar un PDF, en <gui>Firma visible</gui> se elige la <gui>Apariencia</gui>:</p>
+    <terms>
+      <item><title><gui>No visible</gui></title><p>Sin sello. Es la opción por defecto.</p></item>
+      <item><title><gui>Solo texto</gui></title><p>«Firmado digitalmente por», el nombre, el DNI, la fecha y, si se eligieron, el motivo y el lugar.</p></item>
+      <item><title><gui>Rúbrica (imagen)</gui></title><p>El texto con la imagen de la rúbrica manuscrita.</p></item>
+      <item><title><gui>Logotipo</gui></title><p>El texto con un logotipo.</p></item>
+      <item><title><gui>Código QR</gui></title><p>El texto con un código QR que lleva los datos de la firma y cómo verificarla.</p></item>
+    </terms>
+  </section>
+
+  <section id="recuadro">
+    <title>Colocar el sello</title>
+    <p>En la vista previa aparece un recuadro. Se arrastra el recuadro para moverlo y su esquina para cambiar su tamaño; arrastrando la página, la vista se desplaza. Las páginas se cambian con los botones de la vista previa. En un recuadro más alto que ancho, la imagen o el código QR van encima del texto; en uno más ancho que alto, a su izquierda.</p>
+  </section>
+
+  <section id="preferencias">
+    <title>Valores por defecto e imágenes</title>
+    <p>En <guiseq><gui>Preferencias</gui><gui>Firma visible</gui></guiseq> se fijan:</p>
+    <list>
+      <item><p>Si las firmas son visibles por defecto, y con qué apariencia.</p></item>
+      <item><p><gui>Idioma de la firma</gui>: el de los textos fijos, la fecha y los motivos de la lista, en español o en quechua.</p></item>
+      <item><p><gui>DNI en la firma</gui>: los últimos cuatro dígitos (****5678), el DNI completo o ninguno. Solo cambia lo que se imprime en el sello: el certificado del PDF firmado lleva siempre el DNI completo.</p></item>
+      <item><p><gui>Imágenes</gui>: la <gui>Rúbrica</gui> y el <gui>Logotipo</gui>. Se cargan una vez con <gui style="button">Elegir imagen</gui>, y berigna guarda una copia sin los metadatos del archivo original.</p></item>
+    </list>
+  </section>
+</page>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="firmar-otros-archivos" xml:lang="quz-PE">
+  <info>
+    <link type="guide" xref="index#firmar"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>XMLpaq XAdES firmakuna, ima archivopaqpas CAdES firmakuna.</desc>
+  </info>
+  <title>XMLta huk archivokunatapas firmay</title>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="aviso.xml"/>
+
+  <p>PDFmanta aswanqa, berignaqa XML qillqakunata, ima archivotapas firman. PDF hinallataq kichakun; ñawpaq qhawanap rantinpiqa archivop sutin, hatun kaynin, imayna kaynin, SHA-256nin ima rikukun, qillqa kaptintaq qallariynin. Chay willakuykunam firmakunan archivota riqsichin, manaraq firmaspa qhawariy. Qhipa ruwaykunaqa (pata, firmaq willakuyninkuna, PIN) <link xref="firmar-un-pdf"/> nisqapi hinam.</p>
+
+  <section id="xml">
+    <title>XML qillqakuna (XAdES)</title>
+    <terms>
+      <item><title><gui>XAdES, p'intusqa</gui></title><p>Firmaqa XML qillqap huk copianpa ukhunpim rin. XMLpaqqa kaytam niyku.</p></item>
+      <item><title><gui>XAdES, p'intuq</gui></title><p>XML qillqaqa firmap ukhunpim rin.</p></item>
+      <item><title><gui>XAdES, sapaq (.xsig)</gui></title><p>Firmaqa sapaq <file>.xsig</file> archivopim rin, qillqataq manan t'ikrakunchu. Chiqaqchaqqa iskaynin archivokunatam necesitan. Firma Perú <file>.xsig</file> firmakunata mana chiqaqchanchu; huk chiqaqchaqkunam, DSS hina, chiqaqchanku.</p></item>
+    </terms>
+    <p>berignaqa firmasqaña XMLta manan p'intusqa hina firmanchu, kapuq firmanta p'akinmanraykum; chaypiqa sapaqta utaq p'intuqta akllay. DTDta (<code>DOCTYPE</code>) willakuq XMLtapas manan firmanchu: mana chayniyuq copiata waqaychay, chaytataq firmay.</p>
+  </section>
+
+  <section id="otros">
+    <title>Ima huk archivopas (CAdES)</title>
+    <terms>
+      <item><title><gui>CAdES, sapaq (.p7s)</gui></title><p>Firmaqa sapaq <file>.p7s</file> archivopim rin, ñawpaq archivotaq manan t'ikrakunchu. Chiqaqchaqqa iskaynin archivokunatam necesitan.</p></item>
+      <item><title><gui>CAdES, p'intuq (.p7m)</gui></title><p>Huk <file>.p7m</file> archivoqa firmata, archivop huk copiantapas apan.</p></item>
+    </terms>
+    <note>
+      <p>Firma Perú <file>.p7m</file> extensionta manan riqsinchu. Chaypi p'intuq firmata chiqaqchanapaqqa, extensionta <file>.p7s</file> nisqaman t'ikray, ñawpaqtataq ñawpaq archivota churay; berignaqa chiqaqchaymanta chay archivota waqaychanmanmi (<gui>Firmasqa kaqta waqaychay</gui>).</p>
+    </note>
+  </section>
+
+  <p>Sapa archivo laya ñawpaq akllasqa formatoqa huñupi firmaypi akllakun (<link xref="firma-por-lotes"/>).</p>
+</page>

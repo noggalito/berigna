@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="tiempo-de-espera" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="index#preferencias"/>
+    <link type="seealso" xref="proxy"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Cuánto se espera la respuesta de los servicios en red.</desc>
+  </info>
+  <title>Tiempo de espera de la red</title>
+
+  <p>Al firmar y al verificar, berigna consulta servicios en red: la autoridad de sellado de tiempo, el servicio de revocación de RENIEC (OCSP) y la lista de confianza de INDECOPI. El <gui>Tiempo de espera de la red</gui>, en <guiseq><gui>Preferencias</gui><gui>Red</gui><gui>Conexión</gui></guiseq>, es la cantidad de segundos que se espera cada respuesta antes de darla por perdida. Por defecto son 10 segundos, y admite de 1 a 300.</p>
+  <p>Con una conexión lenta o inestable conviene subirlo, por ejemplo a 30 segundos. Un valor muy alto hace esperar más cuando un servicio de verdad no responde. Establecer la conexión espera siempre al menos 20 segundos, sea cual sea este valor.</p>
+</page>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="autoridad-de-sellado-de-tiempo" xml:lang="quz-PE">
+  <info>
+    <link type="guide" xref="index#preferencias"/>
+    <link type="seealso" xref="niveles-de-firma"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Firmakunaq p'unchawninta horantapas chiqaqchaq TSA.</desc>
+  </info>
+  <title>Pacha sello churaq</title>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="aviso.xml"/>
+
+  <p>Pacha sello churaqqa (TSA) huk servicio, huk p'unchawpi huk horapi firma kasqantam chiqaqchan. B-T, B-LT, B-LTA patakunapaqmi necesitakun (<link xref="niveles-de-firma"/>). B-Bpi firmanapaqqa manan necesitakunchu.</p>
+  <p>berignaqa manan ni huk TSAtapas churasqata apanchu: sapa runam contratasqan TSAta llamk'achin. INDECOPIpa acreditasqan TSA kanan. berignaqa acreditasqa entidadmanta mana hamuq certificadoyuq TSAp sellonkunata manan chaskinchu.</p>
+
+  <section id="configurar">
+    <title>Churay</title>
+    <steps>
+      <item><p><guiseq><gui>Akllanakuna</gui><gui>Llika</gui></guiseq> nisqata kichay.</p></item>
+      <item><p><gui>Pacha sello churaqpa tiyanan</gui> nisqapi proveedorpa qusqan tiyanata qillqay, <code>http://</code> utaq <code>https://</code> nisqawan qallariq.</p></item>
+      <item><p>Proveedor usuario sutita pakasqa simitapas quptinqa, <gui>Riqsichikuy</gui> nisqapi <gui>Usuario sutiwan pakasqa simiwan</gui> akllay, qillqaytaq.</p></item>
+      <item><p><gui style="button">Pruebay</gui> nisqata ñit'iy. Llapan allin kaptinqa, berignaqa pacha sello churaq kutichisqanta, iñisqa kasqantapas nin.</p></item>
+    </steps>
+  </section>
+
+  <section id="credenciales">
+    <title>Usuario suti, pakasqa simipas</title>
+    <p>Escritoriop sesionninpa llave waqaychananpim waqaychakun, manan hayk'appas huk configuración archivopichu, chay TSAp tiyananwantaq tinkisqa kanku: manan huk TSAmanqa apachikunchu. <gui style="button">Usuario sutita pakasqa simitapas qunqay</gui> nisqaqa llave waqaychanamanta chinkachin.</p>
+    <p>TSA mana chaskiptinqa, berignaqa manaraq PINta mañakushaspa willan. <guiseq><gui>Akllanakuna</gui><gui>Llika</gui></guiseq> nisqapi qhawarikun, utaq mana pacha sellowan firmakun (B-B).</p>
+  </section>
+
+  <note>
+    <p>TSAmanqa qillqap hashnillanmi apachikun, manan hayk'appas qillqachu nitaq firmaqmanta willakuykunachu.</p>
+  </note>
+</page>

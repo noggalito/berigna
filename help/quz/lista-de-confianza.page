@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="lista-de-confianza" xml:lang="quz-PE">
+  <info>
+    <link type="guide" xref="index#preferencias"/>
+    <link type="seealso" xref="verificacion-de-firmas"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>berigna iñisqan certificación entidadkuna.</desc>
+  </info>
+  <title>Iñisqa lista</title>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="aviso.xml"/>
+
+  <p>Huk firmaqa firmaqpa certificadon iñisqa certificación entidadman chayaptillanmi chiqaq. berignaqa Infraestructura Oficial de Firma Electrónica (IOFE) nisqap saphi certificadonkunatam apan, chaykunapi RENIECpatapas, DNIeq certificadonkunata quq.</p>
+  <p>Chay certificadokunamanqa INDECOPIpa acreditasqan certificación entidadkunata, pacha sello churaqkunatapas yapan; INDECOPIqa firmasqa iñisqa listantam willan. berignaqa listap firmanta qhawarin, sapa p'unchawtaq huk kutita uraqachin. Chhaynapim huk acreditasqa entidadkunaq certificadonkunawan ruwasqa firmakunatapas riqsin, manan DNIeqllatachu.</p>
+
+  <section id="preferencias">
+    <title>Akllanakunapi</title>
+    <p><guiseq><gui>Akllanakuna</gui><gui>Iñiy</gui></guiseq> nisqapi:</p>
+    <list>
+      <item><p><gui>INDECOPIpa iñisqa listan</gui> nisqaqa llamk'achkaq listap yupayninta, hayk'aq lluqsisqanta, hayk'akama allin kasqanta, hayk'a acreditasqa entidadkunata apasqantapas rikuchin. <gui style="button">Kunan musuqchay</gui> nisqaqa chaypachalla uraqachin.</p></item>
+      <item><p><gui>Iñisqa certificadokuna</gui> nisqaqa firmakunata qhawarinapaq saphi chawpi certificadokunatam listan, maymanta hamusqankuman hina t'aqasqa. Hukninmanta iskayrayaspaqa, SHA-256ninta oficial pukyuwan tupachikunmanmi.</p></item>
+    </list>
+    <p>Lista mana uraqachikuptin utaq firman mana chiqaq kaptinqa, berignaqa apasqan saphi certificadokunatam llamk'achishallan, chaytataq willan. Lista mana kunanpaq kaptinpas kikillantaq.</p>
+  </section>
+</page>

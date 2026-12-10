@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="niveles-de-firma" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="index#firmar"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Básica, con sello de tiempo, validación a largo plazo y archivo a largo plazo.</desc>
+  </info>
+  <title>Niveles de firma</title>
+
+  <p>El nivel decide cuánta información acompaña a la firma y cuánto tiempo podrá comprobarse. Los cuatro niveles son los de las normas europeas ETSI, que usan también Firma Perú y los demás validadores.</p>
+  <terms>
+    <item>
+      <title><gui>Básica (B-B)</gui></title>
+      <p>Firma sin sello de tiempo. La fecha y la hora las declara el propio equipo, y nada las certifica. No necesita conexión.</p>
+    </item>
+    <item>
+      <title><gui>Con sello de tiempo (B-T)</gui></title>
+      <p>Una autoridad de sellado de tiempo certifica la fecha y la hora de la firma.</p>
+    </item>
+    <item>
+      <title><gui>Validación a largo plazo (B-LT)</gui></title>
+      <p>Además del sello de tiempo, guarda en el documento la información necesaria para comprobar la firma años después, aunque el certificado haya vencido. Es el nivel recomendado.</p>
+    </item>
+    <item>
+      <title><gui>Archivo a largo plazo (B-LTA)</gui></title>
+      <p>Añade un sello de archivo que protege la firma frente a la obsolescencia de los algoritmos criptográficos. Para documentos que deban conservarse muchos años.</p>
+    </item>
+  </terms>
+
+  <section id="tsa">
+    <title>Qué hace falta</title>
+    <p>Los niveles B-T, B-LT y B-LTA necesitan una autoridad de sellado de tiempo (TSA) configurada en <guiseq><gui>Preferencias</gui><gui>Red</gui></guiseq> y conexión a internet (<link xref="autoridad-de-sellado-de-tiempo"/>). Sin TSA, esos niveles aparecen desactivados y solo se puede firmar en B-B.</p>
+    <p>Por defecto se marca <gui>Validación a largo plazo (B-LT)</gui> si hay una TSA configurada y el servicio de revocación de RENIEC responde; si no, <gui>Básica (B-B)</gui>, con un aviso. El nivel por defecto se cambia en <guiseq><gui>Preferencias</gui><gui>Firmas</gui><gui>Nivel por defecto</gui></guiseq>, y en cada firma se puede elegir otro.</p>
+    <p>Si la TSA no responde al firmar, berigna ofrece <gui style="button">Firmar sin sello de tiempo (B-B)</gui> o volver atrás para intentarlo más tarde.</p>
+  </section>
+</page>

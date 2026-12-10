@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="proxy" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="index#preferencias"/>
+    <link type="seealso" xref="tiempo-de-espera"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Salir a internet a través de un proxy.</desc>
+  </info>
+  <title>Proxy</title>
+
+  <p>En algunas redes, sobre todo de empresas e instituciones, la salida a internet pasa por un proxy. En <guiseq><gui>Preferencias</gui><gui>Red</gui><gui>Proxy</gui></guiseq> se elige:</p>
+  <terms>
+    <item><title><gui>El proxy del sistema</gui></title><p>Usa el que está configurado en el escritorio. Es el valor por defecto y sirve en la mayoría de los casos.</p></item>
+    <item><title><gui>Manual</gui></title><p>Usa el proxy de <gui>Dirección del proxy</gui>, que debe empezar por <code>http://</code> o <code>https://</code>; por ejemplo, <code>http://proxy.ejemplo.pe:3128</code>.</p></item>
+    <item><title><gui>Sin proxy</gui></title><p>Sale directamente a internet.</p></item>
+  </terms>
+  <p>El proxy se usa para la autoridad de sellado de tiempo, el servicio de revocación de RENIEC y la lista de confianza de INDECOPI. Si no se sabe qué proxy usar, quien administra la red puede decirlo.</p>
+</page>

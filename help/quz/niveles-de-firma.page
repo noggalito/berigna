@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="niveles-de-firma" xml:lang="quz-PE">
+  <info>
+    <link type="guide" xref="index#firmar"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Sapalla, pacha selloyuq, unay pachapaq chiqaqchay, unay pachapaq waqaychay.</desc>
+  </info>
+  <title>Firmaq patankuna</title>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="aviso.xml"/>
+
+  <p>Patam akllan hayk'a willakuy firmawan kuska rinanta, hayk'a unaytataq chiqaqchakunanta. Tawa patakunaqa Europap ETSI kamachiyninkunam, Firma Perúpas huk chiqaqchaqkunapas chaykunata llamk'achinku.</p>
+  <terms>
+    <item>
+      <title><gui>Sapalla (B-B)</gui></title>
+      <p>Mana pacha selloyuq firma. P'unchawtapas horatapas computadoralla nin, manataq pipas chiqaqchanchu. Manan internetta necesitanchu.</p>
+    </item>
+    <item>
+      <title><gui>Pacha selloyuq (B-T)</gui></title>
+      <p>Huk pacha sello churaqmi firmaq p'unchawninta horantapas chiqaqchan.</p>
+    </item>
+    <item>
+      <title><gui>Unay pachapaq chiqaqchay (B-LT)</gui></title>
+      <p>Pacha sellomanta aswanqa, watakuna qhipamanpas firmata chiqaqchanapaq willakuytapas qillqapi waqaychan, certificado pachan tukusqaña kaptinpas. Kaytam niyku.</p>
+    </item>
+    <item>
+      <title><gui>Unay pachapaq waqaychay (B-LTA)</gui></title>
+      <p>Huk waqaychana sellota yapan, firmata criptografía algoritmokuna machuyasqanmanta amachanapaq. Achka watakuna waqaychanapaq qillqakunapaq.</p>
+    </item>
+  </terms>
+
+  <section id="tsa">
+    <title>Imakuna necesitakun</title>
+    <p>B-T, B-LT, B-LTA patakunaqa <guiseq><gui>Akllanakuna</gui><gui>Llika</gui></guiseq> nisqapi churasqa pacha sello churaqta (TSA), internetman tinkuytapas necesitanku (<link xref="autoridad-de-sellado-de-tiempo"/>). Mana TSA kaptinqa, chay patakuna mana llamk'aqmi rikukunku, B-Bllapitaq firmakun.</p>
+    <p>Ñawpaqmantaqa <gui>Unay pachapaq chiqaqchay (B-LT)</gui> akllasqa kashan, TSA churasqa kaptin, RENIECpa anulasqa qhawana servicion kutichiptinpas; mana chayqa, <gui>Sapalla (B-B)</gui>, huk willakuywan. Ñawpaq akllasqa pataqa <guiseq><gui>Akllanakuna</gui><gui>Firmakuna</gui><gui>Ñawpaq akllasqa pata</gui></guiseq> nisqapi t'ikrakun, sapa firmapitaq huktapas akllakunmanmi.</p>
+    <p>Firmashaspa TSA mana kutichiptinqa, berignaqa <gui style="button">Mana pacha sellowan firmay (B-B)</gui> nisqata, utaq qhipaman wakmanta kallpachanapaq kutiyta, rikuchin.</p>
+  </section>
+</page>

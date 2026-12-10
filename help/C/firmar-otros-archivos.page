@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="firmar-otros-archivos" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="index#firmar"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Firmas XAdES para XML y CAdES para cualquier archivo.</desc>
+  </info>
+  <title>Firmar XML y otros archivos</title>
+
+  <p>Además de PDF, berigna firma documentos XML y cualquier otro archivo. Se abren igual que un PDF; en lugar de la vista previa se muestran el nombre, el tamaño, el tipo y el SHA-256 del archivo, y, si es texto, su comienzo. Estos datos identifican el archivo que se va a firmar y conviene revisarlos antes de firmar. Los pasos siguientes (nivel, datos de la firma y PIN) son los de <link xref="firmar-un-pdf"/>.</p>
+
+  <section id="xml">
+    <title>Documentos XML (XAdES)</title>
+    <terms>
+      <item><title><gui>XAdES, envuelta</gui></title><p>La firma va dentro de una copia del documento XML. Es la recomendada para XML.</p></item>
+      <item><title><gui>XAdES, envolvente</gui></title><p>El documento XML va dentro de la firma.</p></item>
+      <item><title><gui>XAdES, separada (.xsig)</gui></title><p>La firma va en un archivo <file>.xsig</file> aparte, y el documento no cambia. Quien la verifique necesita los dos archivos. Firma Perú no valida firmas <file>.xsig</file>; otros validadores, como DSS, sí.</p></item>
+    </terms>
+    <p>berigna no firma en forma envuelta un XML que ya está firmado, porque rompería la firma que tiene; en ese caso se elige la separada o la envolvente. Tampoco firma un XML que declara un DTD (<code>DOCTYPE</code>): se guarda una copia sin él y se firma esa copia.</p>
+  </section>
+
+  <section id="otros">
+    <title>Cualquier otro archivo (CAdES)</title>
+    <terms>
+      <item><title><gui>CAdES, separada (.p7s)</gui></title><p>La firma va en un archivo <file>.p7s</file> aparte, y el original no cambia. Quien la verifique necesita los dos archivos.</p></item>
+      <item><title><gui>CAdES, envolvente (.p7m)</gui></title><p>Un archivo <file>.p7m</file> contiene la firma y una copia del archivo.</p></item>
+    </terms>
+    <note>
+      <p>Firma Perú no reconoce la extensión <file>.p7m</file>. Para validar allí una firma envolvente, se cambia la extensión a <file>.p7s</file> y se sube primero el archivo original, que berigna puede guardar desde la verificación (<gui>Guardar el contenido firmado</gui>).</p>
+    </note>
+  </section>
+
+  <p>El formato por defecto de cada tipo de archivo se elige en la firma por lotes (<link xref="firma-por-lotes"/>).</p>
+</page>

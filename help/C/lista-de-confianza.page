@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="lista-de-confianza" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="index#preferencias"/>
+    <link type="seealso" xref="verificacion-de-firmas"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Las entidades de certificación en las que confía berigna.</desc>
+  </info>
+  <title>Lista de confianza</title>
+
+  <p>Una firma solo es válida si el certificado del firmante lleva a una entidad de certificación de confianza. berigna trae los certificados raíz de la Infraestructura Oficial de Firma Electrónica (IOFE), entre ellos los de RENIEC, que emite los certificados del DNIe.</p>
+  <p>A esos certificados añade las entidades de certificación y las autoridades de sellado de tiempo acreditadas por INDECOPI, que publica su lista de confianza firmada. berigna comprueba la firma de la lista y la descarga una vez al día. Así reconoce también las firmas hechas con certificados de otras entidades acreditadas, no solo los del DNIe.</p>
+
+  <section id="preferencias">
+    <title>En las Preferencias</title>
+    <p>En <guiseq><gui>Preferencias</gui><gui>Confianza</gui></guiseq>:</p>
+    <list>
+      <item><p><gui>Lista de confianza de INDECOPI</gui> muestra el número de la lista en uso, cuándo se emitió, hasta cuándo está vigente y cuántas entidades acreditadas trae. <gui style="button">Actualizar ahora</gui> la descarga en el momento.</p></item>
+      <item><p><gui>Certificados de confianza</gui> lista los certificados raíz e intermedios con los que se comprueban las firmas, separados por su origen. Si hay dudas sobre alguno, se puede comparar su SHA-256 con la fuente oficial.</p></item>
+    </list>
+    <p>Si la lista no se puede descargar o su firma no es válida, berigna sigue usando los certificados raíz que trae, y lo avisa. Lo mismo pasa si la lista está desactualizada.</p>
+  </section>
+</page>

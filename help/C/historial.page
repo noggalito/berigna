@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="historial" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="index#verificar"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>La lista de lo firmado y verificado en este equipo.</desc>
+  </info>
+  <title>Historial</title>
+
+  <p>El <gui>Historial</gui> del menú principal lista los documentos firmados y verificados en el equipo: la fecha, la operación, el resultado, el nivel, el firmante y el SHA-256 de cada archivo. Se guarda solo en el equipo y no sale de él. Es un registro para el propio control; la prueba de una firma son los documentos firmados, no el historial.</p>
+  <list>
+    <item><p>El buscador filtra por nombre, firmante o SHA-256.</p></item>
+    <item><p><gui style="button">Exportar a CSV</gui> guarda el historial en una hoja de cálculo.</p></item>
+    <item><p><gui style="button">Borrar el historial</gui> borra todas las filas. Los documentos firmados no se tocan.</p></item>
+  </list>
+  <p>En <guiseq><gui>Preferencias</gui><gui>General</gui></guiseq> se desactiva el historial con <gui>Guardar un historial</gui>. Por defecto guarda solo el nombre de cada archivo; con <gui>Guardar la ruta completa de los archivos</gui>, también su carpeta.</p>
+</page>

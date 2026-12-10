@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="proxy" xml:lang="quz-PE">
+  <info>
+    <link type="guide" xref="index#preferencias"/>
+    <link type="seealso" xref="tiempo-de-espera"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Huk proxynintakama internetman lluqsiy.</desc>
+  </info>
+  <title>Proxy</title>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="aviso.xml"/>
+
+  <p>Wakin llikakunapi, aswanqa empresakunapi institucionkunapi ima, internetman lluqsiyqa huk proxynintakamam rin. <guiseq><gui>Akllanakuna</gui><gui>Llika</gui><gui>Proxy</gui></guiseq> nisqapi akllakun:</p>
+  <terms>
+    <item><title><gui>Sistemaq proxynin</gui></title><p>Escritoriopi churasqa proxyta llamk'achin. Ñawpaqmanta akllasqam, yaqa llapanpaqtaq allin.</p></item>
+    <item><title><gui>Makiwan</gui></title><p><gui>Proxyq tiyanan</gui> nisqapi proxyta llamk'achin, <code>http://</code> utaq <code>https://</code> nisqawan qallarinan; kayhina, <code>http://proxy.ejemplo.pe:3128</code>.</p></item>
+    <item><title><gui>Mana proxyyuq</gui></title><p>Chiqanmanta internetman lluqsin.</p></item>
+  </terms>
+  <p>Proxyqa pacha sello churaqpaq, RENIECpa anulasqa qhawana servicionpaq, INDECOPIpa iñisqa listanpaqpas llamk'achikun. Ima proxy kasqanta mana yachaspaqa, llikata kamachiq runa willanman.</p>
+</page>

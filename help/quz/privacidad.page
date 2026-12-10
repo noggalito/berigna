@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="privacidad" xml:lang="quz-PE">
+  <info>
+    <link type="guide" xref="index#problemas"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>berigna ima willakuykunata llamk'achisqan, computadoramanta imakuna lluqsisqanpas.</desc>
+  </info>
+  <title>Amachay, sapallan kaypas</title>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="aviso.xml"/>
+
+  <list>
+    <item><p>DNIeq pakasqa llavenqa manan hayk'appas chipmanta lluqsinchu: DNIeqa ukhunpim firman.</p></item>
+    <item><p>PINqa firmashaspallam memoriapi kan. Manan discopi, registropi, willakuykunapipas waqaychakunchu.</p></item>
+    <item><p>Qillqakunaqa computadorapim ruwakun, manataqmi mayman wichachikunchu.</p></item>
+    <item><p>Llikamanqa qillqap hashnillan, pacha sello churaqman, certificadop serie yupayninllataq, anulasqa qhawana servicioman (OCSP), lluqsin. Chaymanta aswanqa, berignaqa INDECOPIpa iñisqa listanta uraqachin.</p></item>
+    <item><p>berignaqa manan telemetríayuqchu, manataqmi kikillanmanta pantaymanta willakuykunata apachinchu.</p></item>
+    <item><p>Ruwasqakunapas técnico registropas computadorallapim waqaychakun (<link xref="historial"/>).</p></item>
+  </list>
+  <p>berignap fuente códigonqa llapanpaqmi, <link href="https://github.com/noggalito/berigna">github.com/noggalito/berigna</link> nisqapi, pipas qhawarinmanmi.</p>
+</page>

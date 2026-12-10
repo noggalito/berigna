@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="problemas-frecuentes" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="index#problemas"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>El PIN, el certificado, el lector y los validadores.</desc>
+  </info>
+  <title>Problemas frecuentes</title>
+
+  <terms>
+    <item>
+      <title>El PIN está bloqueado</title>
+      <p>Tras varios intentos fallidos, el DNIe bloquea el PIN. Se desbloquea en la plataforma Ciudadano Digital de RENIEC o en una agencia de RENIEC. berigna avisa cuántos intentos quedan antes de llegar a ese punto.</p>
+    </item>
+    <item>
+      <title>El certificado venció</title>
+      <p>Los certificados del DNIe duran cuatro años, aunque el DNI siga vigente. Se renuevan en la plataforma Ciudadano Digital de RENIEC. berigna avisa cuando faltan pocos días.</p>
+    </item>
+    <item>
+      <title>El certificado fue revocado</title>
+      <p>Un certificado revocado no sirve para firmar. Hay que acudir a RENIEC.</p>
+    </item>
+    <item>
+      <title>berigna no ve el lector</title>
+      <p>Hay que abrir el <link xref="diagnostico-del-lector">Diagnóstico</link>. Lo más común es que el servicio <sys>pcscd</sys> no esté activo, o que el lector ya estuviera conectado al instalar berigna en Ubuntu; en ese caso, basta con desconectarlo y volver a conectarlo.</p>
+    </item>
+    <item>
+      <title>Otro programa está usando el DNIe</title>
+      <p>Hay que cerrar el otro programa de firma y volver a intentarlo.</p>
+    </item>
+    <item>
+      <title>Solo se puede firmar en B-B</title>
+      <p>Falta una autoridad de sellado de tiempo (<link xref="autoridad-de-sellado-de-tiempo"/>), no hay conexión, o el servicio de revocación de RENIEC no respondió. El Diagnóstico dice cuál de las tres.</p>
+    </item>
+    <item>
+      <title>La verificación dice que no se pudo determinar</title>
+      <p>Casi siempre falta conexión para comprobar la revocación de un certificado. Se vuelve a intentar más tarde, con conexión, con <gui style="button">Verificar de nuevo</gui>.</p>
+    </item>
+    <item>
+      <title>Firma Perú no acepta la firma</title>
+      <p>Firma Perú no reconoce la extensión <file>.p7m</file> ni valida firmas <file>.xsig</file> (<link xref="firmar-otros-archivos"/>). Las demás firmas de berigna se validan allí normalmente.</p>
+    </item>
+    <item>
+      <title>El PDF no se puede firmar</title>
+      <p>El PDF está dañado o protegido, o su autor lo certificó para que no admita más firmas. Si el archivo cambió después de abrirlo, berigna pide volver a abrirlo y revisarlo antes de firmar.</p>
+    </item>
+  </terms>
+  <p>Si el problema sigue, se puede escribir a <link href="mailto:berigna@noggalito.com">berigna@noggalito.com</link> o abrir una incidencia en <link href="https://github.com/noggalito/berigna/issues">github.com/noggalito/berigna</link>, con el informe del Diagnóstico.</p>
+</page>
