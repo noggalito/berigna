@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-ARQ-002 |
-| Versión | 0.4.1 |
+| Versión | 0.4.2 |
 | Estado | Borrador |
-| Fecha | 2026-11-18 |
+| Fecha | 2026-12-10 |
 | Responsable | noggalito |
 
 ## 1. Firma PAdES (nivel seleccionable)
@@ -63,6 +63,7 @@ Notas:
 
 - Si la TSA falla en el paso del sello, no queda ningún archivo escrito (todo ocurre en memoria o en un temporal). Se ofrece reintentar o bajar a B-B (CU-01, 7a).
 - En B-LT, los datos de validación incluyen también los de la cadena del certificado de la TSA.
+- En B-LTA, el sello de documento es la última revisión del PDF: después de él no se agregan los datos de validación de su propio certificado, que se incorporan al renovarlo ([#111](https://github.com/noggalito/berigna/issues/111)). Así el sello cubre el documento entero, y el validador de Firma Perú no da «Resultado indeterminado» por una revisión que ninguna firma protege. En B-LT eso es inevitable, porque el DSS va después de la firma.
 - La operación en el chip es una sola por firma. El resto del trabajo ocurre fuera del chip.
 - Si un servicio falla después de que el chip ha firmado (datos de validación, ruta de la TSA que no se puede construir, sello de documento), la firma no se pierde: se escribe con el nivel alcanzado y `SignResult.level_note` dice por qué es inferior al pedido.
 

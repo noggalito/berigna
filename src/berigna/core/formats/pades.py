@@ -179,14 +179,15 @@ def _add_validation_info(pdf: bytes, field_name: str, context: ValidationContext
     return output.getvalue()
 
 
-def _add_document_timestamp(
-    pdf: bytes, timestamper: TimeStamper, context: ValidationContext, digest: str
-) -> bytes:
+def _add_document_timestamp(pdf: bytes, timestamper: TimeStamper, digest: str) -> bytes:
+    """The document time-stamp is the last revision: no validation data for it is appended
+    after it, so the whole document stays covered (Firma Perú marks anything after the last
+    signature or stamp as unprotected). That data is added when the stamp is renewed (#111)."""
     writer, existing = _open(pdf)
     stamper = signers.PdfTimeStamper(
         timestamper, field_name=_next_name(_TIMESTAMP_PREFIX, existing)
     )
-    output = asyncio.run(stamper.async_timestamp_pdf(writer, digest, validation_context=context))
+    output = asyncio.run(stamper.async_timestamp_pdf(writer, digest))
     return output.getvalue()  # type: ignore[no-any-return]
 
 
@@ -248,7 +249,7 @@ def sign_pdf_pades(
     if level is SignatureLevel.B_LT:
         return PadesResult(data, SignatureLevel.B_LT)
     try:
-        data = _add_document_timestamp(data, stamper, context, opts.digest)
+        data = _add_document_timestamp(data, stamper, opts.digest)
     except (*_SERVICE_ERRORS, *LATER_TIMESTAMP_ERRORS) as exc:
         return PadesResult(data, SignatureLevel.B_LT, f"document time-stamp not added: {exc}")
     return PadesResult(data, SignatureLevel.B_LTA)
