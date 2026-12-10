@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="diagnostico-del-lector" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="index#problemas"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Comprobar el lector, el DNIe y los servicios, y pedir ayuda.</desc>
+  </info>
+  <title>Diagnóstico</title>
+
+  <p>El <gui>Diagnóstico</gui> del menú principal comprueba en orden todo lo que hace falta para firmar, y no pide el PIN:</p>
+  <terms>
+    <item><title><gui>Servicio de tarjetas inteligentes (pcscd)</gui></title><p>El servicio del sistema que habla con los lectores. Si no está activo, se instala y se activa con <cmd>sudo apt install pcscd &amp;&amp; sudo systemctl enable --now pcscd.socket</cmd>.</p></item>
+    <item><title><gui>Lector de tarjetas</gui></title><p>Si hay un lector conectado y cuál es. Si el lector está conectado pero el servicio no puede abrirlo, hay que desconectarlo y volver a conectarlo.</p></item>
+    <item><title><gui>DNIe</gui></title><p>Si hay un DNIe compatible en el lector.</p></item>
+    <item><title><gui>Certificado de firma</gui></title><p>De quién es y hasta cuándo está vigente.</p></item>
+    <item><title><gui>Confianza y revocación</gui></title><p>Si el certificado es de confianza y no está revocado, comprobado en línea con RENIEC.</p></item>
+    <item><title><gui>Autoridad de sellado de tiempo</gui></title><p>Si hay una configurada y responde (<link xref="autoridad-de-sellado-de-tiempo"/>).</p></item>
+  </terms>
+  <p>Cada paso dice qué encontró y qué hacer. Si un paso falla, los siguientes no se comprueban. <gui style="button">Comprobar de nuevo</gui> repite todo, por ejemplo, después de reconectar el lector.</p>
+
+  <section id="ayuda">
+    <title>Pedir ayuda</title>
+    <p><gui style="button">Copiar el informe</gui> copia el resultado al portapapeles para pegarlo en un correo o en una incidencia. El informe no incluye el PIN, y el DNI va enmascarado.</p>
+    <p><gui style="button">Abrir la carpeta del registro</gui> abre la carpeta con el registro técnico de berigna, que tampoco guarda el PIN.</p>
+    <p>Si berigna se cerró por un fallo inesperado, al abrirlo de nuevo lo avisa y ofrece copiar un informe del fallo para enviarlo como incidencia. Conviene revisarlo antes de enviarlo, porque puede nombrar archivos o carpetas del equipo. berigna no envía nada por su cuenta.</p>
+  </section>
+</page>

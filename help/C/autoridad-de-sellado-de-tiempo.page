@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="autoridad-de-sellado-de-tiempo" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="index#preferencias"/>
+    <link type="seealso" xref="niveles-de-firma"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>La TSA que certifica la fecha y la hora de las firmas.</desc>
+  </info>
+  <title>Autoridad de sellado de tiempo</title>
+
+  <p>Una autoridad de sellado de tiempo (TSA) es un servicio que certifica que la firma existía en una fecha y una hora. Hace falta para los niveles B-T, B-LT y B-LTA (<link xref="niveles-de-firma"/>). Para firmar en B-B no hace falta.</p>
+  <p>berigna no trae ninguna TSA configurada: cada persona usa la que tenga contratada. Debe ser una TSA acreditada ante INDECOPI. berigna rechaza los sellos de una TSA cuyo certificado no venga de una entidad acreditada.</p>
+
+  <section id="configurar">
+    <title>Configurarla</title>
+    <steps>
+      <item><p>Abrir <guiseq><gui>Preferencias</gui><gui>Red</gui></guiseq>.</p></item>
+      <item><p>Escribir en <gui>Dirección de la autoridad de sellado de tiempo</gui> la dirección que da el proveedor, que empieza por <code>http://</code> o <code>https://</code>.</p></item>
+      <item><p>Si el proveedor da un usuario y una contraseña, elegir <gui>Usuario y contraseña</gui> en <gui>Autenticación</gui> y escribirlos.</p></item>
+      <item><p>Pulsar <gui style="button">Probar</gui>. Si todo está bien, berigna dice que la autoridad respondió y es de confianza.</p></item>
+    </steps>
+  </section>
+
+  <section id="credenciales">
+    <title>El usuario y la contraseña</title>
+    <p>Se guardan en el llavero de la sesión del escritorio, nunca en un archivo de configuración, y quedan asociados a la dirección de esa TSA: no se envían a ninguna otra. <gui style="button">Olvidar el usuario y la contraseña</gui> los borra del llavero.</p>
+    <p>Si la TSA no los acepta, berigna lo dice antes de pedir el PIN. Se revisan en <guiseq><gui>Preferencias</gui><gui>Red</gui></guiseq>, o se firma sin sello de tiempo (B-B).</p>
+    <note>
+      <p>A la TSA solo se envía el hash del documento, nunca el documento ni datos de quien firma.</p>
+    </note>
+  </section>
+</page>

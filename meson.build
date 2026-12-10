@@ -20,5 +20,6 @@ subdir('data')
 subdir('src')
 subdir('bin')
 subdir('po')
+subdir('help')
 
 gnome.post_install(glib_compile_schemas: true, gtk_update_icon_cache: true)

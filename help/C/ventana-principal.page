@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="ventana-principal" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="index#primeros-pasos"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Abrir documentos, el estado del DNIe y el menú principal.</desc>
+  </info>
+  <title>La ventana principal</title>
+
+  <p>Al abrir berigna se ve una sola ventana. Un documento se abre de tres maneras:</p>
+  <list>
+    <item><p>Con el botón <gui>Abrir documento…</gui>.</p></item>
+    <item><p>Arrastrando el archivo a la ventana.</p></item>
+    <item><p>Desde el administrador de archivos, con <gui>Firmar con berigna</gui> o <gui>Verificar firma</gui> (<link xref="desde-archivos"/>).</p></item>
+  </list>
+  <p>berigna decide qué hacer según el documento. Un documento que ya tiene firmas se verifica primero, y desde el resultado se le puede añadir otra firma. Un documento sin firmas se prepara para firmar.</p>
+
+  <section id="estado">
+    <title>El estado del lector y del DNIe</title>
+    <p>La barra inferior de la ventana dice en todo momento qué encuentra berigna:</p>
+    <terms>
+      <item><title><gui>DNIe listo</gui></title><p>Se puede firmar.</p></item>
+      <item><title><gui>Inserta tu DNIe en el lector</gui></title><p>Hay un lector, pero no tiene ninguna tarjeta.</p></item>
+      <item><title><gui>Conecta un lector de tarjetas</gui></title><p>No hay ningún lector conectado.</p></item>
+      <item><title><gui>Tarjeta no compatible</gui></title><p>La tarjeta del lector no es un DNIe versión 2.</p></item>
+      <item><title><gui>El servicio de tarjetas inteligentes (pcscd) no está en funcionamiento</gui></title><p>Falta el servicio del sistema que habla con los lectores. <link xref="diagnostico-del-lector"/> explica cómo activarlo.</p></item>
+    </terms>
+    <p>Para verificar firmas no hacen falta ni el lector ni el DNIe.</p>
+  </section>
+
+  <section id="menu">
+    <title>El menú principal</title>
+    <p>El botón de menú de la barra superior tiene:</p>
+    <terms>
+      <item><title><gui>Firmar varios documentos…</gui></title><p><link xref="firma-por-lotes"/></p></item>
+      <item><title><gui>Preferencias</gui></title><p><link xref="preferencias"/></p></item>
+      <item><title><gui>Historial</gui></title><p><link xref="historial"/></p></item>
+      <item><title><gui>Diagnóstico</gui></title><p><link xref="diagnostico-del-lector"/></p></item>
+      <item><title><gui>Ayuda</gui></title><p>Este manual, que funciona sin conexión. También se abre con <key>F1</key>.</p></item>
+      <item><title><gui>Acerca de berigna</gui></title><p>La versión, la licencia y los créditos.</p></item>
+    </terms>
+  </section>
+</page>

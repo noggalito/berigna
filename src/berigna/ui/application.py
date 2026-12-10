@@ -39,6 +39,7 @@ from berigna.core.trust.tsl import extend_store  # noqa: E402
 from berigna.core.verification import Verification, verify_document  # noqa: E402
 from berigna.ui.credentials import Credentials, CredentialStore, Keyring, KeyringError  # noqa: E402
 from berigna.ui.diagnostics import offer_failure_report  # noqa: E402
+from berigna.ui.help import open_manual  # noqa: E402
 from berigna.ui.i18n import _, choose_language, set_language  # noqa: E402
 from berigna.ui.preferences import PreferencesDialog  # noqa: E402
 from berigna.ui.signing import SigningServices  # noqa: E402
@@ -115,6 +116,7 @@ class BerignaApplication(Adw.Application):
         self.apply_proxy()
         for name, callback, accels in (
             ("about", self._show_about, []),
+            ("help", self._show_help, ["F1"]),
             ("preferences", lambda *_args: self.show_preferences(), ["<Control>comma"]),
             ("diagnostics", lambda *_args: self.show_diagnostics(), []),
             ("history", lambda *_args: self.show_history(), ["<Control>h"]),
@@ -352,6 +354,9 @@ class BerignaApplication(Adw.Application):
     def _show_in_spanish(self, *_args: Any) -> None:
         if self.settings is not None:
             self.settings.set_string("ui-language", Language.ES_PE.value)
+
+    def _show_help(self, *_args: Any) -> None:
+        open_manual(self.main_window.window if self.main_window else None)
 
     def _show_about(self, *_args: Any) -> None:
         about = Adw.AboutDialog(

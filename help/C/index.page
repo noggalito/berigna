@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="guide" id="index" xml:lang="es-PE">
+  <info>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author copyright">
+      <name>noggalito</name>
+      <years>2026</years>
+    </credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Firmar y verificar documentos con el DNI electrónico peruano.</desc>
+  </info>
+  <title>Manual de usuario de berigna</title>
+
+  <media type="image" mime="image/svg+xml" src="figures/berigna-isologo-horizontal-color.svg" width="320">
+    <p>berigna</p>
+  </media>
+
+  <p>berigna firma y verifica documentos con el DNI electrónico (DNIe) peruano en GNU/Linux. Firma PDF, XML y cualquier otro archivo con los certificados del DNIe, desde el lector de tarjetas del equipo, y comprueba las firmas que traen los documentos recibidos. Todo se procesa en el equipo, y es software libre (GPL-3.0-or-later).</p>
+
+  <section id="primeros-pasos" style="2column">
+    <title>Primeros pasos</title>
+  </section>
+  <section id="firmar" style="2column">
+    <title>Firmar</title>
+  </section>
+  <section id="verificar" style="2column">
+    <title>Verificar</title>
+  </section>
+  <section id="preferencias" style="2column">
+    <title>Preferencias</title>
+  </section>
+  <section id="problemas" style="2column">
+    <title>Problemas</title>
+  </section>
+</page>

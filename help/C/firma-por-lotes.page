@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="firma-por-lotes" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="index#firmar"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Firmar varios documentos con un solo PIN.</desc>
+  </info>
+  <title>Firmar varios documentos</title>
+
+  <steps>
+    <item><p>En el menú principal, elegir <gui>Firmar varios documentos…</gui>. También se llega seleccionando varios archivos o una carpeta en Archivos y eligiendo <gui>Firmar con berigna</gui>.</p></item>
+    <item><p>Añadir los documentos con <gui style="button">Añadir documentos</gui> o <gui style="button">Añadir carpeta</gui>. Con <gui>Incluir las subcarpetas al añadir una carpeta</gui>, se añade también su contenido. <gui>Quitar de la lista</gui> saca un documento.</p></item>
+    <item><p>En <gui>Formato de la firma</gui>, elegir el formato de los <gui>Documentos XML</gui> y de los <gui>Otros archivos</gui>. Los PDF se firman siempre en PAdES.</p></item>
+    <item><p>Elegir el nivel de firma (<link xref="niveles-de-firma"/>).</p></item>
+    <item><p>Pulsar el botón <gui style="button">Firmar</gui>, que indica cuántos documentos se firmarán, revisar el resumen y escribir el PIN una sola vez.</p></item>
+  </steps>
+  <p>Las firmas de un lote no son visibles. Los archivos que no se pueden leer y las firmas sueltas (<file>.p7s</file>, <file>.xsig</file>) se dejan fuera del lote, y berigna dice cuántos. Mientras se firma, <gui style="button">Cancelar</gui> detiene el lote después del documento actual; lo ya firmado se conserva.</p>
+  <p>Al terminar, berigna muestra cuántos documentos se firmaron y el resultado de cada uno. <gui style="button">Exportar el informe…</gui> guarda ese resultado en un archivo CSV, y <gui style="button">Mostrar en la carpeta</gui> abre la carpeta de los documentos firmados.</p>
+</page>

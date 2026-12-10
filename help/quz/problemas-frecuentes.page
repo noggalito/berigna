@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="problemas-frecuentes" xml:lang="quz-PE">
+  <info>
+    <link type="guide" xref="index#problemas"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>PIN, certificado, lector, chiqaqchaqkunapas.</desc>
+  </info>
+  <title>Sapa kuti sasachakuykuna</title>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="aviso.xml"/>
+
+  <terms>
+    <item>
+      <title>PINqa wichqasqa kashan</title>
+      <p>Achka kuti pantasqamantaqa, DNIeqa PINta wichqan. RENIECpa Ciudadano Digital plataformanpi utaq RENIECpa huk oficinanpi kicharikun. berignaqa manaraq chayman chayashaspa hayk'a kuti puchusqanta willan.</p>
+    </item>
+    <item>
+      <title>Certificadop pachan tukurqan</title>
+      <p>DNIeq certificadonkunaqa tawa watallapaq allin, DNI allinraq kaptinpas. RENIECpa Ciudadano Digital plataformanpi musuqchakun. berignaqa pisi p'unchawkuna puchuptin willan.</p>
+    </item>
+    <item>
+      <title>Certificadoqa anulasqa</title>
+      <p>Anulasqa certificadoqa manan firmanapaq allinchu. RENIECman riy.</p>
+    </item>
+    <item>
+      <title>berignaqa lectorta manan rikunchu</title>
+      <p><link xref="diagnostico-del-lector">T'aqwiy</link> nisqata kichay. Aswan sapa kutiqa <sys>pcscd</sys> servicio mana llamk'ashanchu, utaq Ubuntupi berignata churashaspa lector tinkusqaña karqan; chaypiqa t'aqay, hinaspa wakmanta tinkuchiyllam.</p>
+    </item>
+    <item>
+      <title>Huk programam DNIeta llamk'achishan</title>
+      <p>Huk firma programata wichqay, wakmantataq kallpachay.</p>
+    </item>
+    <item>
+      <title>B-Bllapim firmakunman</title>
+      <p>Pacha sello churaqmi pisin (<link xref="autoridad-de-sellado-de-tiempo"/>), utaq mana tinkuy kanchu, utaq RENIECpa anulasqa qhawana servicion mana kutichirqanchu. T'aqwiyqa kimsantinmanta mayqin kasqantam nin.</p>
+    </item>
+    <item>
+      <title>Chiqaqchayqa mana yachakusqanta nin</title>
+      <p>Yaqa sapa kutim huk certificadop anulasqa kasqanta qhawarinapaq tinkuy pisin. Qhipaman tinkuywan wakmanta kallpachay, <gui style="button">Wakmanta chiqaqchay</gui> nisqawan.</p>
+    </item>
+    <item>
+      <title>Firma Perú firmata manan chaskinchu</title>
+      <p>Firma Perú <file>.p7m</file> extensionta manan riqsinchu, <file>.xsig</file> firmakunatapas manan chiqaqchanchu (<link xref="firmar-otros-archivos"/>). berignap huk firmankunaqa chaypi allintam chiqaqchakun.</p>
+    </item>
+    <item>
+      <title>PDFqa manan firmakunmanchu</title>
+      <p>PDFqa p'akisqa utaq amachasqa, utaq qillqaqnin mana aswan firmakunata chaskinanpaq certificarqan. Kichasqa qhipaman archivo t'ikrakuptinqa, berignaqa manaraq firmaspa wakmanta kichanapaq, qhawarinapaqpas mañakun.</p>
+    </item>
+  </terms>
+  <p>Sasachakuy qatipaptinqa, <link href="mailto:berigna@noggalito.com">berigna@noggalito.com</link> correoman qillqay, utaq <link href="https://github.com/noggalito/berigna/issues">github.com/noggalito/berigna</link> nisqapi huk incidenciata kichay, T'aqwiypa willakuyninwan.</p>
+</page>

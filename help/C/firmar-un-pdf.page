@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="firmar-un-pdf" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="index#firmar"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Los pasos para firmar un PDF con el DNIe.</desc>
+  </info>
+  <title>Firmar un PDF</title>
+
+  <steps>
+    <item><p>Conectar el lector, insertar el DNIe y esperar a que la barra inferior diga <gui>DNIe listo</gui>.</p></item>
+    <item><p>Abrir el PDF con <gui>Abrir documento…</gui> o arrastrándolo a la ventana. berigna muestra la vista previa del documento, con sus páginas.</p></item>
+    <item><p>Revisar el documento. Se firma exactamente lo que muestra la vista previa.</p></item>
+    <item><p>Elegir el nivel de firma. El recomendado ya viene marcado (<link xref="niveles-de-firma"/>).</p></item>
+    <item><p>Si se quiere, elegir en <gui>Datos de la firma</gui> un <gui>Motivo</gui> y una <gui>Ubicación</gui>. Los validadores de firmas, como Firma Perú, los muestran.</p></item>
+    <item><p>Si se quiere que la firma se vea en una página, elegir su apariencia en <gui>Firma visible</gui> y colocar el recuadro sobre la vista previa (<link xref="firma-visible"/>).</p></item>
+    <item><p>Pulsar <gui style="button">Firmar</gui>. berigna comprueba antes el certificado del DNIe y, si todo está bien, abre <gui>Confirmar la firma</gui>.</p></item>
+    <item><p>Revisar el resumen (documento, nivel y firmante), escribir el PIN del DNIe y pulsar <gui style="button">Firmar</gui>.</p></item>
+  </steps>
+  <p>El documento firmado se guarda como una copia, en la misma carpeta que el original y con el sufijo <file>-firmado</file>; el original no cambia. Al terminar, <gui style="button">Abrir</gui> muestra la copia firmada, <gui style="button">Mostrar en la carpeta</gui> abre su carpeta y <gui style="button">Verificar</gui> comprueba la firma recién hecha. La carpeta y el sufijo se cambian en <guiseq><gui>Preferencias</gui><gui>Firmas</gui></guiseq>.</p>
+
+  <section id="pin">
+    <title>El PIN</title>
+    <list>
+      <item><p>El PIN solo se pide al final, una vez por firma, y nunca se guarda.</p></item>
+      <item><p>Si el PIN es incorrecto, berigna no lo vuelve a enviar solo: avisa cuántos intentos quedan antes de que el DNIe se bloquee. Conviene revisarlo con calma antes de intentarlo otra vez.</p></item>
+      <item><p>Un PIN bloqueado se desbloquea en la plataforma Ciudadano Digital de RENIEC o en una agencia de RENIEC.</p></item>
+      <item><p>Si se cierra el diálogo o se pulsa <gui style="button">Cancelar</gui>, la firma se cancela y el PIN no se envía.</p></item>
+    </list>
+  </section>
+
+  <section id="avisos">
+    <title>Avisos antes de firmar</title>
+    <list>
+      <item><p>Si el certificado del DNIe vence pronto, berigna lo avisa con la fecha. Los certificados se renuevan en la plataforma Ciudadano Digital de RENIEC.</p></item>
+      <item><p>Si no se pudo comprobar en línea que el certificado no está revocado, solo es posible la firma básica (B-B).</p></item>
+      <item><p>Si alguna de las firmas que ya tiene el documento no es válida, berigna lo advierte; la nueva firma se añade igualmente.</p></item>
+      <item><p>Un PDF que su autor certificó para que no se modifique no admite más firmas.</p></item>
+    </list>
+  </section>
+</page>

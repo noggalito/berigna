@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="privacidad" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="index#problemas"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Qué datos usa berigna y qué sale del equipo.</desc>
+  </info>
+  <title>Seguridad y privacidad</title>
+
+  <list>
+    <item><p>La clave privada del DNIe nunca sale del chip: el DNIe firma por dentro.</p></item>
+    <item><p>El PIN solo está en memoria durante la firma. No se guarda en disco, ni en el registro, ni en los informes.</p></item>
+    <item><p>Los documentos se procesan en el equipo y no se suben a ningún sitio.</p></item>
+    <item><p>Solo salen a la red el hash del documento, hacia la autoridad de sellado de tiempo, y el número de serie del certificado, hacia el servicio de revocación (OCSP). Además, berigna descarga la lista de confianza de INDECOPI.</p></item>
+    <item><p>berigna no tiene telemetría ni envía informes de fallos por su cuenta.</p></item>
+    <item><p>El historial y el registro técnico se guardan solo en el equipo (<link xref="historial"/>).</p></item>
+  </list>
+  <p>El código fuente de berigna es público, en <link href="https://github.com/noggalito/berigna">github.com/noggalito/berigna</link>, y cualquiera puede revisarlo.</p>
+</page>

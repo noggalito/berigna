@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="diagnostico-del-lector" xml:lang="quz-PE">
+  <info>
+    <link type="guide" xref="index#problemas"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Lectorta, DNIeta, serviciokunatapas qhawariy, yanapaytataq mañakuy.</desc>
+  </info>
+  <title>T'aqwiy</title>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="aviso.xml"/>
+
+  <p>Hatun menúpi <gui>T'aqwiy</gui> nisqaqa firmanapaq llapan necesitakuqkunata siqinpi qhawarin, manataqmi PINta mañakunchu:</p>
+  <terms>
+    <item><title><gui>Tarjetakunaq servicion (pcscd)</gui></title><p>Lectorkunawan rimaq sistemap servicion. Mana llamk'ashaptinqa, <cmd>sudo apt install pcscd &amp;&amp; sudo systemctl enable --now pcscd.socket</cmd> nisqawan churakun, kicharikuntaq.</p></item>
+    <item><title><gui>Tarjeta lector</gui></title><p>Lector tinkusqa kasqanta, mayqin kasqantapas. Lector tinkusqa kaspa servicio mana kichayta atiptinqa, t'aqay, hinaspa wakmanta tinkuchiy.</p></item>
+    <item><title><gui>DNIe</gui></title><p>Lectorpi llamk'aq DNIe kasqanta.</p></item>
+    <item><title><gui>Firmanapaq certificado</gui></title><p>Pipa kasqanta, hayk'akama allin kasqantapas.</p></item>
+    <item><title><gui>Iñiy, anulasqa kaypas</gui></title><p>Certificado iñisqa kasqanta, mana anulasqa kasqantapas, RENIECwan internetpi qhawarisqa.</p></item>
+    <item><title><gui>Pacha sello churaq</gui></title><p>Huk churasqa kasqanta, kutichisqantapas (<link xref="autoridad-de-sellado-de-tiempo"/>).</p></item>
+  </terms>
+  <p>Sapa ruwaymi imata tarisqanta, imata ruwanatapas nin. Huk ruway pantaptinqa, qhipankunaqa manan qhawarikunchu. <gui style="button">Wakmanta qhawariy</gui> nisqaqa llapanta kutipan, kayhina, lectorta wakmanta tinkuchispa.</p>
+
+  <section id="ayuda">
+    <title>Yanapayta mañakuy</title>
+    <p><gui style="button">Willakuyta kikinchay</gui> nisqaqa lluqsisqanta portapapelesman kikinchan, huk correopi utaq huk incidenciapi k'askachinapaq. Willakuyqa manan PINniyuqchu, DNIpas pakasqa.</p>
+    <p><gui style="button">Registro carpetata kichay</gui> nisqaqa berignap técnico registronniyuq carpetata kichan; chaypas manan PINta waqaychanchu.</p>
+    <p>berigna mana suyasqa pantaywan wichqakuptinqa, wakmanta kichaspa chayta willan, pantaymanta willakuyta kikinchanapaqtaq qun, incidencia hina apachinapaq. Manaraq apachispa qhawariy, computadorap archivonkunata utaq carpetankunata sutichinmanraykum. berignaqa manan kikillanmanta imatapas apachinchu.</p>
+  </section>
+</page>

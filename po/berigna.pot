@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 18:55-0500\n"
+"POT-Creation-Date: 2026-12-09 22:38-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -141,6 +141,10 @@ msgid "_Diagnosis"
 msgstr ""
 
 #: data/ui/window.blp:116
+msgid "_Help"
+msgstr ""
+
+#: data/ui/window.blp:121
 msgid "_About berigna"
 msgstr ""
 
@@ -832,7 +836,7 @@ msgstr ""
 msgid "Verification"
 msgstr ""
 
-#: src/berigna/ui/application.py:361
+#: src/berigna/ui/application.py:366
 msgid "Sign and verify documents with your Peruvian DNIe."
 msgstr ""
 
@@ -1016,7 +1020,7 @@ msgstr ""
 msgid "Checking…"
 msgstr ""
 
-#: src/berigna/ui/help.py:42 src/berigna/ui/help.py:46
+#: src/berigna/ui/help.py:63 src/berigna/ui/help.py:67
 msgid "More Information"
 msgstr ""
 

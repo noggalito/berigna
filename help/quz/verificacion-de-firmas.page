@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="verificacion-de-firmas" xml:lang="quz-PE">
+  <info>
+    <link type="guide" xref="index#verificar"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Huk qillqap firmankunata qhawariy, willakuytataq hurquy.</desc>
+  </info>
+  <title>Huk qillqap firmankunata chiqaqchay</title>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="aviso.xml"/>
+
+  <p>Chiqaqchanapaqqa firmasqa qillqata kichayllam: firmasqa PDF, <file>.p7s</file> utaq <file>.p7m</file> firma, firmasqa XML, utaq <file>.xsig</file> firma. Manan lectorpas DNIepas necesitakunchu, ichaqa internetmi necesitakun certificadokuna anulasqa kasqanta qhawarinapaq; chay qhawariyqa wakin segundokunata unayanman.</p>
+
+  <section id="resultado">
+    <title>Imayna lluqsisqan</title>
+    <p>berignaqa sapa firmata kimsa lluqsiykunamanta hukninwan rikuchin:</p>
+    <terms>
+      <item><title><gui>Firmaqa chiqaqmi.</gui></title><p>Firmasqanmanta ukhunqa manan t'ikrakunchu, firmaqpa certificadonqa iñisqa certificación entidadmanmi chayan, manataqmi anulasqachu karqan.</p></item>
+      <item><title><gui>Firmaqa manan chiqaqchu.</gui></title><p>Imapas chiqaqtam mana allinchu, kayhina: firmasqa qhipaman ukhun t'ikrakurqan, utaq firmashaspa certificado anulasqaña karqan.</p></item>
+      <item><title><gui>Manan yachakunchu firma chiqaq kasqanta.</gui></title><p>Akllanapaq willakuy pisin, kayhina: mana tinkuyraykum anulasqa kasqanta mana qhawarikurqanchu, utaq certificado pachan tukurqan, manataq ima willakuypas ima pachapi firmakusqanta chiqaqchanchu. Achka kutipiqa tinkuywan wakmanta kallpachayllam, <gui style="button">Wakmanta chiqaqchay</gui> nisqawan.</p></item>
+    </terms>
+    <p>Sapa lluqsiypa waqtanpi imarayku kasqan, pi firmasqan, ima horapi firmasqanpas willakun. Horata huk pacha sello churaq chiqaqchaptinqa, chayta nin; firmaqpa computadorallan nisqa kaptinqa, chaytapas nin. PDFpiqa, qhipa firmamanta qillqa t'ikrakusqanta, sapa firma llapan qillqata utaq huk partellanta p'istusqantapas berigna willan.</p>
+    <p><gui>Técnico willakuykuna</gui> nisqaqa sapa firmap llapan willakuyninkunata rikuchin: formato, pata, ETSI EN 319 102-1 código, certificadokuna, pacha sellokuna ima.</p>
+    <note>
+      <p>berignaqa Infraestructura Oficial de Firma Electrónica (IOFE) nisqap certificación entidadninkunapi, INDECOPIpa iñisqa listanpi kaqkunapipas iñin (<link xref="lista-de-confianza"/>). Chay infraestructurap hawanmanta certificadowan ruwasqa firmaqa manan chiqaqchu lluqsin.</p>
+    </note>
+  </section>
+
+  <section id="separadas">
+    <title>Sapaq firmakuna</title>
+    <p>Huk <file>.p7s</file> utaq <file>.xsig</file> firmaqa huk archivotam firman. berignaqa chayta waqtanpi kikin sutiwan maskhan; mana tarispaqa, <gui style="button">Archivota akllay…</gui> nisqawan akllanapaq mañakun.</p>
+  </section>
+
+  <section id="guardar">
+    <title>Willakuykuna, copiakunapas</title>
+    <list>
+      <item><p><gui>Hurquy</gui> nisqaqa chiqaqchaypa willakuynintam waqaychan, <gui>Kastilla simipi PDF willakuy</gui>, <gui>Runasimipi PDF willakuy</gui> utaq <gui>JSON willakuy</gui> hina.</p></item>
+      <item><p><gui>Firmasqa versionta waqaychay</gui> nisqaqa chay firmawan qillqa imayna kasqanta waqaychan, qhipaman t'ikrakuptin imatachus firmakusqanta qhawanapaq.</p></item>
+      <item><p><gui>Firma ukhupi archivota waqaychay</gui> nisqaqa p'intuq firmap (<file>.p7m</file> utaq p'intuq XAdES) ukhunpi archivota hurqun.</p></item>
+      <item><p><gui>Kay qillqaman firmaykita yapay</gui> nisqaqa kikin qillqata firmanapaq apan (<link xref="firmar-un-pdf"/>).</p></item>
+    </list>
+  </section>
+</page>

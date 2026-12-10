@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="firma-por-lotes" xml:lang="quz-PE">
+  <info>
+    <link type="guide" xref="index#firmar"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Huk PINllawan achka qillqakunata firmay.</desc>
+  </info>
+  <title>Achka qillqakunata firmay</title>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="aviso.xml"/>
+
+  <steps>
+    <item><p>Hatun menúpi <gui>Achka qillqakunata firmay…</gui> akllay. Archivokunapi achka archivokunata utaq huk carpetata akllaspa, <gui>berignawan firmay</gui> nisqawanpas chayakun.</p></item>
+    <item><p>Qillqakunata <gui style="button">Qillqakunata yapay</gui> utaq <gui style="button">Carpetata yapay</gui> nisqawan yapay. <gui>Carpetata yapaspa ukhunpi carpetakunatapas yapay</gui> nisqawan, ukhunpi kaqkunapas yapakun. <gui>Listamanta qichuy</gui> nisqaqa huk qillqata hurqun.</p></item>
+    <item><p><gui>Firmap formaton</gui> nisqapi, <gui>XML qillqakuna</gui>paq, <gui>Huk archivokuna</gui>paqpas formatota akllay. PDFkunaqa sapa kutim PAdESpi firmakun.</p></item>
+    <item><p>Firmaq patanta akllay (<link xref="niveles-de-firma"/>).</p></item>
+    <item><p>Hayk'a qillqa firmakunanta willaq <gui style="button">Firmay</gui> botónta ñit'iy, tukuyninta qhawariy, PINtataq huk kutillata qillqay.</p></item>
+  </steps>
+  <p>Huñupi firmakunaqa manan rikukunchu. Mana ñawinchakuq archivokunaqa, sapallan firmakunapas (<file>.p7s</file>, <file>.xsig</file>) huñumanta hawapi saqikun, berignataq hayk'a kasqanta willan. Firmashaspa, <gui style="button">Saqiy</gui> nisqaqa kunan qillqata tukuspa huñuta sayachin; firmasqañaqa waqaychakunmi.</p>
+  <p>Tukuspaqa, berignaqa hayk'a qillqa firmakusqanta, sapanpa imayna lluqsisqantapas rikuchin. <gui style="button">Willakuyta hurquy…</gui> nisqaqa chayta CSV archivopi waqaychan, <gui style="button">Carpetapi rikuchiy</gui> nisqataq firmasqa qillqakunaq carpetanta kichan.</p>
+</page>

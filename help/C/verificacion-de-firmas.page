@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="verificacion-de-firmas" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="index#verificar"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Comprobar las firmas de un documento y exportar el informe.</desc>
+  </info>
+  <title>Verificar las firmas de un documento</title>
+
+  <p>Para verificar, basta con abrir el documento firmado: un PDF firmado, una firma <file>.p7s</file> o <file>.p7m</file>, un XML firmado o una firma <file>.xsig</file>. No hacen falta ni el lector ni el DNIe, pero sí conexión a internet para comprobar la revocación de los certificados; la comprobación puede tardar unos segundos.</p>
+
+  <section id="resultado">
+    <title>El resultado</title>
+    <p>berigna muestra cada firma con uno de tres resultados:</p>
+    <terms>
+      <item><title><gui>La firma es válida.</gui></title><p>El contenido no cambió desde la firma, el certificado del firmante lleva a una entidad de certificación de confianza y no estaba revocado.</p></item>
+      <item><title><gui>La firma no es válida.</gui></title><p>Algo falla con certeza, por ejemplo, el contenido se modificó después de la firma o el certificado ya estaba revocado al firmar.</p></item>
+      <item><title><gui>No se pudo determinar si la firma es válida.</gui></title><p>Falta información para decidir, por ejemplo, no se pudo consultar la revocación por falta de conexión o el certificado venció y nada prueba cuándo se firmó. A menudo basta con volver a intentarlo con conexión, con <gui style="button">Verificar de nuevo</gui>.</p></item>
+    </terms>
+    <p>Junto a cada resultado se explica la causa, quién firmó y a qué hora. Si la hora la certifica una autoridad de sellado de tiempo, lo dice; si solo la declaró el equipo del firmante, también. En un PDF, berigna dice además si el documento se modificó después de la última firma y si cada firma cubre todo el documento o solo una parte.</p>
+    <p><gui>Detalles técnicos</gui> muestra los datos completos de cada firma: formato, nivel, código ETSI EN 319 102-1, certificados y sellos de tiempo.</p>
+    <note>
+      <p>berigna confía en las entidades de certificación de la Infraestructura Oficial de Firma Electrónica (IOFE) y en las de la lista de confianza de INDECOPI (<link xref="lista-de-confianza"/>). Una firma hecha con un certificado de fuera de esa infraestructura no resulta válida.</p>
+    </note>
+  </section>
+
+  <section id="separadas">
+    <title>Firmas separadas</title>
+    <p>Una firma <file>.p7s</file> o <file>.xsig</file> firma otro archivo. berigna lo busca a su lado, con el mismo nombre; si no lo encuentra, pide elegirlo con <gui style="button">Elegir archivo…</gui>.</p>
+  </section>
+
+  <section id="guardar">
+    <title>Informes y copias</title>
+    <list>
+      <item><p><gui>Exportar</gui> guarda el informe de la verificación como <gui>Informe PDF en español</gui>, <gui>Informe PDF en quechua</gui> o <gui>Informe JSON</gui>.</p></item>
+      <item><p><gui>Guardar la versión firmada</gui> guarda un PDF tal como quedó con una de sus firmas, para ver exactamente qué se firmó si después se modificó.</p></item>
+      <item><p><gui>Guardar el contenido firmado</gui> extrae el archivo que va dentro de una firma envolvente (<file>.p7m</file> o XAdES envolvente).</p></item>
+      <item><p><gui>Añadir tu firma a este documento</gui> lleva a la firma del mismo documento (<link xref="firmar-un-pdf"/>).</p></item>
+    </list>
+  </section>
+</page>

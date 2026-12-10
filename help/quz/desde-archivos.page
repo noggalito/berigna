@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="desde-archivos" xml:lang="quz-PE">
+  <info>
+    <link type="guide" xref="index#primeros-pasos"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Archivokunaq menunmanta firmay, chiqaqchaypas.</desc>
+  </info>
+  <title>Archivokunamanta firmay, chiqaqchaypas</title>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="aviso.xml"/>
+
+  <p><sys>berigna-nautilus</sys> paquete churasqa kaptinqa, Archivokunaq (Nautilus) menunpi iskay musuq ruwaykuna kan:</p>
+  <terms>
+    <item>
+      <title><gui>berignawan firmay</gui></title>
+      <p>Huk archivo akllasqa kaptinqa, berignapi firmanapaq kichan. Achka archivokunawan utaq huk carpetawan, huñupi firmayta kichan (<link xref="firma-por-lotes"/>).</p>
+    </item>
+    <item>
+      <title><gui>Firmata chiqaqchay</gui></title>
+      <p>Firmasqa archivota berignapi kichan, chiqaqchaypa willakuynintataq rikuchin. Sapa kuti huk archivollapaq.</p>
+    </item>
+  </terms>
+  <p>berigna kichasqaña kaptinqa, archivoqa kikin ventanallapitaq kichakun.</p>
+  <note>
+    <p>Ruwaykuna mana rikhurimuptinqa, Archivokunaq llapan ventanankunata wichqay, wakmantataq kichay; utaq sesionta wichqay, wakmantataq yaykuy.</p>
+  </note>
+</page>

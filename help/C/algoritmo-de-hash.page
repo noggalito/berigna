@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="algoritmo-de-hash" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="index#preferencias"/>
+    <link type="seealso" xref="preferencias"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>SHA-256, SHA-384 o SHA-512.</desc>
+  </info>
+  <title>Algoritmo de hash</title>
+
+  <p>Al firmar no se cifra el documento entero: se calcula su <em>hash</em>, un resumen de tamaño fijo que cambia por completo si cambia un solo byte del documento, y el DNIe firma ese resumen. El algoritmo de hash decide cómo se calcula.</p>
+  <p>En <guiseq><gui>Preferencias</gui><gui>Firmas</gui><gui>Algoritmo de hash</gui></guiseq> se elige entre <gui>SHA-256</gui>, <gui>SHA-384</gui> y <gui>SHA-512</gui>. Los tres son seguros hoy y los admiten Firma Perú y los demás validadores. SHA-256, el valor por defecto, es el más extendido; SHA-384 y SHA-512 dan un margen mayor para documentos que deban conservarse muchos años.</p>
+  <p>La elección solo afecta a las firmas nuevas. Para verificar no hace falta elegir nada: berigna reconoce el algoritmo de cada firma.</p>
+</page>

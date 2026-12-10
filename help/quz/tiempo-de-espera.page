@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="tiempo-de-espera" xml:lang="quz-PE">
+  <info>
+    <link type="guide" xref="index#preferencias"/>
+    <link type="seealso" xref="proxy"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Llikapi serviciokunaq kutichiyninta hayk'a suyakun.</desc>
+  </info>
+  <title>Llikaq suyana pachan</title>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="aviso.xml"/>
+
+  <p>Firmashaspa, chiqaqchashaspa ima, berignaqa llikapi serviciokunatam tapun: pacha sello churaqta, RENIECpa anulasqa qhawana servicionta (OCSP), INDECOPIpa iñisqa listantapas. <guiseq><gui>Akllanakuna</gui><gui>Llika</gui><gui>Tinkuy</gui></guiseq> nisqapi <gui>Llikaq suyana pachan</gui> nisqaqa, sapa kutichiyta chinkasqaña nikunanpaq hayk'a segundo suyakunantam nin. Ñawpaqmantaqa 10 segundom, 1manta 300kamataq chaskin.</p>
+  <p>Llamp'u utaq mana takyasqa tinkuywanqa yapakunanmi allin, kayhina 30 segundoman. Ancha hatun yupayqa, huk servicio chiqaqtapuni mana kutichiptin, aswan suyachin. Tinkuyta ruwanapaqqa sapa kutim 20 segundota mana pisitachu suyakun, kay yupay ima kaptinpas.</p>
+</page>

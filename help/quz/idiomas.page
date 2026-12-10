@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="idiomas" xml:lang="quz-PE">
+  <info>
+    <link type="guide" xref="index#primeros-pasos"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Peru suyup kastilla siminpas, qhichwa siminpas.</desc>
+  </info>
+  <title>Simikuna</title>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="aviso.xml"/>
+
+  <p>berignaqa Peru suyup kastilla siminpi, qhichwa siminpipas kan. Sistemaq siminta llamk'achin; t'ikranapaqqa <guiseq><gui>Akllanakuna</gui><gui>Llapanpaq</gui><gui>Interfazpa siminqa</gui></guiseq> nisqapi <gui>Español (Perú)</gui>, <gui>Runasimi (quechua)</gui> utaq <gui>Sistemaq siminta llamk'achiy</gui> akllakun.</p>
+
+  <section id="quechua">
+    <title>Qhichwa simiman t'ikrasqa</title>
+    <p>Qhichwa simiman t'ikrasqaqa manaraqmi rimaqkunaq qhawasqanchu; 1.1 versionpi qhawakunqa. Chayraykum, iskayrayaspaqa kastilla simipi qillqasqan atipan:</p>
+    <list>
+      <item><p>Ventanapi <gui>Kastilla simipi qhaway</gui> botónqa llapan interfazta kastilla simiman t'ikran.</p></item>
+      <item><p><gui>Kastilla simipi ñawinchay</gui> botónqa, chiqaqchaypa willakuyninpa utaq firmap tukuyninpa waqtanpi, chay qillqata kastilla simipi rikuchin, simita mana t'ikraspa.</p></item>
+      <item><p>Chiqaqchaypa PDF willakuyninqa iskaynin simipi hurqukunman, qhichwapitaq chayta willan.</p></item>
+    </list>
+    <p>Rimaqkunaq allichasqankunaqa berignap repositorionpi incidenciakuna hina chaskikun, utaq <link href="mailto:berigna@noggalito.com">berigna@noggalito.com</link> correoman.</p>
+  </section>
+
+  <section id="firma">
+    <title>Rikukuq firmap siminqa</title>
+    <p>Rikukuq firmap mana t'ikrakuq qillqankuna, p'unchawnin, listap imaraykunkunapas firmaq siminpi qillqakun, chaytaq sapaqmanta akllakun, <guiseq><gui>Akllanakuna</gui><gui>Rikukuq firma</gui><gui>Firmaq siminqa</gui></guiseq> nisqapi (<link xref="firma-visible"/>).</p>
+  </section>
+</page>

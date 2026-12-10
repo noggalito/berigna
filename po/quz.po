@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berigna\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 18:55-0500\n"
+"POT-Creation-Date: 2026-12-09 22:38-0500\n"
 "PO-Revision-Date: 2026-10-27 23:37-0500\n"
 "Last-Translator: noggalito <berigna@noggalito.com>\n"
 "Language-Team: none\n"
@@ -154,6 +154,10 @@ msgid "_Diagnosis"
 msgstr "_T'aqwiy"
 
 #: data/ui/window.blp:116
+msgid "_Help"
+msgstr "_Yanapay"
+
+#: data/ui/window.blp:121
 msgid "_About berigna"
 msgstr "berignamanta _willakuy"
 
@@ -926,7 +930,7 @@ msgstr "Huñupi firma"
 msgid "Verification"
 msgstr "Chiqaqchay"
 
-#: src/berigna/ui/application.py:361
+#: src/berigna/ui/application.py:366
 msgid "Sign and verify documents with your Peruvian DNIe."
 msgstr "DNIeykiwan qillqakunata firmay, chiqaqchaypas."
 
@@ -1111,7 +1115,7 @@ msgstr "_Registro carpetata kichay"
 msgid "Checking…"
 msgstr "Qhawarishan…"
 
-#: src/berigna/ui/help.py:42 src/berigna/ui/help.py:46
+#: src/berigna/ui/help.py:63 src/berigna/ui/help.py:67
 msgid "More Information"
 msgstr "Aswan willakuy"
 
@@ -2250,7 +2254,7 @@ msgstr "Huk archivota akllay"
 
 #: src/berigna/ui/verification.py:330 src/berigna/ui/verification.py:337
 msgid "Save the Signed Content"
-msgstr "Firmasqa kaqta waqaychay"
+msgstr "Firma ukhupi archivota waqaychay"
 
 #: src/berigna/ui/verification.py:331
 msgid "The file inside the signature, as it was signed"
@@ -2262,7 +2266,7 @@ msgstr "Técnico willakuykuna"
 
 #: src/berigna/ui/verification.py:357 src/berigna/ui/verification.py:365
 msgid "Save the Signed Version"
-msgstr "Firmasqa kaqta waqaychay"
+msgstr "Firmasqa versionta waqaychay"
 
 #: src/berigna/ui/verification.py:366
 msgid "The document as this signature left it"
@@ -2320,7 +2324,7 @@ msgstr "Qillqata kichay"
 
 #: src/berigna_nautilus.py:69
 msgid "Firmar con berigna"
-msgstr "Berignawan firmay"
+msgstr "berignawan firmay"
 
 #: src/berigna_nautilus.py:71
 msgid "Verificar firma"

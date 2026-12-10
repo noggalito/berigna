@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="historial" xml:lang="quz-PE">
+  <info>
+    <link type="guide" xref="index#verificar"/>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Kay computadorapi firmasqa, chiqaqchasqa qillqakunaq listan.</desc>
+  </info>
+  <title>Ruwasqakuna</title>
+  <include xmlns="http://www.w3.org/2001/XInclude" href="aviso.xml"/>
+
+  <p>Hatun menúpi <gui>Ruwasqakuna</gui> nisqaqa computadorapi firmasqa, chiqaqchasqa qillqakunatam listan: p'unchaw, ruway, imayna lluqsisqan, pata, firmaq, sapa archivop SHA-256nin ima. Computadorallapim waqaychakun, manataqmi lluqsinchu. Qampa qhawanaykipaqmi; firmap chiqaqchayninqa firmasqa qillqakunam, manan ruwasqakunachu.</p>
+  <list>
+    <item><p>Maskhanaqa sutinwan, firmaqninwan utaq SHA-256nisqanwan akllan.</p></item>
+    <item><p><gui style="button">CSVman hurquy</gui> nisqaqa ruwasqakunata huk yupana hojapi waqaychan.</p></item>
+    <item><p><gui style="button">Ruwasqakunata chinkachiy</gui> nisqaqa llapan filakunata chinkachin. Firmasqa qillqakunaqa manan llamiykunchu.</p></item>
+  </list>
+  <p><guiseq><gui>Akllanakuna</gui><gui>Llapanpaq</gui></guiseq> nisqapi <gui>Ruwasqakunata waqaychay</gui> nisqata qichuspa, ruwasqakunaqa manaña waqaychakunchu. Ñawpaqmantaqa sapa archivop sutillantam waqaychan; <gui>Archivokunaq llapan ñanninta waqaychay</gui> nisqawanqa, carpetantapas.</p>
+</page>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="guide" id="index" xml:lang="quz-PE">
+  <info>
+    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <credit type="author copyright">
+      <name>noggalito</name>
+      <years>2026</years>
+    </credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Peru suyup DNIe nisqanwan qillqakunata firmay, chiqaqchaypas.</desc>
+  </info>
+  <title>berignap manualnin</title>
+
+  <media type="image" mime="image/svg+xml" src="figures/berigna-isologo-horizontal-color.svg" width="320">
+    <p>berigna</p>
+  </media>
+
+  <include xmlns="http://www.w3.org/2001/XInclude" href="aviso.xml"/>
+
+  <p>berignaqa GNU/Linuxpi Peru suyup DNIe nisqanwan qillqakunata firman, chiqaqchanpas. PDF, XML, huk archivokunatapas DNIeq certificadonkunawan firman, computadorap lectorninmanta; chaskisqa qillqakunaq firmankunatapas qhawarin. Llapanta computadorallapi ruwan, software librem (GPL-3.0-or-later).</p>
+
+  <section id="primeros-pasos" style="2column">
+    <title>Qallariy</title>
+  </section>
+  <section id="firmar" style="2column">
+    <title>Firmay</title>
+  </section>
+  <section id="verificar" style="2column">
+    <title>Chiqaqchay</title>
+  </section>
+  <section id="preferencias" style="2column">
+    <title>Akllanakuna</title>
+  </section>
+  <section id="problemas" style="2column">
+    <title>Sasachakuykuna</title>
+  </section>
+</page>
