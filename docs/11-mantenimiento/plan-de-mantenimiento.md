@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-MAN-001 |
-| Versión | 0.5.0 |
+| Versión | 0.6.0 |
 | Estado | Borrador |
-| Fecha | 2026-12-09 |
+| Fecha | 2026-12-10 |
 | Responsable | noggalito |
 
 ## 1. Propósito y alcance
@@ -43,6 +43,8 @@ Soporte:
 - Se mantiene la última versión menor. La anterior recibe correcciones de seguridad y de confianza durante 3 meses después de publicar la siguiente.
 - El fin del soporte de una versión se anuncia con al menos un mes de antelación en las notas de versión y en el sitio.
 - Debian 13 se mantiene mientras tenga soporte de seguridad de Debian (hasta mediados de 2028; LTS hasta 2030). La compatibilidad con Debian 14 se prepara desde que entre en congelación.
+- Ubuntu 26.04 LTS se mantiene mientras tenga el soporte estándar de Canonical, hasta abril de 2031. El periodo de ESM de Ubuntu Pro no se cubre.
+- Una distribución sale de la matriz cuando pierde su soporte de seguridad o cuando sus versiones de las dependencias quedan fuera del rango que pide berigna, como pasó con Ubuntu 24.04 (cryptography, pyscard, signxml y libadwaita por debajo de los mínimos). La salida se anuncia como cualquier fin de soporte; si deja sin soporte a una distribución de la v1.0, es un cambio mayor (§3).
 
 ## 4. Hechos externos que obligan a publicar
 
