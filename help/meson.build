@@ -40,3 +40,10 @@ foreach language, extra : {'C': ['legal.xml'], 'quz': ['legal.xml', 'aviso.xml']
     install_dir: help_dir / 'figures',
   )
 endforeach
+
+yelp_check = find_program('yelp-check', required: false)
+if yelp_check.found()
+  foreach language : ['C', 'quz']
+    test('help-' + language, yelp_check, args: ['validate', meson.current_source_dir() / language])
+  endforeach
+endif

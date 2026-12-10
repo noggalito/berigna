@@ -3,7 +3,7 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-UX-003 |
-| Versión | 0.4.1 |
+| Versión | 0.4.2 |
 | Estado | Borrador |
 | Fecha | 2026-12-09 |
 | Responsable | noggalito |
@@ -66,6 +66,7 @@ La primera traducción (2026-10-29) es automática, hecha en línea a partir de 
 | informe | willakuy | "aviso, relato" |
 | historial | ruwasqakuna | "lo hecho" |
 | diagnóstico | t'aqwiy | "examinar" |
+| ayuda (manual) | yanapay | "ayudar"; el menú principal abre el manual |
 | preferencias | akllanakuna | "lo que se elige" |
 | general | llapanpaq | "para todo" |
 | idioma | simi | "Kastilla simi", "runasimi" |

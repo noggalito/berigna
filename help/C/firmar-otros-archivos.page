@@ -30,7 +30,6 @@
     <note>
       <p>Firma Perú no reconoce la extensión <file>.p7m</file>. Para validar allí una firma envolvente, se cambia la extensión a <file>.p7s</file> y se sube primero el archivo original, que berigna puede guardar desde la verificación (<gui>Guardar el contenido firmado</gui>).</p>
     </note>
+    <p>El formato por defecto de cada tipo de archivo se elige en la firma por lotes (<link xref="firma-por-lotes"/>).</p>
   </section>
-
-  <p>El formato por defecto de cada tipo de archivo se elige en la firma por lotes (<link xref="firma-por-lotes"/>).</p>
 </page>

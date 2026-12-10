@@ -10,12 +10,13 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
   - Se guardan en el llavero de la sesión (libsecret), nunca en GSettings, asociados a la dirección de la TSA, así que no se envían a otra.
   - Si la TSA los rechaza, berigna lo dice antes de pedir el PIN (ERR-316).
   - Nueva dependencia del paquete: `gir1.2-secret-1`.
-- Manual de usuario en Mallard (RF-091), en español del Perú y en quechua sureño, este sin revisar por hablantes: instalación, firma de PDF y de otros archivos, niveles, firma visible, lotes, verificación, historial, Preferencias, Diagnóstico, problemas frecuentes y privacidad. Se instala en `/usr/share/help` para Yelp (`help:berigna`), y cada tema de la ayuda contextual (ADR-0017) tiene su página en los dos idiomas.
+- Manual de usuario en Mallard (RF-091), en español del Perú y en quechua sureño, este sin revisar por hablantes: instalación, firma de PDF y de otros archivos, niveles, firma visible, lotes, verificación, historial, Preferencias, Diagnóstico, problemas frecuentes y privacidad. Se instala en `/usr/share/help` y se abre con «Ayuda» en el menú principal o con F1, en Yelp y en el idioma de berigna; sin Yelp, se abre la ayuda en línea. El paquete recomienda `yelp`, y cada tema de la ayuda contextual (ADR-0017) tiene su página en los dos idiomas.
 - El Diagnóstico distingue un lector conectado que el servicio de tarjetas no puede abrir de un lector ausente, y pide desconectarlo y volver a conectarlo ([#100](https://github.com/noggalito/berigna/issues/100)). Le pasa en Ubuntu a un lector que ya estaba conectado cuando se instaló `libccid`; el README lo advierte en la instalación.
 
 ### Corregido
 
 - En quechua, la acción de Archivos se llama «berignawan firmay», con el nombre en minúscula, como pide el manual de marca.
+- En quechua, «Guardar la versión firmada» y «Guardar el contenido firmado» tenían el mismo nombre; ahora son «Firmasqa versionta waqaychay» y «Firma ukhupi archivota waqaychay».
 - El informe del Diagnóstico y el de fallos se copian al portapapeles solo en UTF-8 ([#101](https://github.com/noggalito/berigna/issues/101)). Antes, quien pedía `text/plain` recibía el texto convertido a Latin-1, y las tildes y los símbolos ✓ y → llegaban dañados, por ejemplo al pegarlo fuera de una VM a través de SPICE.
 
 ## [0.3.1] - 2026-11-09

@@ -39,6 +39,7 @@
       <item><title><gui>Akllanakuna</gui></title><p><link xref="preferencias"/></p></item>
       <item><title><gui>Ruwasqakuna</gui></title><p><link xref="historial"/></p></item>
       <item><title><gui>T'aqwiy</gui></title><p><link xref="diagnostico-del-lector"/></p></item>
+      <item><title><gui>Yanapay</gui></title><p>Kay manual, mana tinkuspapas llamk'aq. <key>F1</key> nisqawanpas kichakun.</p></item>
       <item><title><gui>berignamanta willakuy</gui></title><p>Versionnin, licencian, ruwaqkunapas.</p></item>
     </terms>
   </section>

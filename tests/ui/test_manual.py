@@ -51,7 +51,7 @@ def test_links_point_to_existing_pages(language: str) -> None:
 @pytest.mark.parametrize("language", LANGUAGES)
 def test_the_name_is_always_lowercase(language: str) -> None:
     """Brand manual: «berigna», also at the start of a sentence."""
-    for path in (HELP / language).iterdir():
+    for path in [*(HELP / language).glob("*.page"), *(HELP / language).glob("*.xml")]:
         assert "Berigna" not in path.read_text(encoding="utf-8"), path.name
 
 

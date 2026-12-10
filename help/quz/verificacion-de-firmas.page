@@ -22,6 +22,9 @@
     </terms>
     <p>Sapa lluqsiypa waqtanpi imarayku kasqan, pi firmasqan, ima horapi firmasqanpas willakun. Horata huk pacha sello churaq chiqaqchaptinqa, chayta nin; firmaqpa computadorallan nisqa kaptinqa, chaytapas nin. PDFpiqa, qhipa firmamanta qillqa t'ikrakusqanta, sapa firma llapan qillqata utaq huk partellanta p'istusqantapas berigna willan.</p>
     <p><gui>Técnico willakuykuna</gui> nisqaqa sapa firmap llapan willakuyninkunata rikuchin: formato, pata, ETSI EN 319 102-1 código, certificadokuna, pacha sellokuna ima.</p>
+    <note>
+      <p>berignaqa Infraestructura Oficial de Firma Electrónica (IOFE) nisqap certificación entidadninkunapi, INDECOPIpa iñisqa listanpi kaqkunapipas iñin (<link xref="lista-de-confianza"/>). Chay infraestructurap hawanmanta certificadowan ruwasqa firmaqa manan chiqaqchu lluqsin.</p>
+    </note>
   </section>
 
   <section id="separadas">
@@ -33,13 +36,9 @@
     <title>Willakuykuna, copiakunapas</title>
     <list>
       <item><p><gui>Hurquy</gui> nisqaqa chiqaqchaypa willakuynintam waqaychan, <gui>Kastilla simipi PDF willakuy</gui>, <gui>Runasimipi PDF willakuy</gui> utaq <gui>JSON willakuy</gui> hina.</p></item>
-      <item><p>Huk PDFpa firmanpa waqtanpi <gui>Firmasqa kaqta waqaychay</gui> nisqaqa chay firmawan qillqa imayna kasqanta waqaychan, qhipaman t'ikrakuptin imatachus firmakusqanta qhawanapaq.</p></item>
-      <item><p>P'intuq firmapi (<file>.p7m</file> utaq p'intuq XAdES) <gui>Firmasqa kaqta waqaychay</gui> nisqaqa firmap ukhunpi archivota hurqun.</p></item>
+      <item><p><gui>Firmasqa versionta waqaychay</gui> nisqaqa chay firmawan qillqa imayna kasqanta waqaychan, qhipaman t'ikrakuptin imatachus firmakusqanta qhawanapaq.</p></item>
+      <item><p><gui>Firma ukhupi archivota waqaychay</gui> nisqaqa p'intuq firmap (<file>.p7m</file> utaq p'intuq XAdES) ukhunpi archivota hurqun.</p></item>
       <item><p><gui>Kay qillqaman firmaykita yapay</gui> nisqaqa kikin qillqata firmanapaq apan (<link xref="firmar-un-pdf"/>).</p></item>
     </list>
   </section>
-
-  <note>
-    <p>berignaqa Infraestructura Oficial de Firma Electrónica (IOFE) nisqap certificación entidadninkunapi, INDECOPIpa iñisqa listanpi kaqkunapipas iñin (<link xref="lista-de-confianza"/>). Chay infraestructurap hawanmanta certificadowan ruwasqa firmaqa manan chiqaqchu lluqsin.</p>
-  </note>
 </page>

@@ -29,9 +29,8 @@
       <item><title><gui>CAdES, p'intuq (.p7m)</gui></title><p>Huk <file>.p7m</file> archivoqa firmata, archivop huk copiantapas apan.</p></item>
     </terms>
     <note>
-      <p>Firma Perú <file>.p7m</file> extensionta manan riqsinchu. Chaypi p'intuq firmata chiqaqchanapaqqa, extensionta <file>.p7s</file> nisqaman t'ikray, ñawpaqtataq ñawpaq archivota churay; berignaqa chiqaqchaymanta chay archivota waqaychanmanmi (<gui>Firmasqa kaqta waqaychay</gui>).</p>
+      <p>Firma Perú <file>.p7m</file> extensionta manan riqsinchu. Chaypi p'intuq firmata chiqaqchanapaqqa, extensionta <file>.p7s</file> nisqaman t'ikray, ñawpaqtataq ñawpaq archivota churay; berignaqa chiqaqchaymanta chay archivota waqaychanmanmi (<gui>Firma ukhupi archivota waqaychay</gui>).</p>
     </note>
+    <p>Sapa archivo laya ñawpaq akllasqa formatoqa huñupi firmaypi akllakun (<link xref="firma-por-lotes"/>).</p>
   </section>
-
-  <p>Sapa archivo laya ñawpaq akllasqa formatoqa huñupi firmaypi akllakun (<link xref="firma-por-lotes"/>).</p>
 </page>

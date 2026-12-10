@@ -38,6 +38,7 @@
       <item><title><gui>Preferencias</gui></title><p><link xref="preferencias"/></p></item>
       <item><title><gui>Historial</gui></title><p><link xref="historial"/></p></item>
       <item><title><gui>Diagnóstico</gui></title><p><link xref="diagnostico-del-lector"/></p></item>
+      <item><title><gui>Ayuda</gui></title><p>Este manual, que funciona sin conexión. También se abre con <key>F1</key>.</p></item>
       <item><title><gui>Acerca de berigna</gui></title><p>La versión, la licencia y los créditos.</p></item>
     </terms>
   </section>

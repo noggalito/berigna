@@ -12,6 +12,7 @@ from berigna.core.i18n import Language
 from berigna.core.logs import log_directory
 from berigna.core.token.dnie_v2 import DNIE_V2_ATR
 from berigna.core.token.monitor import ReaderState
+from berigna.ui import application as application_module
 from berigna.ui import i18n, presentation
 from berigna.ui.application import BerignaApplication
 from berigna.ui.window import MainWindow
@@ -157,6 +158,21 @@ def test_about(app: BerignaApplication) -> None:
         app.activate_action("about", None)
         yield
         assert _window(app).window.get_visible_dialog() is not None
+
+    drive(app, script)
+
+
+def test_help_opens_the_manual(app: BerignaApplication, monkeypatch: pytest.MonkeyPatch) -> None:
+    opened: list[object] = []
+    monkeypatch.setattr(application_module, "open_manual", opened.append)
+
+    def script(app: BerignaApplication) -> Generator[None, None, None]:
+        app.activate()
+        yield from wait_until(lambda: app.main_window is not None)
+        app.activate_action("help", None)
+        yield
+        assert opened == [_window(app).window]
+        assert app.get_accels_for_action("app.help") == ["F1"]
 
     drive(app, script)
 

@@ -27,9 +27,8 @@
     <title>El usuario y la contraseña</title>
     <p>Se guardan en el llavero de la sesión del escritorio, nunca en un archivo de configuración, y quedan asociados a la dirección de esa TSA: no se envían a ninguna otra. <gui style="button">Olvidar el usuario y la contraseña</gui> los borra del llavero.</p>
     <p>Si la TSA no los acepta, berigna lo dice antes de pedir el PIN. Se revisan en <guiseq><gui>Preferencias</gui><gui>Red</gui></guiseq>, o se firma sin sello de tiempo (B-B).</p>
+    <note>
+      <p>A la TSA solo se envía el hash del documento, nunca el documento ni datos de quien firma.</p>
+    </note>
   </section>
-
-  <note>
-    <p>A la TSA solo se envía el hash del documento, nunca el documento ni datos de quien firma.</p>
-  </note>
 </page>

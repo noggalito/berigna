@@ -21,6 +21,9 @@
     </terms>
     <p>Junto a cada resultado se explica la causa, quién firmó y a qué hora. Si la hora la certifica una autoridad de sellado de tiempo, lo dice; si solo la declaró el equipo del firmante, también. En un PDF, berigna dice además si el documento se modificó después de la última firma y si cada firma cubre todo el documento o solo una parte.</p>
     <p><gui>Detalles técnicos</gui> muestra los datos completos de cada firma: formato, nivel, código ETSI EN 319 102-1, certificados y sellos de tiempo.</p>
+    <note>
+      <p>berigna confía en las entidades de certificación de la Infraestructura Oficial de Firma Electrónica (IOFE) y en las de la lista de confianza de INDECOPI (<link xref="lista-de-confianza"/>). Una firma hecha con un certificado de fuera de esa infraestructura no resulta válida.</p>
+    </note>
   </section>
 
   <section id="separadas">
@@ -37,8 +40,4 @@
       <item><p><gui>Añadir tu firma a este documento</gui> lleva a la firma del mismo documento (<link xref="firmar-un-pdf"/>).</p></item>
     </list>
   </section>
-
-  <note>
-    <p>berigna confía en las entidades de certificación de la Infraestructura Oficial de Firma Electrónica (IOFE) y en las de la lista de confianza de INDECOPI (<link xref="lista-de-confianza"/>). Una firma hecha con un certificado de fuera de esa infraestructura no resulta válida.</p>
-  </note>
 </page>
