@@ -72,13 +72,15 @@ def local_tsa(
     content_type: str = "application/timestamp-reply",
     answer: Callable[[int, bytes], bytes] | None = None,
     credentials: tuple[str, str] | None = None,
+    status: int = 200,
 ) -> Iterator[str]:
     """Serve ``stamper`` over HTTP on 127.0.0.1 (RFC 3161 §3.4); yields the URL.
 
     ``answer`` receives the number of the request (from 1) and the DER of the answer, and
     returns what is sent instead: the damaged answers of R-DES-07. With ``credentials``, a
     request without that user name and password gets HTTP 401, as a commercial TSA answers
-    (RF-062)."""
+    (RF-062). Any ``status`` other than 200 is sent with an empty body, as HTTP 402 when the
+    bag of time-stamps of a commercial TSA is used up (#109)."""
     requests_seen = [0]
 
     class Handler(BaseHTTPRequestHandler):
@@ -92,6 +94,11 @@ def local_tsa(
                     self.send_header("Content-Length", "0")
                     self.end_headers()
                     return
+            if status != 200:
+                self.send_response(status)
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
             sent = stamper.request_tsa_response(tsp.TimeStampReq.load(body)).dump()
             requests_seen[0] += 1
             if answer is not None:

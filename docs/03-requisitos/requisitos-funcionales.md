@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-REQ-001 |
-| Versión | 0.6.0 |
+| Versión | 0.6.1 |
 | Estado | Borrador |
-| Fecha | 2026-12-09 |
+| Fecha | 2026-12-10 |
 | Responsable | noggalito |
 
 Prioridades según MoSCoW (ver convenciones). Cada requisito tiene criterios de aceptación verificables. La columna CU indica los casos de uso relacionados.
@@ -241,6 +241,7 @@ Prioridades según MoSCoW (ver convenciones). Cada requisito tiene criterios de 
   - Preferencias → Red tiene "Autenticación" (Ninguna, o Usuario y contraseña).
   - El usuario y la contraseña se guardan en el llavero de la sesión, asociados a la dirección de la TSA. Si la dirección cambia, no se envían a la nueva.
   - Si la TSA los rechaza, berigna lo dice antes de pedir el PIN (ERR-316).
+  - Si la TSA responde HTTP 402, porque se agotó la bolsa de sellos comprada, berigna también lo dice antes de pedir el PIN (ERR-317).
   - El certificado de cliente todavía no se ofrece en la interfaz: ninguna de las TSA consultadas lo pide (DP-02).
 
 ### RF-063: OCSP y CRL

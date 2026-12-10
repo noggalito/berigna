@@ -13,7 +13,7 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 from pyhanko.sign.timestamps.common_utils import TimestampRequestError
 
-from berigna.core.errors import TsaAuthenticationError, TsaError
+from berigna.core.errors import TsaAuthenticationError, TsaError, TsaQuotaExhaustedError
 from berigna.core.net.tsa import TsaSettings, check_token, http_timestamper, probe
 from support.net import damaged
 from support.pki import Pki, build_pki
@@ -61,6 +61,14 @@ def test_a_tsa_with_credentials(pki: Pki) -> None:
                     )
                 )
             assert info.value.code == "ERR-316"
+
+
+def test_a_used_up_bag_of_time_stamps_is_said_before_the_pin(pki: Pki) -> None:
+    """#109: GIRASOL answers HTTP 402 when the bag is used up, not "the TSA did not answer"."""
+    stamper, _ = make_timestamper(pki)
+    with local_tsa(stamper, status=402) as url, pytest.raises(TsaQuotaExhaustedError) as info:
+        probe(http_timestamper(TsaSettings(url, timeout=5)))
+    assert info.value.code == "ERR-317"
 
 
 def test_unreachable_tsa_is_a_tsa_error() -> None:
