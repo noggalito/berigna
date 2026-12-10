@@ -4,7 +4,7 @@
 | --- | --- |
 | Documento | BRG-CAL-006 |
 | Versión | 0.9.0 |
-| Estado | En curso |
+| Estado | Vigente |
 | Fecha | 2026-12-10 |
 | Responsable | noggalito |
 
@@ -207,20 +207,20 @@ Conclusiones:
 
 ### 3.11 B-LTA con el DNIe real y una TSA comercial (2026-12-10)
 
-Con la TSA de GIRASOL (bolsa de sellos de DP-02) y su usuario y contraseña en el llavero (RF-062), el titular firmó desde la interfaz, con su DNIe v2 real, un archivo de texto en CAdES separada (`.p7s`) y un XML en XAdES separada (`.xsig`), las dos en B-LTA. Como en §3.10, las firmas llevan datos personales y quedan en la documentación interna.
+Con la TSA de GIRASOL (bolsa de sellos de DP-02) y su usuario y contraseña en el llavero (RF-062), el titular firmó desde la interfaz, con su DNIe v2 real, un archivo de texto en CAdES separada (`.p7s`) y un XML en XAdES separada (`.xsig`) y en XAdES envuelta, las tres en B-LTA. Como en §3.10, las firmas llevan datos personales y quedan en la documentación interna.
 
-| Variante | DSS 6.2 (anclas de la TSL de INDECOPI, revocación en línea) | berigna (en línea, con la TSL de INDECOPI) |
-| --- | --- | --- |
-| CAdES separada (`.p7s`) | CAdES-BASELINE-LTA, TOTAL_PASSED | TOTAL-PASSED; sello de firma y sello de archivo TOTAL-PASSED |
-| XAdES separada (`.xsig`) | XAdES-BASELINE-LTA, TOTAL_PASSED | TOTAL-PASSED; sello de firma y sello de archivo TOTAL-PASSED |
+| Variante | Firma Perú (validador web 1.1.0) | DSS 6.2 (anclas de la TSL de INDECOPI, revocación en línea) | berigna (en línea, con la TSL de INDECOPI) |
+| --- | --- | --- | --- |
+| CAdES separada (`.p7s`) | Resultado válido, CAdES_BASELINE_LTA | CAdES-BASELINE-LTA, TOTAL_PASSED | TOTAL-PASSED; sello de firma y sello de archivo TOTAL-PASSED |
+| XAdES separada (`.xsig`) | No la admite (§3.10) | XAdES-BASELINE-LTA, TOTAL_PASSED | TOTAL-PASSED; sello de firma y sello de archivo TOTAL-PASSED |
+| XAdES envuelta | Resultado válido, XAdES_BASELINE_LTA | XAdES-BASELINE-LTA, TOTAL_PASSED | TOTAL-PASSED; sello de firma y sello de archivo TOTAL-PASSED |
 
 Conclusiones:
 
-- Con una TSA real, CAdES y XAdES llegan a B-LTA con el DNIe real y las dos firmas son válidas en DSS 6.2 y en berigna. B-LTA contiene los sellos y los datos de validación de B-T y B-LT, que quedan comprobados con ella.
+- Con una TSA real, CAdES y XAdES llegan a B-LTA con el DNIe real. Las tres firmas son válidas en DSS 6.2 y en berigna, y las dos que admite Firma Perú salen allí como «Resultado válido», con la raíz del firmante y la de la TSA en la TSL. B-LTA contiene los sellos y los datos de validación de B-T y B-LT, que quedan comprobados con ella.
 - El certificado de la TSA (FirmEasy TSU, bajo FirmEasy RootCA) solo se reconoce con la TSL de INDECOPI cargada, como hace la interfaz (ADR-0022). Solo con las anclas que trae el paquete, berigna da INDETERMINATE/NO_CERTIFICATE_CHAIN_FOUND, que es lo correcto sin la TSL.
 - Sin la TSL, la consulta en línea hace fallar a pyhanko-certvalidator con `TypeError: unhashable type: 'Name'`, al buscar el emisor de una CRL de la TSA. berigna lo trata como un fallo de los datos de la red y repite la validación sin ellos (R-DES-07), así que el resultado sigue siendo INDETERMINATE y nunca un falso válido.
 
 ## 4. Pendiente
 
-- La CAdES B-LTA de §3.11 en el validador web de Firma Perú; la XAdES separada no se puede subir allí (§3.10).
-- La XAdES envuelta o envolvente en B-LTA con el DNIe real, que Firma Perú sí admite.
+- Nada de la matriz. Con §3.11 quedan validados con el DNIe real todos los formatos de B-B a B-LTA.

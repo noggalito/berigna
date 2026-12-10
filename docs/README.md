@@ -126,7 +126,7 @@ Fase 4 (CAdES y XAdES), iniciada el 2026-10-29 y cerrada el 2026-11-04, en ocho 
    - con el DNIe real y un PIN, las 7 variantes B-B son válidas en DSS 6.2 y en berigna; en Firma Perú, 5 de las 7 tal cual, y la `.p7m` lo es cambiando su extensión a `.p7s` (su validador web llama `.p7s` a toda CAdES y no admite `.xsig`; BRG-CAL-006 §3.10);
    - decisión del titular (2026-11-03): se mantienen los nombres estándar y berigna avisa de las diferencias con Firma Perú al elegir el formato.
 
-   Quedaron fuera del incremento los niveles B-T a B-LTA con el DNIe real, que esperaban una TSA (DP-02). Se hicieron el 2026-12-10 con la TSA de GIRASOL: CAdES y XAdES B-LTA son válidas en DSS 6.2 y en berigna (BRG-CAL-006 §3.11). También quedó fuera la incidencia a pyHanko (opción D de DP-20), enviada el 2026-12-09.
+   Quedaron fuera del incremento los niveles B-T a B-LTA con el DNIe real, que esperaban una TSA (DP-02). Se hicieron el 2026-12-10 con la TSA de GIRASOL: CAdES y XAdES B-LTA son válidas en Firma Perú, en DSS 6.2 y en berigna (BRG-CAL-006 §3.11). También quedó fuera la incidencia a pyHanko (opción D de DP-20), enviada el 2026-12-09.
 
 Con el incremento 8, la Fase 4 queda cerrada el 2026-11-04.
 
