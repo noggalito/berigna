@@ -2,10 +2,12 @@
 # SPDX-FileCopyrightText: 2026 noggalito
 """PAdES B-T, B-LT and B-LTA with the card simulator and a test TSA (RF-010, RF-062)."""
 
+import io
 from dataclasses import dataclass
 
 import pytest
 from cryptography import x509
+from pyhanko.pdf_utils.reader import PdfFileReader
 
 from berigna.core.errors import TsaError
 from berigna.core.formats.pades import PadesResult, SignatureLevel, sign_pdf_pades
@@ -98,6 +100,12 @@ def test_b_lta_adds_a_document_timestamp(pki: Pki) -> None:
     [stamp] = verification.document_timestamps
     assert stamp.field_name == "SelloBerigna1"
     assert stamp.indication is Indication.TOTAL_PASSED
+    # The stamp is the last revision: nothing after it that it does not cover (Firma Perú
+    # shows "Resultado indeterminado" otherwise).
+    reader = PdfFileReader(io.BytesIO(result.data))
+    last = reader.embedded_signatures[-1]
+    assert last.field_name == "SelloBerigna1"
+    assert last.signed_revision == reader.xrefs.total_revisions - 1
 
 
 def test_missing_validation_data_keeps_the_b_t_signature(pki: Pki) -> None:
