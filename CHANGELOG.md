@@ -15,6 +15,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ### Corregido
 
+- Con una TSA cuyo certificado solo publica una CRL, sin OCSP, como la de GIRASOL, las firmas B-LT y B-LTA quedaban en B-T ([#107](https://github.com/noggalito/berigna/issues/107)). Había tres causas: los datos de validación exigían OCSP para el certificado final, la CRL de un certificado final nunca se descargaba (RF-063) y la CA de la TSL que firma esa CRL era ancla de confianza, con lo que pyhanko-certvalidator no podía validarla. Ahora se acepta CRL u OCSP, se descarga la CRL de una unidad de sellado de tiempo (uso extendido `timeStamping`) con un tope de 1 MiB, y una CA de la TSL cuya emisora está en el almacén o en la lista entra como intermedia (enmienda de ADR-0022).
+- Cuando una firma queda en B-T por falta de datos de revocación, el mensaje ya no dice que «los servicios de revocación no respondieron», que podía ser falso: dice que no se obtuvo el estado de revocación de algún certificado y remite al registro técnico.
 - En quechua, la acción de Archivos se llama «berignawan firmay», con el nombre en minúscula, como pide el manual de marca.
 - En quechua, «Guardar la versión firmada» y «Guardar el contenido firmado» tenían el mismo nombre; ahora son «Firmasqa versionta waqaychay» y «Firma ukhupi archivota waqaychay».
 - El informe del Diagnóstico y el de fallos se copian al portapapeles solo en UTF-8 ([#101](https://github.com/noggalito/berigna/issues/101)). Antes, quien pedía `text/plain` recibía el texto convertido a Latin-1, y las tildes y los símbolos ✓ y → llegaban dañados, por ejemplo al pegarlo fuera de una VM a través de SPICE.

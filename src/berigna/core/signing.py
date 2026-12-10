@@ -47,7 +47,12 @@ from berigna.core.formats.xades import XadesPackaging, check_xml_signable, sign_
 from berigna.core.token.base import HashAlgorithmName, TokenSigner
 from berigna.core.token.pin import Pin
 from berigna.core.trust import TrustStore
-from berigna.core.validation import SignerCheck, check_signer, signing_validation_context
+from berigna.core.validation import (
+    LONG_TERM_POLICY,
+    SignerCheck,
+    check_signer,
+    signing_validation_context,
+)
 from berigna.core.validation.tsa import probe_trusted
 
 AskPin = Callable[[SignerCheck], Pin | None]
@@ -354,7 +359,13 @@ def _sign_and_write(
     validation context a long-term level needs, and write the result atomically."""
     data = _read_unchanged(job.source, job.expected_sha256)
     context = (
-        signing_validation_context(store, online=online, ocsp_responses=ocsp_responses, crls=crls)
+        signing_validation_context(
+            store,
+            online=online,
+            ocsp_responses=ocsp_responses,
+            crls=crls,
+            policy=LONG_TERM_POLICY,
+        )
         if level in (SignatureLevel.B_LT, SignatureLevel.B_LTA)
         else None
     )

@@ -60,6 +60,14 @@ _SIGNING_POLICY = RevocationCheckingPolicy(
     ee_certificate_rule=RevocationCheckingRule.OCSP_REQUIRED,
     intermediate_ca_cert_rule=RevocationCheckingRule.CRL_REQUIRED,
 )
+# Gathering the data of a B-LT signature: the same context validates the signer and the TSA.
+# The signer was already checked with OCSP (check_signer); here pyhanko-certvalidator asks OCSP
+# first and reads a CRL only when the certificate declares no OCSP, as the time-stamping unit
+# of some accredited TSAs (2026-12-10). The DNIe declares OCSP, so its CRL is never read.
+LONG_TERM_POLICY = RevocationCheckingPolicy(
+    ee_certificate_rule=RevocationCheckingRule.CRL_OR_OCSP_REQUIRED,
+    intermediate_ca_cert_rule=RevocationCheckingRule.CRL_REQUIRED,
+)
 # Validating "now" fixes the moment before the OCSP and CRL services answer, and their answers
 # are dated when they are produced: with pyhanko-certvalidator's default tolerance (1 s) a
 # response that took two seconds was "too recent" and the signer was left unchecked. The

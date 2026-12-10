@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 22:38-0500\n"
+"POT-Creation-Date: 2026-12-10 11:15-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -68,7 +68,7 @@ msgid "firma digital"
 msgstr ""
 
 #: data/com.noggalito.Berigna.metainfo.xml.in:24
-#: src/berigna/ui/presentation.py:587
+#: src/berigna/ui/presentation.py:588
 msgid "DNIe"
 msgstr ""
 
@@ -1660,111 +1660,111 @@ msgstr ""
 
 #: src/berigna/ui/presentation.py:549
 msgid ""
-"The validation data could not be added because the revocation services did "
-"not answer."
+"The validation data could not be added: the revocation status of a "
+"certificate could not be obtained. The technical log has the details."
 msgstr ""
 
-#: src/berigna/ui/presentation.py:552
+#: src/berigna/ui/presentation.py:553
 msgid "The document time-stamp could not be added."
 msgstr ""
 
-#: src/berigna/ui/presentation.py:562
+#: src/berigna/ui/presentation.py:563
 msgid "Checking the trusted list…"
 msgstr ""
 
-#: src/berigna/ui/presentation.py:566
+#: src/berigna/ui/presentation.py:567
 msgid "Not available"
 msgstr ""
 
-#: src/berigna/ui/presentation.py:567
+#: src/berigna/ui/presentation.py:568
 msgid "Only the root certificates included in berigna are used."
 msgstr ""
 
-#: src/berigna/ui/presentation.py:571
+#: src/berigna/ui/presentation.py:572
 #, python-brace-format
 msgid "List {sequence}, issued on {date}"
 msgstr ""
 
-#: src/berigna/ui/presentation.py:575
+#: src/berigna/ui/presentation.py:576
 #, python-brace-format
 msgid "Valid until {date}. {n} accredited certification authority."
 msgid_plural "Valid until {date}. {n} accredited certification authorities."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/berigna/ui/presentation.py:585
+#: src/berigna/ui/presentation.py:586
 msgid "Smart Card Service (pcscd)"
 msgstr ""
 
-#: src/berigna/ui/presentation.py:586
+#: src/berigna/ui/presentation.py:587
 msgid "Card Reader"
 msgstr ""
 
-#: src/berigna/ui/presentation.py:588
+#: src/berigna/ui/presentation.py:589
 msgid "Signing Certificate"
 msgstr ""
 
-#: src/berigna/ui/presentation.py:589
+#: src/berigna/ui/presentation.py:590
 msgid "Trust and Revocation"
 msgstr ""
 
-#: src/berigna/ui/presentation.py:590
+#: src/berigna/ui/presentation.py:591
 msgid "Time-Stamping Authority"
 msgstr ""
 
-#: src/berigna/ui/presentation.py:614
+#: src/berigna/ui/presentation.py:615
 msgid "Not checked: an earlier step failed."
 msgstr ""
 
-#: src/berigna/ui/presentation.py:619
+#: src/berigna/ui/presentation.py:620
 msgid "The service is running."
 msgstr ""
 
-#: src/berigna/ui/presentation.py:621
+#: src/berigna/ui/presentation.py:622
 msgid ""
 "The service is not running. Install it and start it: sudo apt install pcscd "
 "&& sudo systemctl enable --now pcscd.socket"
 msgstr ""
 
-#: src/berigna/ui/presentation.py:626
+#: src/berigna/ui/presentation.py:627
 #, python-brace-format
 msgid "Connected: {readers}."
 msgstr ""
 
-#: src/berigna/ui/presentation.py:629
+#: src/berigna/ui/presentation.py:630
 msgid ""
 "A card reader is plugged in, but the smart card service cannot open it. "
 "Unplug it and plug it in again."
 msgstr ""
 
-#: src/berigna/ui/presentation.py:632
+#: src/berigna/ui/presentation.py:633
 msgid "No card reader is connected. Connect a USB smart card reader."
 msgstr ""
 
-#: src/berigna/ui/presentation.py:635
+#: src/berigna/ui/presentation.py:636
 #, python-brace-format
 msgid "A DNIe is in {reader}."
 msgstr ""
 
-#: src/berigna/ui/presentation.py:638
+#: src/berigna/ui/presentation.py:639
 #, python-brace-format
 msgid ""
 "The card in the reader is not a supported DNIe (ATR {atr}). Only the DNIe "
 "version 2 is supported for now."
 msgstr ""
 
-#: src/berigna/ui/presentation.py:641
+#: src/berigna/ui/presentation.py:642
 msgid "There is no card in the reader. Insert your DNIe."
 msgstr ""
 
-#: src/berigna/ui/presentation.py:647
+#: src/berigna/ui/presentation.py:648
 #, python-brace-format
 msgid ""
 "{signer}: the certificate expired on {date}. Renew it on RENIEC's Ciudadano "
 "Digital platform."
 msgstr ""
 
-#: src/berigna/ui/presentation.py:652
+#: src/berigna/ui/presentation.py:653
 #, python-brace-format
 msgid ""
 "{signer}: the certificate expires on {date}, in {n} day. Renew it on "
@@ -1775,70 +1775,70 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/berigna/ui/presentation.py:658
+#: src/berigna/ui/presentation.py:659
 #, python-brace-format
 msgid "{signer}, valid until {date}."
 msgstr ""
 
-#: src/berigna/ui/presentation.py:661
+#: src/berigna/ui/presentation.py:662
 msgid "Your certificate is trusted and was not revoked (checked online)."
 msgstr ""
 
-#: src/berigna/ui/presentation.py:663
+#: src/berigna/ui/presentation.py:664
 msgid "Revocation was not checked: berigna is working without network access."
 msgstr ""
 
-#: src/berigna/ui/presentation.py:665
+#: src/berigna/ui/presentation.py:666
 msgid ""
 "RENIEC could not be asked whether your certificate is revoked. Check the "
 "connection; meanwhile only basic signatures (B-B) are possible."
 msgstr ""
 
-#: src/berigna/ui/presentation.py:670
+#: src/berigna/ui/presentation.py:671
 msgid "The time-stamping authority answered and is trusted."
 msgstr ""
 
-#: src/berigna/ui/presentation.py:673
+#: src/berigna/ui/presentation.py:674
 msgid ""
 "No time-stamping authority is configured: only basic signatures (B-B) are "
 "possible. Configure one in Preferences → Network."
 msgstr ""
 
-#: src/berigna/ui/presentation.py:676
+#: src/berigna/ui/presentation.py:677
 msgid "Not checked: berigna is working without network access."
 msgstr ""
 
-#: src/berigna/ui/presentation.py:682
+#: src/berigna/ui/presentation.py:683
 #, python-brace-format
 msgid "berigna {version} diagnosis, {moment}"
 msgstr ""
 
-#: src/berigna/ui/presentation.py:698
+#: src/berigna/ui/presentation.py:699
 #, python-brace-format
 msgid "berigna {version} failure report, {moment}"
 msgstr ""
 
-#: src/berigna/ui/presentation.py:711
+#: src/berigna/ui/presentation.py:712
 msgid "Included in berigna"
 msgstr ""
 
-#: src/berigna/ui/presentation.py:712
+#: src/berigna/ui/presentation.py:713
 msgid "From the INDECOPI trusted list"
 msgstr ""
 
-#: src/berigna/ui/presentation.py:713
+#: src/berigna/ui/presentation.py:714
 msgid "Added by you"
 msgstr ""
 
-#: src/berigna/ui/presentation.py:736
+#: src/berigna/ui/presentation.py:737
 msgid "Intermediate"
 msgstr ""
 
-#: src/berigna/ui/presentation.py:736
+#: src/berigna/ui/presentation.py:737
 msgid "Root"
 msgstr ""
 
-#: src/berigna/ui/presentation.py:741
+#: src/berigna/ui/presentation.py:742
 #, python-brace-format
 msgid "{role} · valid until {date}"
 msgstr ""

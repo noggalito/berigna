@@ -546,7 +546,8 @@ def signed_summary(result: SignResult, requested: SignatureLevel) -> str:
         return text
     if result.level is SignatureLevel.B_T:
         missing = _(
-            "The validation data could not be added because the revocation services did not answer."
+            "The validation data could not be added: the revocation status of a certificate "
+            "could not be obtained. The technical log has the details."
         )
     else:
         missing = _("The document time-stamp could not be added.")
