@@ -18,6 +18,7 @@ from berigna.ui.application import BerignaApplication
 from berigna.ui.batch import BatchPage, FormatChoices, display_folder
 from conftest import drive, wait_until
 from sim.dnie_v2 import DnieV2Simulator
+from support.pdfs import pdf_with
 from support.pki import minimal_pdf
 
 
@@ -168,6 +169,30 @@ def test_a_mixed_batch(app: BerignaApplication, card: DnieV2Simulator, tmp_path:
     enveloping = inspect_document(tmp_path / "planilla.csv.p7m")
     assert (enveloping.kind, enveloping.signatures) == (DocumentKind.CADES, 1)
     assert not (tmp_path / "firmada-firmado.xml").exists()
+
+
+def test_a_batch_warns_of_active_content(app: BerignaApplication, tmp_path: Path) -> None:
+    """AM-03 in a batch: the PDFs with active content are marked in the list, with a warning
+    above it, before the PIN; it goes when they are removed."""
+    [plain] = _pdfs(tmp_path, "acta.pdf")
+    scripted = tmp_path / "formulario.pdf"
+    scripted.write_bytes(pdf_with(b"/OpenAction << /S /JavaScript /JS (x) >>"))
+
+    def script(app: BerignaApplication) -> Generator[None, None, None]:
+        app.activate()
+        yield from wait_until(lambda: app.main_window is not None)
+        assert app.main_window is not None
+        app.main_window.sign_batch([plain, scripted])
+        page = _batch(app)
+        yield from wait_until(lambda: len(page.files) == 2)
+        assert page._notice_group.get_visible()
+        assert page.notice.get_title().startswith("1 PDF, marcado en la lista,")
+        assert list(page.active) == [scripted]
+        page.remove(scripted)
+        assert not page._notice_group.get_visible()
+        assert page.active == {}
+
+    drive(app, script)
 
 
 def test_several_files_open_a_batch(app: BerignaApplication, tmp_path: Path) -> None:

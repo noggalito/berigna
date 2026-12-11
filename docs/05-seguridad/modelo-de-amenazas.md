@@ -3,7 +3,7 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-SEG-001 |
-| Versión | 0.4.2 |
+| Versión | 0.4.3 |
 | Estado | Borrador |
 | Fecha | 2026-12-10 |
 | Responsable | noggalito |
@@ -61,7 +61,7 @@ La distribución tiene su propio límite: el paquete se arma y se firma en la es
 | --- | --- | --- | --- | --- | --- | --- |
 | AM-01 | Spoofing | Un proceso malicioso usa la sesión autenticada de berigna (PKCS#11, o el DNIe v2 tras un VERIFY) para firmar otros datos. En el DNIe v2 la autenticación persiste hasta reiniciar la tarjeta (SPK-01 §8.6) | Alto | Media | CS-01: la sesión dura solo lo que dura la operación o el lote; conexión PC/SC exclusiva durante la sesión; cierre obligatorio con `SCARD_UNPOWER_CARD`/`SCARD_RESET_CARD` en `finally`; PR-SEG-05 y PR-SEG-06 | Bajo |
 | AM-02 | Tampering | El archivo cambia entre la previsualización y la firma (TOCTOU) | Alto | Media | CS-02: se firman los bytes previsualizados y se compara el SHA-256 antes de firmar (RF-018) | Bajo |
-| AM-03 | Tampering | El PDF muestra un contenido distinto según el visor (contenido oculto, capas opcionales, JavaScript) | Alto | Media | CS-03: avisar si el PDF tiene JavaScript, acciones automáticas, capas opcionales, archivos adjuntos o formularios XFA; la previsualización se hace con un motor estándar. Hecho (2026-12-10): el formulario de firma avisa de JavaScript (en el catálogo, al abrir, en las acciones del documento, de las páginas, de los enlaces y de los campos), acciones automáticas, capas opcionales, adjuntos y XFA (`core.active_content`). **Pendiente:** el aviso en la firma por lotes | Medio |
+| AM-03 | Tampering | El PDF muestra un contenido distinto según el visor (contenido oculto, capas opcionales, JavaScript) | Alto | Media | CS-03: avisar si el PDF tiene JavaScript, acciones automáticas, capas opcionales, archivos adjuntos o formularios XFA; la previsualización se hace con un motor estándar. Hecho (2026-12-10): el formulario de firma avisa de JavaScript (en el catálogo, al abrir, en las acciones del documento, de las páginas, de los enlaces y de los campos), acciones automáticas, capas opcionales, adjuntos y XFA (`core.active_content`). En la firma por lotes, los PDF con ese contenido se marcan en la lista, con un aviso encima, antes del PIN. Es un aviso, no un bloqueo: el riesgo restante es que se firme sin leerlo | Medio |
 | AM-04 | Tampering | Lote con archivos que el usuario no pretendía firmar (por ejemplo, una selección recursiva amplia) | Alto | Media | CS-04: lista explícita y confirmada, con el número de archivos mostrado en el diálogo del PIN (RF-040) | Bajo |
 | AM-05 | Spoofing | Ataques sobre firmas PDF: *Incremental Saving Attack*, *Signature Wrapping*, *Universal Signature Forgery*, *Shadow Attacks* | Alto | Media | CS-05: la validación comprueba el ByteRange completo, la cobertura de cada revisión y la clasificación de cambios posteriores (RF-055); se prueba con corpus públicos de ataques | Medio |
 | AM-06 | Spoofing | Ataques XML: *XML Signature Wrapping* | Alto | Media | CS-06: se resuelven las referencias de forma estricta, se valida lo que realmente está referenciado y se muestra al usuario | Medio |
@@ -88,7 +88,7 @@ La distribución tiene su propio límite: el paquete se arma y se firma en la es
 
 Pendientes que deja la revisión de la Fase 6 (2026-12-10), por orden de riesgo:
 
-1. AM-03: ~~avisar antes de firmar un PDF con contenido activo~~ hecho el 2026-12-10 en la firma de un documento; falta en la firma por lotes.
+1. AM-03: ~~avisar antes de firmar un PDF con contenido activo~~ hecho el 2026-12-10, en la firma de un documento y en la firma por lotes.
 2. AM-14 y AM-15: *fuzzing* con atheris de la lectura de documentos (`core.documents`), de la verificación PDF, CMS y XML, del lector de la TSL y de las respuestas de la tarjeta en el driver APDU, con 24 h acumuladas antes de la v1.0 (BRG-CAL-001 §7). La previsualización de Poppler se cubre con los avisos de seguridad de Debian, no con *fuzzing* propio.
 3. AM-20: ~~rechazar las credenciales de la TSA con una URL `http://`~~ hecho el 2026-12-10 (ERR-318).
 4. AM-22: ~~tope de tamaño para todas las descargas de datos de validación~~ hecho el 2026-12-10.

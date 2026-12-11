@@ -29,6 +29,7 @@ from pathlib import Path
 
 from pyhanko.sign.timestamps import TimeStamper
 
+from berigna.core.active_content import ActiveContent, active_content_in
 from berigna.core.documents import DocumentKind, detect_kind, read_document_bytes
 from berigna.core.errors import (
     BatchCancelledError,
@@ -84,11 +85,15 @@ def collect_files(paths: Iterable[Path], *, recursive: bool) -> list[Path]:
     return [path for path in dict.fromkeys(found) if not is_signature(path)]
 
 
-def read_files(paths: Iterable[Path]) -> tuple[list[tuple[Path, str, DocumentKind]], int]:
+def read_files(
+    paths: Iterable[Path],
+) -> tuple[list[tuple[Path, str, DocumentKind]], int, dict[Path, tuple[ActiveContent, ...]]]:
     """Each readable file of ``paths`` with its SHA-256 and kind, for the list the user
-    confirms (RF-041, RF-018), and how many could not be read. What the batch page does when a
-    folder is added; measured by R-DES-10."""
+    confirms (RF-041, RF-018), how many could not be read, and the PDFs with active content,
+    to warn before signing them (AM-03). What the batch page does when a folder is added;
+    measured by R-DES-10."""
     found: list[tuple[Path, str, DocumentKind]] = []
+    active: dict[Path, tuple[ActiveContent, ...]] = {}
     unreadable = 0
     for path in paths:
         try:
@@ -100,7 +105,9 @@ def read_files(paths: Iterable[Path]) -> tuple[list[tuple[Path, str, DocumentKin
             continue
         kind, _signatures = detect_kind(data)
         found.append((path, hashlib.sha256(data).hexdigest(), kind))
-    return found, unreadable
+        if kind is DocumentKind.PDF and (content := active_content_in(data)):
+            active[path] = content
+    return found, unreadable, active
 
 
 class Outcome(enum.Enum):

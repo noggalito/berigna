@@ -15,6 +15,7 @@ error here: opening the document already said whether the PDF is readable.
 """
 
 import enum
+import io
 
 from pyhanko.pdf_utils import generic
 from pyhanko.pdf_utils.misc import PdfError
@@ -105,6 +106,16 @@ def _name_tree(names: object, key: str) -> bool:
     return isinstance(tree, generic.DictionaryObject) and (
         _get(tree, "/Names") is not None or _get(tree, "/Kids") is not None
     )
+
+
+def active_content_in(data: bytes) -> tuple[ActiveContent, ...]:
+    """:func:`find_active_content` of the PDF ``data``; nothing for one that cannot be read,
+    which signing refuses anyway."""
+    try:
+        reader = PdfFileReader(io.BytesIO(data), strict=False)
+    except _UNREADABLE:
+        return ()
+    return find_active_content(reader)
 
 
 def find_active_content(reader: PdfFileReader) -> tuple[ActiveContent, ...]:
