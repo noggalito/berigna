@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berigna\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 18:25-0500\n"
+"POT-Creation-Date: 2026-12-10 18:59-0500\n"
 "PO-Revision-Date: 2026-10-27 23:38-0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -76,7 +76,7 @@ msgid "firma digital"
 msgstr "firma digital"
 
 #: data/com.noggalito.Berigna.metainfo.xml.in:24
-#: src/berigna/ui/presentation.py:588
+#: src/berigna/ui/presentation.py:610
 msgid "DNIe"
 msgstr "DNIe"
 
@@ -108,11 +108,11 @@ msgstr "verificar"
 msgid "RENIEC"
 msgstr "RENIEC"
 
-#: data/com.noggalito.Berigna.metainfo.xml.in:43
+#: data/com.noggalito.Berigna.metainfo.xml.in:44
 msgid "Firma un PDF con el DNIe"
 msgstr "Firma un PDF con el DNIe"
 
-#: data/com.noggalito.Berigna.metainfo.xml.in:47
+#: data/com.noggalito.Berigna.metainfo.xml.in:48
 msgid "Verifica un documento firmado"
 msgstr "Verifica un documento firmado"
 
@@ -144,7 +144,7 @@ msgstr "_Preferencias"
 msgid "_History"
 msgstr "_Historial"
 
-#: data/ui/window.blp:111 src/berigna/ui/signing.py:172
+#: data/ui/window.blp:111 src/berigna/ui/signing.py:173
 msgid "_Diagnosis"
 msgstr "_Diagnóstico"
 
@@ -580,7 +580,7 @@ msgstr "Ninguno"
 msgid "{date} at {hour}h{minute} {zone}"
 msgstr "{date} a las {hour}h{minute} {zone}"
 
-#: src/berigna/core/report/messages.py:176 src/berigna/ui/presentation.py:415
+#: src/berigna/core/report/messages.py:176 src/berigna/ui/presentation.py:437
 #: src/berigna/ui/verification.py:281
 msgid "Document time-stamps"
 msgstr "Sellos de tiempo de documento"
@@ -882,7 +882,7 @@ msgid "Folder"
 msgstr "Carpeta"
 
 #: src/berigna/core/report/messages.py:291
-#: src/berigna/core/report/messages.py:310 src/berigna/ui/presentation.py:503
+#: src/berigna/core/report/messages.py:310 src/berigna/ui/presentation.py:525
 msgid "Level"
 msgstr "Nivel"
 
@@ -960,7 +960,7 @@ msgid "Other Files"
 msgstr "Otros archivos"
 
 #: src/berigna/ui/batch.py:142 src/berigna/ui/pin_dialog.py:105
-#: src/berigna/ui/signing.py:220 src/berigna/ui/verification.py:93
+#: src/berigna/ui/signing.py:215 src/berigna/ui/verification.py:93
 msgid "_Sign"
 msgstr "_Firmar"
 
@@ -976,7 +976,7 @@ msgstr "Añadir documentos"
 msgid "Add Folder"
 msgstr "Añadir carpeta"
 
-#: src/berigna/ui/batch.py:167 src/berigna/ui/presentation.py:475
+#: src/berigna/ui/batch.py:167 src/berigna/ui/presentation.py:497
 msgid "Documents"
 msgstr "Documentos"
 
@@ -1032,7 +1032,7 @@ msgstr "_Cancelar"
 msgid "Cancelling after the current document…"
 msgstr "Cancelando después del documento actual…"
 
-#: src/berigna/ui/batch.py:356 src/berigna/ui/signing.py:332
+#: src/berigna/ui/batch.py:356 src/berigna/ui/signing.py:329
 msgid "Checking your certificate…"
 msgstr "Comprobando tu certificado…"
 
@@ -1056,7 +1056,7 @@ msgstr[1] "{signed} de {total} documentos firmados"
 msgid "_Export Report…"
 msgstr "_Exportar el informe…"
 
-#: src/berigna/ui/batch.py:475 src/berigna/ui/signing.py:451
+#: src/berigna/ui/batch.py:475 src/berigna/ui/signing.py:448
 msgid "Show in _Folder"
 msgstr "Mostrar en la _carpeta"
 
@@ -1535,82 +1535,117 @@ msgstr "No se pudo actualizar la lista de confianza."
 msgid "The trusted list is up to date."
 msgstr "La lista de confianza está al día."
 
-#: src/berigna/ui/presentation.py:72
+#: src/berigna/ui/presentation.py:73
 msgid "The smart card service (pcscd) is not running"
 msgstr "El servicio de tarjetas inteligentes (pcscd) no está en funcionamiento"
 
-#: src/berigna/ui/presentation.py:74
+#: src/berigna/ui/presentation.py:75
 msgid "Connect a card reader"
 msgstr "Conecta un lector de tarjetas"
 
-#: src/berigna/ui/presentation.py:75
+#: src/berigna/ui/presentation.py:76
 msgid "Insert your DNIe in the reader"
 msgstr "Inserta tu DNIe en el lector"
 
-#: src/berigna/ui/presentation.py:76
+#: src/berigna/ui/presentation.py:77
 msgid "This card is not supported"
 msgstr "Tarjeta no compatible"
 
-#: src/berigna/ui/presentation.py:77
+#: src/berigna/ui/presentation.py:78
 msgid "DNIe ready"
 msgstr "DNIe listo"
 
-#: src/berigna/ui/presentation.py:84
+#: src/berigna/ui/presentation.py:85
 msgid "Looking for card readers…"
 msgstr "Buscando lectores de tarjetas…"
 
-#: src/berigna/ui/presentation.py:91
+#: src/berigna/ui/presentation.py:92
 #, python-brace-format
 msgid "{n} signature"
 msgid_plural "{n} signatures"
 msgstr[0] "{n} firma"
 msgstr[1] "{n} firmas"
 
-#: src/berigna/ui/presentation.py:95
+#: src/berigna/ui/presentation.py:96
 msgid "File to sign in CAdES"
 msgstr "Archivo para firmar en CAdES"
 
-#: src/berigna/ui/presentation.py:97
+#: src/berigna/ui/presentation.py:98
 msgid "XML document"
 msgstr "Documento XML"
 
-#: src/berigna/ui/presentation.py:100
+#: src/berigna/ui/presentation.py:101
 #, python-brace-format
 msgid "PDF document, {n} page"
 msgid_plural "PDF document, {n} pages"
 msgstr[0] "Documento PDF, {n} página"
 msgstr[1] "Documento PDF, {n} páginas"
 
-#: src/berigna/ui/presentation.py:102
+#: src/berigna/ui/presentation.py:103
 #, python-brace-format
 msgid "{document}, not signed"
 msgstr "{document}, sin firmas"
 
-#: src/berigna/ui/presentation.py:103
+#: src/berigna/ui/presentation.py:104
 #, python-brace-format
 msgid "{document}, {signatures}"
 msgstr "{document}, {signatures}"
 
+#: src/berigna/ui/presentation.py:108
+msgid "JavaScript"
+msgstr "JavaScript"
+
 #: src/berigna/ui/presentation.py:109
+msgid "actions that run when it is opened"
+msgstr "acciones que se ejecutan al abrirlo"
+
+#: src/berigna/ui/presentation.py:110
+msgid "layers that a viewer may hide"
+msgstr "capas que un visor puede ocultar"
+
+#: src/berigna/ui/presentation.py:111
+msgid "attached files"
+msgstr "archivos adjuntos"
+
+#: src/berigna/ui/presentation.py:112
+msgid "an XFA form"
+msgstr "un formulario XFA"
+
+#: src/berigna/ui/presentation.py:120
+msgid ", "
+msgstr ", "
+
+#: src/berigna/ui/presentation.py:122
+#, python-brace-format
+msgid ""
+"This PDF contains {items}. Other programs may show it differently from this "
+"preview, or it may act on its own when opened. Your signature covers all of "
+"it: sign only if you trust where it comes from."
+msgstr ""
+"Este PDF contiene {items}. Otros programas pueden mostrarlo distinto de esta "
+"vista previa, o puede actuar por su cuenta al abrirse. Tu firma lo cubre "
+"todo: firma solo si confías en su origen."
+
+#: src/berigna/ui/presentation.py:131
 #, python-brace-format
 msgid "{n} byte"
 msgid_plural "{n} bytes"
 msgstr[0] "{n} byte"
 msgstr[1] "{n} bytes"
 
-#: src/berigna/ui/presentation.py:129
+#: src/berigna/ui/presentation.py:151
 msgid "Name"
 msgstr "Nombre"
 
-#: src/berigna/ui/presentation.py:130
+#: src/berigna/ui/presentation.py:152
 msgid "Size"
 msgstr "Tamaño"
 
-#: src/berigna/ui/presentation.py:131
+#: src/berigna/ui/presentation.py:153
 msgid "Type"
 msgstr "Tipo"
 
-#: src/berigna/ui/presentation.py:139
+#: src/berigna/ui/presentation.py:161
 msgid ""
 "The signature goes in a separate .p7s file and the original does not change. "
 "Whoever verifies it needs both files."
@@ -1618,21 +1653,21 @@ msgstr ""
 "La firma va en un archivo .p7s aparte y el original no cambia. Quien la "
 "verifique necesita los dos archivos."
 
-#: src/berigna/ui/presentation.py:142
+#: src/berigna/ui/presentation.py:164
 msgid "A .p7m file holds the signature and a copy of the file."
 msgstr "Un archivo .p7m contiene la firma y una copia del archivo."
 
-#: src/berigna/ui/presentation.py:144
+#: src/berigna/ui/presentation.py:166
 msgid ""
 "The signature goes inside a copy of the XML document. Recommended for XML."
 msgstr ""
 "La firma va dentro de una copia del documento XML. Recomendada para XML."
 
-#: src/berigna/ui/presentation.py:146
+#: src/berigna/ui/presentation.py:168
 msgid "The XML document goes inside the signature."
 msgstr "El documento XML va dentro de la firma."
 
-#: src/berigna/ui/presentation.py:148
+#: src/berigna/ui/presentation.py:170
 msgid ""
 "The signature goes in a separate .xsig file that names the document, which "
 "does not change. Whoever verifies it needs both files."
@@ -1640,7 +1675,7 @@ msgstr ""
 "La firma va en un archivo .xsig aparte que nombra al documento, que no "
 "cambia. Quien la verifique necesita los dos archivos."
 
-#: src/berigna/ui/presentation.py:158
+#: src/berigna/ui/presentation.py:180
 msgid ""
 "Firma Perú does not recognize the .p7m extension: to validate this signature "
 "there, change the extension to .p7s and upload the original file first "
@@ -1650,62 +1685,62 @@ msgstr ""
 "cambia la extensión a .p7s y sube primero el archivo original (berigna puede "
 "guardarlo desde el .p7m)."
 
-#: src/berigna/ui/presentation.py:163
+#: src/berigna/ui/presentation.py:185
 msgid ""
 "Firma Perú does not validate .xsig signatures; other validators, such as "
 "DSS, do."
 msgstr "Firma Perú no valida firmas .xsig; otros validadores, como DSS, sí."
 
-#: src/berigna/ui/presentation.py:250 src/berigna/ui/presentation.py:327
+#: src/berigna/ui/presentation.py:272 src/berigna/ui/presentation.py:349
 msgid "Signature field"
 msgstr "Campo de firma"
 
-#: src/berigna/ui/presentation.py:308
+#: src/berigna/ui/presentation.py:330
 msgid "Unknown signer"
 msgstr "Firmante desconocido"
 
-#: src/berigna/ui/presentation.py:325
+#: src/berigna/ui/presentation.py:347
 msgid "Time-stamping authority"
 msgstr "Autoridad de sellado de tiempo"
 
-#: src/berigna/ui/presentation.py:331
+#: src/berigna/ui/presentation.py:353
 msgid "Unreadable time"
 msgstr "Hora ilegible"
 
-#: src/berigna/ui/presentation.py:346
+#: src/berigna/ui/presentation.py:368
 #, python-brace-format
 msgid "{n} valid signature"
 msgid_plural "{n} valid signatures"
 msgstr[0] "{n} firma válida"
 msgstr[1] "{n} firmas válidas"
 
-#: src/berigna/ui/presentation.py:349
+#: src/berigna/ui/presentation.py:371
 #, python-brace-format
 msgid "{n} signature is not valid"
 msgid_plural "{n} signatures are not valid"
 msgstr[0] "{n} firma no es válida"
 msgstr[1] "{n} firmas no son válidas"
 
-#: src/berigna/ui/presentation.py:354
+#: src/berigna/ui/presentation.py:376
 #, python-brace-format
 msgid "{n} signature could not be verified"
 msgid_plural "{n} signatures could not be verified"
 msgstr[0] "{n} firma no se pudo verificar"
 msgstr[1] "{n} firmas no se pudieron verificar"
 
-#: src/berigna/ui/presentation.py:361
+#: src/berigna/ui/presentation.py:383
 msgid "The document was not changed after the last signature."
 msgstr "El documento no fue modificado después de la última firma."
 
-#: src/berigna/ui/presentation.py:363
+#: src/berigna/ui/presentation.py:385
 msgid "The document was changed after the last signature."
 msgstr "El documento fue modificado después de la última firma."
 
-#: src/berigna/ui/presentation.py:424
+#: src/berigna/ui/presentation.py:446
 msgid "Long-term validation"
 msgstr "Validación a largo plazo"
 
-#: src/berigna/ui/presentation.py:426
+#: src/berigna/ui/presentation.py:448
 msgid ""
 "Also includes the information needed to verify the signature years from now. "
 "Recommended."
@@ -1713,11 +1748,11 @@ msgstr ""
 "Incluye además la información necesaria para verificar la firma años "
 "después. Recomendado."
 
-#: src/berigna/ui/presentation.py:431
+#: src/berigna/ui/presentation.py:453
 msgid "Long-term archival"
 msgstr "Archivo a largo plazo"
 
-#: src/berigna/ui/presentation.py:433
+#: src/berigna/ui/presentation.py:455
 msgid ""
 "Protects the signature against cryptographic obsolescence. For documents "
 "that must be kept for many years."
@@ -1725,50 +1760,50 @@ msgstr ""
 "Protege la firma contra la obsolescencia criptográfica. Para documentos que "
 "deban conservarse muchos años."
 
-#: src/berigna/ui/presentation.py:438
+#: src/berigna/ui/presentation.py:460
 msgid "With timestamp"
 msgstr "Con sello de tiempo"
 
-#: src/berigna/ui/presentation.py:439
+#: src/berigna/ui/presentation.py:461
 msgid "A timestamping authority certifies the date and time of the signature."
 msgstr "Una autoridad de sellado certifica la fecha y la hora de la firma."
 
-#: src/berigna/ui/presentation.py:442
+#: src/berigna/ui/presentation.py:464
 msgid "Basic"
 msgstr "Básica"
 
-#: src/berigna/ui/presentation.py:443
+#: src/berigna/ui/presentation.py:465
 msgid "Signature without a timestamp. The date is declared by your computer."
 msgstr "Firma sin sello de tiempo. La fecha la declara tu equipo."
 
-#: src/berigna/ui/presentation.py:446
+#: src/berigna/ui/presentation.py:468
 msgid "Needs a timestamping authority, which is not configured yet."
 msgstr ""
 "Necesita una autoridad de sellado de tiempo, que todavía no está configurada."
 
-#: src/berigna/ui/presentation.py:476
+#: src/berigna/ui/presentation.py:498
 #, python-brace-format
 msgid "{n} document"
 msgid_plural "{n} documents"
 msgstr[0] "{n} documento"
 msgstr[1] "{n} documentos"
 
-#: src/berigna/ui/presentation.py:483 src/berigna/ui/presentation.py:492
+#: src/berigna/ui/presentation.py:505 src/berigna/ui/presentation.py:514
 msgid "Document"
 msgstr "Documento"
 
-#: src/berigna/ui/presentation.py:484
+#: src/berigna/ui/presentation.py:506
 #, python-brace-format
 msgid "{name} ({n} page)"
 msgid_plural "{name} ({n} pages)"
 msgstr[0] "{name} ({n} página)"
 msgstr[1] "{name} ({n} páginas)"
 
-#: src/berigna/ui/presentation.py:502
+#: src/berigna/ui/presentation.py:524
 msgid "DNI"
 msgstr "DNI"
 
-#: src/berigna/ui/presentation.py:513
+#: src/berigna/ui/presentation.py:535
 #, python-brace-format
 msgid ""
 "The PIN was not correct. You have {n} try left before the PIN is blocked."
@@ -1780,7 +1815,7 @@ msgstr[1] ""
 "El PIN no era correcto. Te quedan {n} intentos antes de que el PIN se "
 "bloquee."
 
-#: src/berigna/ui/presentation.py:521
+#: src/berigna/ui/presentation.py:543
 msgid ""
 "Revocation of your certificate could not be checked online, so only a basic "
 "signature is possible."
@@ -1788,7 +1823,7 @@ msgstr ""
 "No se pudo comprobar en línea si tu certificado está revocado; por eso solo "
 "es posible una firma básica."
 
-#: src/berigna/ui/presentation.py:529
+#: src/berigna/ui/presentation.py:551
 #, python-brace-format
 msgid ""
 "Your signing certificate expires on {date}, in {n} day. Renew it on RENIEC's "
@@ -1803,12 +1838,12 @@ msgstr[1] ""
 "Tu certificado de firma vence el {date}, dentro de {n} días. Renuévalo en la "
 "plataforma Ciudadano Digital de RENIEC para seguir firmando."
 
-#: src/berigna/ui/presentation.py:542
+#: src/berigna/ui/presentation.py:564
 #, python-brace-format
 msgid "Saved as {name}, level {level}."
 msgstr "Guardado como {name}, nivel {level}."
 
-#: src/berigna/ui/presentation.py:549
+#: src/berigna/ui/presentation.py:571
 msgid ""
 "The validation data could not be added: the revocation status of a "
 "certificate could not be obtained. The technical log has the details."
@@ -1816,28 +1851,28 @@ msgstr ""
 "No se pudieron añadir los datos de validación: no se obtuvo el estado de "
 "revocación de algún certificado. El detalle está en el registro técnico."
 
-#: src/berigna/ui/presentation.py:553
+#: src/berigna/ui/presentation.py:575
 msgid "The document time-stamp could not be added."
 msgstr "No se pudo añadir el sello de tiempo del documento."
 
-#: src/berigna/ui/presentation.py:563
+#: src/berigna/ui/presentation.py:585
 msgid "Checking the trusted list…"
 msgstr "Comprobando la lista de confianza…"
 
-#: src/berigna/ui/presentation.py:567
+#: src/berigna/ui/presentation.py:589
 msgid "Not available"
 msgstr "No disponible"
 
-#: src/berigna/ui/presentation.py:568
+#: src/berigna/ui/presentation.py:590
 msgid "Only the root certificates included in berigna are used."
 msgstr "Solo se usan los certificados raíz incluidos en berigna."
 
-#: src/berigna/ui/presentation.py:572
+#: src/berigna/ui/presentation.py:594
 #, python-brace-format
 msgid "List {sequence}, issued on {date}"
 msgstr "Lista {sequence}, emitida el {date}"
 
-#: src/berigna/ui/presentation.py:576
+#: src/berigna/ui/presentation.py:598
 #, python-brace-format
 msgid "Valid until {date}. {n} accredited certification authority."
 msgid_plural "Valid until {date}. {n} accredited certification authorities."
@@ -1845,35 +1880,35 @@ msgstr[0] "Vigente hasta el {date}. {n} entidad de certificación acreditada."
 msgstr[1] ""
 "Vigente hasta el {date}. {n} entidades de certificación acreditadas."
 
-#: src/berigna/ui/presentation.py:586
+#: src/berigna/ui/presentation.py:608
 msgid "Smart Card Service (pcscd)"
 msgstr "Servicio de tarjetas inteligentes (pcscd)"
 
-#: src/berigna/ui/presentation.py:587
+#: src/berigna/ui/presentation.py:609
 msgid "Card Reader"
 msgstr "Lector de tarjetas"
 
-#: src/berigna/ui/presentation.py:589
+#: src/berigna/ui/presentation.py:611
 msgid "Signing Certificate"
 msgstr "Certificado de firma"
 
-#: src/berigna/ui/presentation.py:590
+#: src/berigna/ui/presentation.py:612
 msgid "Trust and Revocation"
 msgstr "Confianza y revocación"
 
-#: src/berigna/ui/presentation.py:591
+#: src/berigna/ui/presentation.py:613
 msgid "Time-Stamping Authority"
 msgstr "Autoridad de sellado de tiempo"
 
-#: src/berigna/ui/presentation.py:615
+#: src/berigna/ui/presentation.py:637
 msgid "Not checked: an earlier step failed."
 msgstr "No se comprobó porque falló un paso anterior."
 
-#: src/berigna/ui/presentation.py:620
+#: src/berigna/ui/presentation.py:642
 msgid "The service is running."
 msgstr "El servicio está activo."
 
-#: src/berigna/ui/presentation.py:622
+#: src/berigna/ui/presentation.py:644
 msgid ""
 "The service is not running. Install it and start it: sudo apt install pcscd "
 "&& sudo systemctl enable --now pcscd.socket"
@@ -1881,12 +1916,12 @@ msgstr ""
 "El servicio no está activo. Instálalo y actívalo: sudo apt install pcscd && "
 "sudo systemctl enable --now pcscd.socket"
 
-#: src/berigna/ui/presentation.py:627
+#: src/berigna/ui/presentation.py:649
 #, python-brace-format
 msgid "Connected: {readers}."
 msgstr "Conectado: {readers}."
 
-#: src/berigna/ui/presentation.py:630
+#: src/berigna/ui/presentation.py:652
 msgid ""
 "A card reader is plugged in, but the smart card service cannot open it. "
 "Unplug it and plug it in again."
@@ -1894,18 +1929,18 @@ msgstr ""
 "Hay un lector conectado, pero el servicio de tarjetas inteligentes no puede "
 "abrirlo. Desconéctalo y vuelve a conectarlo."
 
-#: src/berigna/ui/presentation.py:633
+#: src/berigna/ui/presentation.py:655
 msgid "No card reader is connected. Connect a USB smart card reader."
 msgstr ""
 "No hay ningún lector conectado. Conecta un lector USB de tarjetas "
 "inteligentes."
 
-#: src/berigna/ui/presentation.py:636
+#: src/berigna/ui/presentation.py:658
 #, python-brace-format
 msgid "A DNIe is in {reader}."
 msgstr "Hay un DNIe en {reader}."
 
-#: src/berigna/ui/presentation.py:639
+#: src/berigna/ui/presentation.py:661
 #, python-brace-format
 msgid ""
 "The card in the reader is not a supported DNIe (ATR {atr}). Only the DNIe "
@@ -1914,11 +1949,11 @@ msgstr ""
 "La tarjeta del lector no es un DNIe compatible (ATR {atr}). Por ahora solo "
 "se admite el DNIe versión 2."
 
-#: src/berigna/ui/presentation.py:642
+#: src/berigna/ui/presentation.py:664
 msgid "There is no card in the reader. Insert your DNIe."
 msgstr "No hay ninguna tarjeta en el lector. Inserta tu DNIe."
 
-#: src/berigna/ui/presentation.py:648
+#: src/berigna/ui/presentation.py:670
 #, python-brace-format
 msgid ""
 "{signer}: the certificate expired on {date}. Renew it on RENIEC's Ciudadano "
@@ -1927,7 +1962,7 @@ msgstr ""
 "{signer}: el certificado venció el {date}. Renuévalo en la plataforma "
 "Ciudadano Digital de RENIEC."
 
-#: src/berigna/ui/presentation.py:653
+#: src/berigna/ui/presentation.py:675
 #, python-brace-format
 msgid ""
 "{signer}: the certificate expires on {date}, in {n} day. Renew it on "
@@ -1942,22 +1977,22 @@ msgstr[1] ""
 "{signer}: el certificado vence el {date}, dentro de {n} días. Renuévalo en "
 "la plataforma Ciudadano Digital de RENIEC."
 
-#: src/berigna/ui/presentation.py:659
+#: src/berigna/ui/presentation.py:681
 #, python-brace-format
 msgid "{signer}, valid until {date}."
 msgstr "{signer}, vigente hasta el {date}."
 
-#: src/berigna/ui/presentation.py:662
+#: src/berigna/ui/presentation.py:684
 msgid "Your certificate is trusted and was not revoked (checked online)."
 msgstr ""
 "Tu certificado es de confianza y no está revocado (comprobado en línea)."
 
-#: src/berigna/ui/presentation.py:664
+#: src/berigna/ui/presentation.py:686
 msgid "Revocation was not checked: berigna is working without network access."
 msgstr ""
 "No se comprobó la revocación: berigna está funcionando sin acceso a la red."
 
-#: src/berigna/ui/presentation.py:666
+#: src/berigna/ui/presentation.py:688
 msgid ""
 "RENIEC could not be asked whether your certificate is revoked. Check the "
 "connection; meanwhile only basic signatures (B-B) are possible."
@@ -1965,11 +2000,11 @@ msgstr ""
 "No se pudo consultar a RENIEC si tu certificado está revocado. Comprueba la "
 "conexión; mientras tanto solo es posible la firma básica (B-B)."
 
-#: src/berigna/ui/presentation.py:671
+#: src/berigna/ui/presentation.py:693
 msgid "The time-stamping authority answered and is trusted."
 msgstr "La autoridad de sellado de tiempo respondió y es de confianza."
 
-#: src/berigna/ui/presentation.py:674
+#: src/berigna/ui/presentation.py:696
 msgid ""
 "No time-stamping authority is configured: only basic signatures (B-B) are "
 "possible. Configure one in Preferences → Network."
@@ -1977,41 +2012,41 @@ msgstr ""
 "No hay ninguna autoridad de sellado de tiempo configurada: solo es posible "
 "la firma básica (B-B). Configúrala en Preferencias → Red."
 
-#: src/berigna/ui/presentation.py:677
+#: src/berigna/ui/presentation.py:699
 msgid "Not checked: berigna is working without network access."
 msgstr "No se comprobó: berigna está funcionando sin acceso a la red."
 
-#: src/berigna/ui/presentation.py:683
+#: src/berigna/ui/presentation.py:705
 #, python-brace-format
 msgid "berigna {version} diagnosis, {moment}"
 msgstr "Diagnóstico de berigna {version}, {moment}"
 
-#: src/berigna/ui/presentation.py:699
+#: src/berigna/ui/presentation.py:721
 #, python-brace-format
 msgid "berigna {version} failure report, {moment}"
 msgstr "Informe de fallo de berigna {version}, {moment}"
 
-#: src/berigna/ui/presentation.py:712
+#: src/berigna/ui/presentation.py:734
 msgid "Included in berigna"
 msgstr "Incluidos en berigna"
 
-#: src/berigna/ui/presentation.py:713
+#: src/berigna/ui/presentation.py:735
 msgid "From the INDECOPI trusted list"
 msgstr "De la lista de confianza de INDECOPI"
 
-#: src/berigna/ui/presentation.py:714
+#: src/berigna/ui/presentation.py:736
 msgid "Added by you"
 msgstr "Añadidos por ti"
 
-#: src/berigna/ui/presentation.py:737
+#: src/berigna/ui/presentation.py:759
 msgid "Intermediate"
 msgstr "Intermedio"
 
-#: src/berigna/ui/presentation.py:737
+#: src/berigna/ui/presentation.py:759
 msgid "Root"
 msgstr "Raíz"
 
-#: src/berigna/ui/presentation.py:742
+#: src/berigna/ui/presentation.py:764
 #, python-brace-format
 msgid "{role} · valid until {date}"
 msgstr "{role} · vigente hasta el {date}"
@@ -2057,19 +2092,19 @@ msgstr "de {total}"
 msgid "Fit"
 msgstr "Ajustar"
 
-#: src/berigna/ui/signing.py:153
+#: src/berigna/ui/signing.py:154
 msgid "Signature cancelled. The PIN was not sent."
 msgstr "Firma cancelada. No se envió el PIN."
 
-#: src/berigna/ui/signing.py:167
+#: src/berigna/ui/signing.py:168
 msgid "_Back"
 msgstr "_Volver"
 
-#: src/berigna/ui/signing.py:177
+#: src/berigna/ui/signing.py:178
 msgid "Sign Without _Timestamp (B-B)"
 msgstr "Firmar sin _sello de tiempo (B-B)"
 
-#: src/berigna/ui/signing.py:240
+#: src/berigna/ui/signing.py:237
 msgid ""
 "Some of the signatures already in this document are not valid. Your "
 "signature will be added anyway."
@@ -2077,23 +2112,23 @@ msgstr ""
 "Alguna de las firmas que ya tiene este documento no es válida. Tu firma se "
 "añadirá igualmente."
 
-#: src/berigna/ui/signing.py:424
+#: src/berigna/ui/signing.py:421
 msgid "Signing with your DNIe…"
 msgstr "Firmando con tu DNIe…"
 
-#: src/berigna/ui/signing.py:444
+#: src/berigna/ui/signing.py:441
 msgid "Document signed"
 msgstr "Documento firmado"
 
-#: src/berigna/ui/signing.py:450
+#: src/berigna/ui/signing.py:447
 msgid "_Open"
 msgstr "_Abrir"
 
-#: src/berigna/ui/signing.py:452
+#: src/berigna/ui/signing.py:449
 msgid "_Verify"
 msgstr "_Verificar"
 
-#: src/berigna/ui/signing.py:472
+#: src/berigna/ui/signing.py:469
 msgid "The document was not signed"
 msgstr "El documento no se firmó"
 

@@ -19,6 +19,7 @@ from lxml import etree
 from pyhanko.pdf_utils.misc import PdfError
 from pyhanko.pdf_utils.reader import PdfFileReader
 
+from berigna.core.active_content import ActiveContent, find_active_content
 from berigna.core.errors import (
     DocumentTooLargeError,
     UnreadableDocumentError,
@@ -75,6 +76,7 @@ class DocumentInfo:
     pages: int | None = None  # PDF only
     signatures: int = 0  # signature fields with a value, document timestamps included
     locked: bool = False  # certified by its author with no changes allowed (DocMDP P=1)
+    active: tuple[ActiveContent, ...] = ()  # PDF only: what the preview may not show (AM-03)
 
     @property
     def signed(self) -> bool:
@@ -143,7 +145,10 @@ def inspect_document(path: Path) -> DocumentInfo:
     except (PdfError, ValueError, KeyError, TypeError) as exc:
         raise UnreadableDocumentError(f"cannot read this PDF: {exc}") from exc
     locked = no_changes_allowed(reader)
-    return DocumentInfo(path, DocumentKind.PDF, len(data), digest, pages, signatures, locked)
+    active = find_active_content(reader)
+    return DocumentInfo(
+        path, DocumentKind.PDF, len(data), digest, pages, signatures, locked, active
+    )
 
 
 @dataclass(frozen=True)

@@ -7,6 +7,7 @@ import gettext
 from collections import Counter
 from dataclasses import dataclass
 
+from berigna.core.active_content import ActiveContent
 from berigna.core.diagnostics import Result as DiagnosisResult
 from berigna.core.diagnostics import Status as DiagnosisStatus
 from berigna.core.diagnostics import Step
@@ -101,6 +102,27 @@ def document_summary(info: DocumentInfo) -> str:
     if not info.signed:
         return _("{document}, not signed").format(document=text)
     return _("{document}, {signatures}").format(document=text, signatures=signatures)
+
+
+_ACTIVE_CONTENT = {
+    ActiveContent.JAVASCRIPT: N_("JavaScript"),
+    ActiveContent.AUTOMATIC_ACTIONS: N_("actions that run when it is opened"),
+    ActiveContent.OPTIONAL_CONTENT: N_("layers that a viewer may hide"),
+    ActiveContent.ATTACHMENTS: N_("attached files"),
+    ActiveContent.XFA: N_("an XFA form"),
+}
+
+
+def active_content_notice(active: tuple[ActiveContent, ...]) -> str | None:
+    """The warning before signing a PDF with content the preview may not show (AM-03)."""
+    if not active:
+        return None
+    items = _(", ").join(_(_ACTIVE_CONTENT[kind]) for kind in active)
+    return _(
+        "This PDF contains {items}. Other programs may show it differently from this "
+        "preview, or it may act on its own when opened. Your signature covers all of it: "
+        "sign only if you trust where it comes from."
+    ).format(items=items)
 
 
 def file_size(size: int, translations: gettext.NullTranslations | None = None) -> str:
