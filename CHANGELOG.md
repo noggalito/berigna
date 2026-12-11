@@ -8,6 +8,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 - Antes de firmar un PDF, berigna avisa si tiene JavaScript, acciones que se ejecutan al abrirlo, capas que un visor puede ocultar, archivos adjuntos o un formulario XFA: contenido que otros programas pueden mostrar distinto de la vista previa (AM-03). Es un aviso, no un bloqueo: la firma cubre el archivo entero. En la firma por lotes, esos PDF se marcan en la lista.
 
+### Corregido
+
+- Algunos PDF dañados daban un error inesperado (ERR-000) al abrirlos o verificarlos, en lugar de decir que el PDF no se puede leer; uno dejaba la verificación leyendo en un bucle sin fin. Una TSL con la firma dañada tampoco se rechazaba con su error propio. Los encontró el *fuzzing* con atheris, que ahora forma parte de las pruebas (AM-14, AM-15).
+
 ### Seguridad
 
 - El usuario y la contraseña de la TSA solo se envían por HTTPS (AM-20). Con una dirección `http://` viajarían sin cifrar: Preferencias no los guarda, y si ya estaban guardados, berigna no los envía y lo dice antes de pedir el PIN (ERR-318).

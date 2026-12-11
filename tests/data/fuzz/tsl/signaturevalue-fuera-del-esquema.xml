@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tsl:TrustServiceStatusList xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:tsl="http://uri.etsi.org/02231/v2#" Id="tsl-8cff202e-ec3f-41e5-9e87-4c64d63e09f7" TSLTag="http://uri.etsi.org/02231/TSLTag">
+    <tsl:SchemeInformation>
+        <tsl:TSLVersionIdentifier>3</tsl:TSLVersionIdentifier>
+        <tsl:TSLSequenceNumber>25</tsl:TSLSequenceNumber>
+        <tsl:TSLType>http://uri.etsi.org/TrstSvc/eSigDir-1999-93-EC-TrustedList/TSLType/generic</tsl:TSLType>
+        <tsl:SchemeOperatorName>
+            <tsl:Name xml:lang="es">INSTITUTO NACIONAL DE DEFENSA DE LA COMPETENCIA Y DE LA PROTECCIÓN DE LA PROPIEDAD INTELECTUAL - INDECOPI</tsl:Name>
+            <tsl:Name xml:lang="en">NATIONAL INSTITUTE FOR THE DEFENSE OF COMPETITION AND PROTECTION OF INTELLECTUAL PROPERTY</tsl:Name>
+        </tsl:SchemeOperatorName>
+        <tsl:SchemeOperatorAddress>
+            <tsl:PostalAddresses>
+                <tsl:PostalAddress xml:lang="es">
+                    <tsl:StreetAddress>CALLE DE LA PROSA 104</tsl:StreetAddress>
+                    <tsl:Locality>SAN BORJA</tsl:Locality>
+                    <tsl:StateOrProvince>LIMA</tsl:StateOrProvince>
+                    <tsl:PostalCode>LIMA 41</tsl:PostalCode>
+                    <tsl:CountryName>PE</tsl:CountryName>
+                </tsl:PostalAddress>
+                <tsl:PostalAddress xml:lang="en">
+                    <tsl:StreetAddress>CALLE DE LA PROSA 104</tsl:StreetAddress>
+                    <tsl:Locality>SAN BORJA</tsl:Locality>
+                    <tsl:StateOrProvince>LIMA</tsl:StateOrProvince>
+                    <tsl:PostalCode>LIMA 41</tsl:PostalCode>
+                    <tsl:CountryName>PE</tsl:CountryName>
+                </tsl:PostalAddress>
+            </tsl:PostalAddresses>
+            <tsl:ElectronicAddress>
+                <tsl:URI>http://iofe.indecopi.gob.pe</tsl:URI>
+                <tsl:URI>mailto:iofe_sgaac@indecopi.gob.pe</tsl:URI>
+            </tsl:ElectronicAddress>
+        </tsl:SchemeOperatorAddress>
+        <tsl:SchemeName>
+            <tsl:Name xml:lang="es">PE:Registro Oficial de Prestadores de Servicios de Certificación Digital bajo la Infraestructura Oficial de Firma Electrónica de acuerdo a la LEY N° 27269                                              </tsl:Name>
+            <tsl:Name xml:lang="en">PE:Digital Certificate Services Providers Official register under the Official Framework Electronic Signatures in compliance with law N° 27269                                                          </tsl:Name>
+        </tsl:SchemeName>
+        <tsl:SchemeInformationURI>
+            <tsl:URI xml:lang="es">http://www.iofe.gob.pe/</tsl:URI>
+            <tsl:URI xml:lang="en">http://www.iofe.gob.pe/en/</tsl:URI>
+        </tsl:SchemeInformationURI>
+        <tsl:StatusDeterminationApproach>http://uri.etsi.org/TrstSvc/eSigDir-1999-93-EC-TrustedList/StatusDetn/appropriate</tsl:StatusDeterminationApproach>
+        <tsl:SchemeTypeCommunityRules>
+            <tsl:URI>http://uri.etsi.org/TrstSvc/eSigDir-1999-93-EC-TrustedList/schemerules/common</tsl:URI>
+        </tsl:SchemeTypeCommunityRules>
+        <tsl:SchemeTerritory>PE</tsl:SchemeTerritory>
+        <tsl:PolicyOrLegalNotice>
+            <tsl:TSLLegalNotice xml:lang="es">El marco legal aplicado a la presente implementación del ROPS es la Ley N°27269, Ley de Firmas y Certificados Digitales y su Reglamento, aprobado por el Decreto Supremo 052-2008-PCM y modificado por el Decreto Supremo 070-2011-PCM, y las Guias de Acreditacion.</tsl:TSLLegalNotice>
+            <tsl:TSLLegalNotice xml:lang="en">The applicable legal framework for the present ROPS implementation of the Trusted List is the law N°27269, law of Digital Signatures and Certificates and its Regulations (Supreme Decree 052-2008) and  ammended by Supreme Decree 070-2011-PCM, and the Accreditation Guidelines.</tsl:TSLLegalNotice>
+        </tsl:PolicyOrLegalNotice>
+        <tsl:HistoricalInformationPeriod>3653</tsl:HistoricalInformationPeriod>
+        <tsl:ListIssueDateTime>2026-08-10T16:10:31.312Z</tsl:ListIssueDateTime>
+        <tsl:NextUpdate>
+            <tsl:dateTime>2027-02-10T11:10:31.312Z</tsl:dateTime>
+        </tsl:NextUpdate>
+        <tsl:DistributionPoints>
+            <tsl:URI>http://iofe.indecopi.gob.pe/TSL/tsl-pe.xml</tsl:URI>
+        </tsl:DistributionPoints>
+    </tsl:SchemeInformation>
+    <tsl:TrustServiceProviderList>
+        <tsl:TrustServiceProvider>
+            <tsl:TSPInformation>
+                <tsl:TSPName>
+                    <tsl:Name xml:lang="en">REGISTRO NACIONAL DE IDENTIFICACION  Y ESTADO CIVIL</tsl:Name>
+                </tsl:TSPName>
+                <tsl:TSPTradeName>
+                    <tsl:Name xml:lang="en">RENIEC</tsl:Name>
+                </tsl:TSPTradeName>
+                <tsl:TSPAddress>
+                    <tsl:PostalAddresses>
+                        <tsl:PostalAddress xml:lang="es">
+                            <tsl:StreetAddress>AV. BOLIVIA 144  TORRE CENTRO CIVICO</tsl:StreetAddress>
+                            <tsl:Locality>LIMA</tsl:Locality>
+                            <tsl:StateOrProvince>LIMA</tsl:StateOrProvince>
+                            <tsl:PostalCode>LIMA01</tsl:PostalCode>
+                            <tsl:CountryName>PE</tsl:CountryName>
+                        </tsl:PostalAddress>
+                        <tsl:PostalAddress xml:lang="en">
+                            <tsl:StreetAddress>AV. BOLIVIA 144  TORRE CENTRO CIVICO</tsl:StreetAddress>
+                            <tsl:Locality>LIMA</tsl:Locality>
+                            <tsl:StateOrProvince>LIMA</tsl:StateOrProvince>
+                            <tsl:PostalCode>LIMA01</tsl:PostalCode>
+                            <tsl:CountryName>PE</tsl:CountryName>
+                        </tsl:PostalAddress>
+                    </tsl:PostalAddresses>
+                    <tsl:ElectronicAddress>
+                        <tsl:URI>HTTP://WWW.RENIEC.GOB.PE</tsl:URI>
+                        <tsl:URI>ECERNEP@RENIEC.GOB.PE</tsl:URI>
+                    </tsl:ElectronicAddress>
+                </tsl:TSPAddress>
+                <tsl:TSPInformationURI>
+                    <tsl:URI xml:lang="en">HTTP://WWW.RENIEC.GOB.PE</tsl:URI>
+                </tsl:TSPInformationURI>
+            </tsl:TSPInformation>
+            <tsl:TSPServices>
+                <tsl:TSPService>
+                    <tsl:ServiceInformation>
+                        <tsl:ServiceTypeIdentifier>http://uri.etsi.org/TrstSvc/Svctype/CA/QC</tsl:ServiceTypeIdentifier>
+                        <tsl:ServiceName>
+                            <tsl:Name xml:lang="en">DIGITAL CERTIFICATES ISSUED BY CERTIFICATION AUTHORITY TO THE PERUVIAN STATE-ECEP CLASE III SHA 1</tsl:Name>
+                            <tsl:Name xml:lang="es">CERTIFICADOS DIGITALES EMITIDOS POR LA ENTIDAD DE CERTIFICACION PARA EL ESTADO PERUANO-ECEP CLASE III SHA 1</tsl:Name>
+                        </tsl:ServiceName>
+                        <tsl:ServiceDigitalIdentity>
+                            <tsl:DigitalId>
+<tsl:X509Certificate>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</tsl:X509Certificate>
+                            </tsl:DigitalId>
+                            <tsl:DigitalId>
+<tsl:X509SubjectName>SERIALNUMBER=RUC: 20295613620, CN=RENIEC Class III CA, OU=RENIEC Certification Authority, O=Registro Nacional de Identificación y Estado Civil, C=PE</tsl:X509SubjectName>
+                            </tsl:DigitalId>
+                            <tsl:DigitalId>
+<tsl:X509SKI>Q1c3UzJUL1Z5RTY3SEduZ1RpcklaUHRCOC8wPQ==</tsl:X509SKI>
+                            </tsl:DigitalId>
+                        </tsl:ServiceDigitalIdentity>
+                        <tsl:ServiceStatus>http://uri.etsi.org/TrstSvc/eSigDir-1999-93-EC-TrustedList/Svcstatus/undersupervision</tsl:ServiceStatus>
+                        <tsl:StatusStartingTime>2012-01-19T18:22:13.000Z</tsl:StatusStartingTime>
+                    </tsl:ServiceInformation>
+                    <tsl:ServiceHistory></tsl:ServiceHistory>
+                </tsl:TSPService>
+                <tsl:TSPService>
+                    <tsl:ServiceInformation>
+                        <tsl:ServiceTypeIdentifier>http://uri.etsi.org/TrstSvc/Svctype/CA/QC</tsl:ServiceTypeIdentifier>
+                        <tsl:ServiceName>
+                            <tsl:Name xml:lang="en">DIGITAL CERTIFICATES ISSUED BY CERTIFICATION AUTHORITY TO THE PERUVIAN STATE-ECEP CLASS III SHA 256</tsl:Name>
+                            <tsl:Name xml:lang="es">BERTIFICADOS DIGITALES EMITIDOS POR LA ENTIDAD DE CERTIFICACION PARA EL ESTADO PERUANO-ECEP CLASE III SHA 256</tsl:Name>
+                        </tsl:ServiceName>
+                        <tsl:ServiceDigitalIdentity>
+                            <tsl:DigitalId>
+<tsl:X509Certificate>MIIGozCCBIugAwIBAgIUSxPERaNnb4nMA3pFZyNFZxI3ZV4wDQYJKoZIhvcNAQELBQAwfzELMAkGA1UEBhMCUEUxPDA6BgNVBAoMM1JlZ2lzdHJvIE5hY2lvbmFsIGRlIElkZW50aWZpY2FjacOzbiB5IEVzdGFkbyBDaXZpbDEyMDAGA1UEAwwpUkVOSUVDIEhpZ2ggR3JhZGUgQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkwHhcNMTAwNzIxMjI1MzM1WhcNMjAwNzE4MjI1MzM1WjCBuDELMAkGA1UEBhMCUEUxPDA6BgNVBAoMM1JlZ2lzdHJvIE5hY2lvbmFsIGRlIElkZW50aWZpY2Fjac0OzbiB5IEVzdGFkbyBDaXZpbDEnMCUGA1UECwweUkVOSUVDIENlcnRpZmljYXRpb24gQXV0aG9yaXR5MScwJQYDVQQDDB5SRU5JRUMgQ2xhc3MgSUlJIEhpZ2ggR3JhZGUgQ0ExGTAXBgNVBAUMEFJVQzogMjAyOTU2MTM2MjAwggIiMA0GCSqGSIb3DQEBAQUAA4ICDwAwggIKAoICAQD9A82DjJizVgZJaCyeFBnyxkM4p6RtO61Bo6blHrziFg09acGbjD6q7vpNfnlVPJM/vwvNhmvwBLdPOu3zsIpq9mA8/5ebPdAOJFH5vbKEDjGL9kgyc/Pw0otzHuY+HDJ85SK0LhCbeRqXREZaRnQdY9qN9cZpJO+vPcl5LYu1UUGw6u+wfMQDHXE3047T33A57VG3mvcZjIqXehaIbPnPi3KX4BH6UFl7KB5Mcoy2TSTrZKpQd63ecse1R0OPlj+7f2eRuwCebQMJKYhPtYwJfOEADSilGQxaX1p7V/ODsgIlrZF8Sk9xp6hBY5yF/EJT33ZcISFMBDJdnxaYhlPO3ftdNvnWM8WiIrm55NBL4Tg4t32ZSf6FOQFrfDI2c7hwYE62JYqTgZ8ebolgPCWrVK5tI2frOmFIUo0ohvKdCFYzUSrvpzuDW7VhSLzqqNSse0X31tXfJ/CCekQoJFMePqfD/Ux3neYC4wVZrlLiSerO32d/NqestAL3XzsH3D5ZTaxpX0ItjlCnIu4uphuzDH4j34LN3s4QlEK6WtKsqPagDA0i89vB+XQuqOHXIP0nC0SIcyCUTukt2JOeB05E7ax3o3Ccs/N4c5LRrsusB3mZd7UMEsRE4xRFvd06xjZv7l65FM9uEEMyCj6GDRK5o65JJDWAUtg5gxE5ab08+wIDAQABo4HcMIHZMA8GA1UdEwEB/wQFMAMBAf8wHQYDVR0OBBYEFBI0PGFy0Z2KzEVcAB2XDcqoyR9PMB8GA1UdIwQYMBaAFEa16FtnmROCjQYMbv9CSp4JjZWmMEAGA1UdHwQ5MDcwNaAzoDGGL2h0dHA6Ly9jcmwucmVuaWVjLmdvYi5wZS9hcmwvaGdjYXNlcnZpY2VzMDEuY3JsMEQGA1UdIAQ9MDswOQYEVR0gADAxMC8GCCsGAQUFBwIBFiNodHRwOi8vd3d3LnJlbmllYy5nb2IucGUvcmVwb3NpdG9yeTANBgkqhkiG9w0BAQsFAAOCAgEAB82tnYZuUAn0ooMhyXI9xyvX08rLxR1y13oAvGSdZ+pAXhHUTrHWPdu00XB98EP/2dQBjv1NteNSl/WJj8M/Bhyc0mJUgRwy0b5Z5TtjUMZ9A9k5jGHcnDeceKIqc34cc4S/n+qv6AEBKCX/Apg6RtOdlE25FS6l6uzZ0oIzxFbSoZKKjDr4PfoKUFfBchcT1M+jZW49zV1joge3jEP7nUMadGP6y/2c9xn5wK4a91vO4IxtducruZp611f7R6CBhkwpqBHaO3i82rAvF6mn2lcF4DLY8LFxmCZnqJJoERmdpfVKfNaJyS4DJWI5DMdlgywY7Y9GoGiVEgT823aRkXI6SEgwRBzIq1XdFBGW08ElNaCL0SVKxVuE8MAQtS0qEZv7V7G9rsijKG9Mg4PmqgTG4hvqvkoK75eaiW9Td719oUQA2iawbcTMnqPQMnufWbisRlNdyUYtVZqE4oysIsetmjSExZ2njEL5zIQEn0reLEuq1MiL1z2FZdfiP2KgeH4RtlVlpJsEj0x7vYoFIPwoMTi5JahKi1YjFy+q0kKRnWGnYrOK/oP/9rDpoBgVp2QXdRCJmm2daPfiHd1+3kesL4LcTdZ0KHb6FTOxRuCBi1ogQMnynantI4/wD2OCRQrSvCe/Ze4P5mcO5Mmdt7RIsxTCJFZfLFyDFS0VovY=</tsl:X509Certificate>
+                            </tsl:DigitalId>
+                            <tsl:DigitalId>
+<tsl:X509SubjectName>SERIALNUMBER=RUC: 20295613620, CN=RENIEC Class III High Grade CA, OU=RENIEC Certification Authority, O=Registro Nacional de Identificación y Estado Civil, C=PE</tsl:X509SubjectName>
+                            </tsl:DigitalId>
+                            <tsl:DigitalId>
+<tsl:X509SKI>RWpROFlYTFJuWXJNUlZ3QUhaY055cWpKSDA4PQ==</tsl:X509SKI>
+                            </tsl:DigitalId>
+                        </tsl:ServiceDigitalIdentity>
+                        <tsl:ServiceStatus>http://uri.etsi.org/TrstSvc/eSigDir-1999-93-EC-TrustedList/Svcstatus/undersupervision</tsl:ServiceStatus>
+                        <tsl:StatusStartingTime>2012-01-19T17:37:40.000Z</tsl:StatusStartingTime>
+                    </tsl:ServiceInformation>
+                    <tsl:ServiceHistory></tsl:ServiceHistory>
+                </tsl:TSPService>
+                <tsl:TSPService>
+                    <tsl:ServiceInformation>
+                        <tsl:ServiceTypeIdentifier>http://uri.etsi.org/TrstSvc/Svctype/CA/QC</tsl:ServiceTypeIdentifier>
+                        <tsl:ServiceName>
+                            <tsl:Name xml:lang="en">DIGITAL CERTIFICATES ISSUED BY CERTIFICATION AUTHORITY TO THE PERUVIAN STATE-ECEP CLASS II SHA 256</tsl:Name>
+                            <tsl:Name xml:lang="es">CERTIFICADO DIGITAL DE LA ENTIDAD DE NIVEL SUBSIGUIENTE CLASE II LA CUAL EMITE CERTIFICADOS DIGITALES PARA PERSONAS NATURALES</tsl:Name>
+                        </tsl:ServiceName>
+                        <tsl:ServiceDigitalIdentity>
+                            <tsl:DigitalId>
+<tsl:X509Certificate>MIIGojCCBIqgAwIBAgIUSxPERaNnb4nMA3pFZyNFZxI3ZVwwDQYJKoZIhvcNAQELBQAwfzELMAkGA1UEBhMCUEUxPDA6BgNVBAoMM1JlZ2lzdHJvIE5hY2lvbmFsIGRlIElkZW50aWZpY2FjacOzbiB5IEVzdGFkbyBDaXZpbDEyMDAGA1UEAwwpUkVOSUVDIEhpZ2ggR3JhZGUgQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkwHhcNMTAwNzIxMjIzNjUxWhcNMjAwNzE4MjIzNjUxWjCBtzELMAkGA1UEBhMCUEUxPDA6BgNVBAoMM1JlZ2lzdHJvIE5hY2lvbmFsIGRlIElkliB/jSYRwtuTT6PlbxUmSrblWI7QgItCw81MZDDD7HKwgysdfsJ9OfMvPv6eHtxYuIIpzIlc6DfUiC1L8cDNnrMWYDIhIAtfYflfI+TLvQc/R8AgH0ur6ncZ453/Mw0V4XqZ5KO3dtcGtniFvpCN625v+CgtOrpvA5OA6YYlx/9sB3AYFJvTAFNwa/5TRZG+Ar55/4W7rlG6YxQP7SJr2E7ttt34HYkf1GSquOTS6vVXzAi7OprhoR+G4hraRH2y/8ttq0XNMIoVunPockA=</tsl:X509Certificate>
+                            </tsl:DigitalId>
+                            <tsl:DigitalId>
+<tsl:X509SubjectName>C=PE, ST=SAN ISIDRO, L=LIMA, O=VIETTEL PERU S.A.C., OU=Viettel Peru Root EC, CN=Viettel Peru Root CA</tsl:X509SubjectName>
+                            </tsl:DigitalId>
+                            <tsl:DigitalId>
+<tsl:X509SKI>TGIyMk84bWFxL3JwQ0NVSTUrZ0crWTlmNVV3PQ==</tsl:X509SKI>
+                            </tsl:DigitalId>
+                        </tsl:ServiceDigitalIdentity>
+                        <tsl:ServiceStatus>http://uri.etsi.org/TrstSvc/eSigDir-1999-93-EC-TrustedList/Svcstatus/undersupervision</tsl:ServiceStatus>
+                        <tsl:StatusStartingTime>2026-08-10T15:32:07.000Z</tsl:StatusStartingTime>
+                    </tsl:ServiceInformation>
+                    <tsl:ServiceHistory></tsl:ServiceHistory>
+                </tsl:TSPService>
+            </tsl:TSPServices>
+        </tsl:TrustServiceProvider>
+    </tsl:TrustServiceProviderList>
+<ds:Signature xmlns:etsi="http://uri.etsi.org/01903/v1.3.2#" Id="Signature-0"><ds:SignedInfo Id="Signature-SignedInfo-0"><ds:CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c15n-20010315"></ds:CanonicalizationMethod><ds:SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"></ds:SignatureMethod><ds:Reference URI="#signingCertificate-0"><ds:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1"></ds:DigestMethod><ds:DigestValue>TKv7pH41DRW5yXS+G3Gi3/1KwBQ=</ds:DigestValue></ds:Reference><ds:Reference Type="http://uri.etsi.org/01903#SignedProperties" URI="#signedProperties-0"><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"></ds:DigestMethod><ds:DigestValue>JMkxeCCmOv61byy0fWgcCpHa00y/VN0+B7cH/UdkRnM=</ds:DigestValue></ds:Reference><ds:Reference Id="refSignerDocument-Signature-0-0" URI="#tsl-8cff202e-ec3f-41e5-9e87-4c64d63e09f7"><ds:Transforms><ds:Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"></ds:Transform><ds:Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"></ds:Transform></ds:Transforms><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"></ds:DigestMethod><ds:DigestValue>yLHQ5uGOO68hHgmVSoZ5QjvJiPMvcsyaL2NcA3pTnfU=</ds:DigestValue></ds:Reference></ds:SignedInfo><ds:SignatureValue Id="signatureValue-0">YMBBzJZ873fP+JtzFpFdAgY4dbkklZozb+5/TYzxFJh2TE2LGKY0+DO23A0pMm9CkjX6hN2PXioq9YP2buElMUqUTFNkPhHS/QAm6Ios4ohw2kZmMq6+YW0IGanOjMwo=0189B3FgxncTZhfJ6iG1RzsyPC2CuHjmVNCmG9sc3pzq3yaGKYxrTjoDKc0PYxXHJKw1UdUz+9lhQVBqVXVg9QUH1BBEGWmcLbsYNE8YfAtkMBSwIgNnzz2l741ZBSOe5LkgIDHQluZKHlVRym0wXC/yjJ1O93Pc/GGo1pKZs/8S6n6kipCacmUVdMN2VCNp92cuqWpaM3DHVGkRDDnnA==</ds:SignatureValue><ds:KeyInfo Id="signingCertificate-1"><ds:X509Data><ds:X509Certificate>MIIFTjCCAzagAwIBAgIISAdKAiJ0yt0wDQYJKoZIhvcNAQELBQAwTDENMAsGA1UEBhMEUEVSVTEMMAoGA1UECwwDQ0ZFMREwDwYDVQQKDAhJTkRFQ09QSTEaMBgGA1UEAwwRSU5ERUNPUEkgQUFDIFJBSVowHhcNMjQwODIzMTQwOTAwWhcNMjcwODIzMTQxOTAwWjCBgjELMAkGA1UEBhMCUEUxIzAhBgkqhkiG9w0BCQEWFGlvZmVAaW5kZWNvcGkuZ29iLnBlMRQwEgYDVQQFEwsyMDEzMzg0MDUzMzERMA8GA1UECgwISU5ERUNPUEkxDDAKBgNVBAsMA0RHSTEXMBUGA1UEAwwOVFNMIFN1c2NyaXB0b3IwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCxUphfPgsvDGFEFTg8wyi5VidrDOChW2/U2Lekc7GnMsyo8GVrazCxmoKlS1buIaALCQGBQorqJk4C8FxJMKxNimnZOiVi2P7PTthj4r+TfDrcr7sOWz9Gnu5rQVIOKFK/MZtmMXMuge6vm/4pc4cr/3zkwTJWYzQuaGAoOoSqC4IcEBeYZnQBMXSDHTtlCvFd5TRgWi77dU8qvOtmPIF0KuJLa+DLUpjJxHpcqEuuHByKrOug1TlvJntSLgMpxNXVoEcue7IF3lYJAfwgGIGoyPJNySxUN0u86kQLnRJP2Asn+VBv5/E0tVudDixZQktVjUgj7CTMkndVJGbs2jQVAgMBAAGjgfwwgfkwDgYDVR0PAQH/BAQDAgeAMB0GA1UdDgQWBBRrAuTG4flolzj+lrEdq/d8jxEW9DBaBggrBgEFBQcBAQROMEwwSgYIKwYBBQUHMAKGPmh0dHBzOi8vcmVjdXJzb3MuaW5kZWNvcGkuZ29iLnBlL2lvZmUvY3J0L2NhX3Jvb3RfaW5kZWNvcGkuY3J0MB8GA1UdIwQYMBaAFMzJEf1nwp9MJRIgToa5h1NSPpEYMEsGA1UdHwREMEIwQKA+oDyGOmh0dHBzOi8vcmVjdXJzb3MuaW5kZWNvcGkuZ29iLnBlL2lvZmUvY3JsL2luZGVjb3BpX3RzbC5jcmwwDQYJKoZIhvcNAQELBQADggIBABDF7GrxDIcwnLGbAWkyMUoQ7M0/4ylhf3RAC/Xx0WoOvs9BSjnST4RPBT+ZdQ8uNH5OUpMuystz/98v+obeuQ1zkQt6bv6vSgrc8lNKRBttS6lNptUigeKR5yaeVePIVCFTwTi6wYvnpBuPxy64tBGhNJK15IZdvEHoXO6UBVH4BabbUo+7DBmv0H+kFYX9QBbI673hVn5jqm0gyRyh4Gts8p9oFMoPh+511dJXFgkDBEM0JixsZSDaPnmqOk8XtA30d1nWPhRmfLUn7k8HoqvguVlbbyqmz/UhL1wsKQXlAP7VaKAdwoO4BS7mAq6wIW8vUKr3cJHhwJYjRn4bDu85p++WLIqvGxAKlrPmWLRBkU8luQUrMKNnWYclq8iHseXa823aGgf0xJyTPyzUEvFrsPPFWrc2oUcjgBPfDs0E9X5x54eWWOP5LSwYDxaYzowT9o/gW9rTydhwOCaegPWvbte/zsH/jwByJ70D4EUJJGaoUGHCg/V26bCMNut7AjwLwvnYL20+CfH768IOir6fI0Jk2mE5C5IMNRpPt0m6T1RIfGg7QykSp+Qj/0J5dr+XUaqFgcFWz/bW4Q3a5wvuyhRt8Pj+qBPpYuUcYL5l6J/zSxe59n489GBIpSgCPe2ORAg7YJGYtDvFJTaj5qAKW11QjRnpQAIOl0yx8YgR</ds:X509Certificate></ds:X509Data><ds:KeyValue><ds:RSAKeyValue><ds:Modulus>sVKYXz4LLwxhRBU4PMMouVYnawzgoVtv1Ni3pHOxpzLMqPBla2swsZqCpUtW7iGgCwkBgUKK6iZOAvBcSTCsTYpp2TolYtj+z07YY+K/k3w63K+7Dls/Rp7ua0FSDihSvzGbZjFzLoHur5v+KXOHK/985MEyVmM0LmhgKDqEqguCHBAXmGZ0ATF0gx07ZQrxXeU0YFou+3VPKrzrZjyBdCriS2vgy1KYycR6XKhLrhwciqzroNU5byZ7Ui4DKcTV1aBHLnuyBd5WCQH8IBiBqMjyTcksVDdLvOpEC50ST9gLJ/lQb+fxNLVbnQ4sWUJLVY1II+wkzJJ3VSRm7No0FQ==</ds:Modulus><ds:Exponent>AQAB</ds:Exponent></ds:RSAKeyValue></ds:KeyValue></ds:KeyInfo><ds:Object><etsi:QualifyingProperties Target="#Signature-0"><etsi:SignedProperties Id="signedProperties-0"><etsi:SignedSignatureProperties><etsi:SigningTime>2026-08-10T11:10:34-05:00</etsi:SigningTime><etsi:SigningCertificate><etsi:Cert><etsi:CertDigest><ds:DigestMethod Algorithm="http://www.w3.org/2001/04/xmlenc#sha256"></ds:DigestMethod><ds:DigestValue>vDIyPHugr2K975yn5/SZu3HutPoJK5AX4VrMTQv2Eu0=</ds:DigestValue></etsi:CertDigest><etsi:IssuerSerial><ds:X509IssuerName>CN=INDECOPI AAC RAIZ,O=INDECOPI,OU=CFE,C=PERU</ds:X509IssuerName><ds:X509SerialNumber>5190198468596255453</ds:X509SerialNumber></etsi:IssuerSerial></etsi:Cert></etsi:SigningCertificate><etsi:SignatureProductionPlace><etsi:City>LIMA</etsi:City><etsi:CountryName>PERU</etsi:CountryName></etsi:SignatureProductionPlace></etsi:SignedSignatureProperties><etsi:SignedDataObjectProperties><etsi:DataObjectFormat ObjectReference="#refSignerDocument-Signature-0-0"><etsi:MimeType>application/xml</etsi:MimeType></etsi:DataObjectFormat><etsi:CommitmentTypeIndication><etsi:CommitmentTypeId><etsi:Identifier>http://uri.etsi.org/01902/v1.2.2#ProofOfCreation</etsi:Identifier></etsi:CommitmentTypeId><etsi:AllSignedDataObjects></etsi:AllSignedDataObjects><etsi:CommitmentTypeQualifiers><etsi:CommitmentTypeQualifier>TSL-PE</etsi:CommitmentTypeQualifier></etsi:CommitmentTypeQualifiers></etsi:CommitmentTypeIndication></etsi:SignedDataObjectProperties></etsi:SignedProperties></etsi:QualifyingProperties></ds:Object></ds:Signature></tsl:TrustServiceStatusList>

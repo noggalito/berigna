@@ -15,13 +15,15 @@ error here: opening the document already said whether the PDF is readable.
 """
 
 import enum
-import io
 
 from pyhanko.pdf_utils import generic
 from pyhanko.pdf_utils.misc import PdfError
 from pyhanko.pdf_utils.reader import PdfFileReader
 
-_UNREADABLE = (PdfError, ValueError, KeyError, TypeError, AttributeError, IndexError)
+from berigna.core.errors import UNREADABLE_DATA
+from berigna.core.pdf_reading import pdf_reader
+
+_UNREADABLE: tuple[type[Exception], ...] = (PdfError, AssertionError, *UNREADABLE_DATA)
 _MAX_PAGES = 10_000  # beyond this, the remaining pages are not looked at
 _MAX_DEPTH = 32  # of the page tree, and of chained actions (/Next)
 # Actions that only move within the document: an /OpenAction of this kind is harmless.
@@ -112,7 +114,7 @@ def active_content_in(data: bytes) -> tuple[ActiveContent, ...]:
     """:func:`find_active_content` of the PDF ``data``; nothing for one that cannot be read,
     which signing refuses anyway."""
     try:
-        reader = PdfFileReader(io.BytesIO(data), strict=False)
+        reader = pdf_reader(data)
     except _UNREADABLE:
         return ()
     return find_active_content(reader)

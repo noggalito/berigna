@@ -17,16 +17,17 @@ from pathlib import Path
 
 from lxml import etree
 from pyhanko.pdf_utils.misc import PdfError
-from pyhanko.pdf_utils.reader import PdfFileReader
 
 from berigna.core.active_content import ActiveContent, find_active_content
 from berigna.core.errors import (
+    UNREADABLE_DATA,
     DocumentTooLargeError,
     UnreadableDocumentError,
     UnreadableSignatureError,
 )
 from berigna.core.formats.pades import no_changes_allowed
 from berigna.core.formats.xades import NS, parse_document
+from berigna.core.pdf_reading import pdf_reader
 from berigna.core.validation.cades import signed_data_of
 
 # ISO 32000 allows bytes before the header; readers accept it within the first kilobyte.
@@ -41,6 +42,10 @@ TEXT_PREVIEW_LIMIT = 64 * 1024  # what the text view shows of a large file (CU-0
 # memory. The real solution is R-DES-21, which hashes a detached CAdES in pieces (PR #88).
 MAX_DOCUMENT_BYTES = 1024 * 1024 * 1024
 MAX_DOCUMENT_LABEL = f"{MAX_DOCUMENT_BYTES / 1024**3:g} GiB"  # what ERR-315 tells the user
+
+
+# pyHanko also asserts on a damaged cross-reference stream (found by fuzzing, AM-14)
+_UNREADABLE_PDF: tuple[type[Exception], ...] = (PdfError, AssertionError, *UNREADABLE_DATA)
 
 
 def read_document_bytes(path: Path) -> bytes:
@@ -139,12 +144,12 @@ def inspect_document(path: Path) -> DocumentInfo:
     if kind is not DocumentKind.PDF:
         return DocumentInfo(path, kind, len(data), digest, signatures=signatures)
     try:
-        reader = PdfFileReader(io.BytesIO(data), strict=False)
+        reader = pdf_reader(data)
         pages = int(reader.root["/Pages"]["/Count"])
         signatures = len(reader.embedded_signatures)
-    except (PdfError, ValueError, KeyError, TypeError) as exc:
+        locked = no_changes_allowed(reader)
+    except _UNREADABLE_PDF as exc:
         raise UnreadableDocumentError(f"cannot read this PDF: {exc}") from exc
-    locked = no_changes_allowed(reader)
     active = find_active_content(reader)
     return DocumentInfo(
         path, DocumentKind.PDF, len(data), digest, pages, signatures, locked, active

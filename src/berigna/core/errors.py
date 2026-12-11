@@ -13,9 +13,12 @@ from cryptography import x509
 # only when a field is read, and not always with a ValueError. One list for every boundary
 # with data from outside (the verifiers add their own, spec.MALFORMED; R-DES-07).
 # x509.InvalidVersion is not a ValueError: cryptography raises it for a certificate or a CRL
-# whose version was damaged (found by the mutations on 2026-11-08).
+# whose version was damaged (found by the mutations on 2026-11-08). ArithmeticError covers the
+# OverflowError of a huge offset and the decimal.InvalidOperation of a damaged PDF number
+# (found by fuzzing on 2026-12-10, AM-14).
 UNREADABLE_DATA: tuple[type[Exception], ...] = (
     ValueError,
+    ArithmeticError,
     KeyError,
     TypeError,
     AttributeError,

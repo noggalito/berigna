@@ -33,7 +33,6 @@ event loop: call it from a worker thread.
 import asyncio
 import datetime as dt
 import enum
-import io
 from collections.abc import Sequence
 from dataclasses import dataclass
 from functools import partial
@@ -60,6 +59,7 @@ from pyhanko_certvalidator.ltv.types import ValidationTimingInfo
 
 from berigna.core.certs import to_cryptography
 from berigna.core.errors import UnreadableDocumentError
+from berigna.core.pdf_reading import pdf_reader
 from berigna.core.trust import TrustStore
 from berigna.core.validation.preflight import time_tolerance
 from berigna.core.validation.spec import (
@@ -260,7 +260,8 @@ def _verify_signature(
         integrity = sig.summarise_integrity_info()
         digest = sig.compute_digest()
         *_, start2, len2 = (int(n) for n in sig.byte_range)
-    except _MALFORMED as exc:
+    # pyHanko asserts on a damaged structure here too (found by fuzzing, AM-14)
+    except _UNREADABLE_PDF as exc:
         log_malformed(exc)
         return _failed_format(sig, subfilter)
 
@@ -333,7 +334,7 @@ def verify_pdf(
     """
     when = moment or dt.datetime.now(dt.UTC)
     try:
-        reader = PdfFileReader(io.BytesIO(data), strict=False)
+        reader = pdf_reader(data)
         embedded = list(reader.embedded_signatures)
         dss = _dss_contents(reader)
     # also a damaged DSS, and pyHanko's own asserts on a damaged signature field (mutations;
