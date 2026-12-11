@@ -3,7 +3,7 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-SEG-001 |
-| Versión | 0.4.7 |
+| Versión | 0.4.8 |
 | Estado | Borrador |
 | Fecha | 2026-12-11 |
 | Responsable | noggalito |
@@ -76,7 +76,7 @@ La distribución tiene su propio límite: el paquete se arma y se firma en la es
 | AM-15 | Elevation of privilege | Una vulnerabilidad en el análisis de archivos permite ejecutar código | Alto | Baja | CS-14: Python (memoria segura) más bibliotecas nativas actualizadas por Debian; *fuzzing*; sin `eval` ni deserialización insegura (reglas `S` de ruff en la CI); vigilancia semanal de avisos (`debsecan`, OSV). El código nativo que lee archivos ajenos es Poppler, que dibuja la previsualización de todo PDF abierto, libxml2 (vía lxml) y la decodificación de imágenes. *Fuzzing* con atheris desde el 2026-12-10: los hallazgos fueron excepciones no previstas, no fallos de memoria. Las 24 h acumuladas se cumplieron el 2026-12-11 (26,3 h); el *fuzzing* cubre el código Python y sus bibliotecas, no Poppler ni libxml2, que dependen de los avisos de Debian | Medio |
 | AM-16 | Tampering | Un argumento manipulado desde Nautilus o D-Bus (rutas con inyección de comandos o enlaces simbólicos) | Medio | Baja | CS-15: la extensión no ejecuta shell; las rutas se pasan como URIs de GIO y se resuelven y validan en la aplicación | Bajo |
 | AM-17 | Tampering | Cadena de suministro: dependencia o paquete comprometido | Alto | Baja | CS-16: versiones fijadas, compilación reproducible, repositorio firmado, revisión de cambios en las dependencias (RNF-SEG-06, RNF-SEG-08) | Medio |
-| AM-18 | Spoofing | Una versión modificada de berigna se presenta como la acreditada | Medio | Media | CS-17: firma de los paquetes, publicación de las sumas, e indicación en "Acerca de" de si el build es oficial. Hecho: repositorio APT firmado (DP-24), SHA-256 publicados en el sitio. **Pendiente:** la indicación en «Acerca de» | Medio |
+| AM-18 | Spoofing | Una versión modificada de berigna se presenta como la acreditada | Medio | Media | CS-17: firma de los paquetes, publicación de las sumas, e indicación en "Acerca de" de si el build es oficial. Hecho: repositorio APT firmado (DP-24), SHA-256 publicados en el sitio y, desde el 2026-12-11, «Acerca de» dice si la compilación es oficial, no oficial o de desarrollo (`core.build`; solo `scripts/version.py etiquetar` la marca como oficial). Es una indicación, no una prueba: quien modifica berigna puede cambiarla; por eso el texto remite a las sumas SHA-256 | Bajo |
 | AM-19 | Tampering / DoS | El driver APDU propio envía un comando no previsto a la tarjeta (por un error o una manipulación) y bloquea el PIN o altera el estado del *applet* | Alto | Baja | CS-18: lista blanca de instrucciones (SELECT, READ BINARY, VERIFY, MSE:SET, PSO:CDS) aplicada en el código; uso exclusivo de la tarjeta por transacción; pruebas con simulador (ADR-0012); *fuzzing* de las respuestas de la tarjeta (objetivo `tarjeta`), que comprueba además que nunca sale un comando fuera de la lista ni un segundo VERIFY | Bajo |
 | AM-20 | Information disclosure | Las credenciales de la TSA viajan legibles: con una URL `http://` van en claro (autenticación básica), y un proxy HTTP las ve | Alto | Media | CS-19: se guardan en el llavero, nunca en GSettings, asociadas a la URL de la TSA, así que no se envían a otra; `requests` las quita al seguir una redirección a otro servidor. Hecho (2026-12-10): solo se envían por HTTPS o a la propia máquina; con `http://` no se guardan y, si ya estaban guardadas, no se envían (ERR-318 antes del PIN, `core.net.tsa.sends_credentials_safely`) | Bajo |
 | AM-21 | Tampering | Una TSL falsa, vencida o vieja (*rollback*) cambia las CA de confianza | Alto | Baja | CS-20: solo por HTTPS; firma verificada contra la raíz fijada en el paquete y comprobación de la CRL del firmante; `NextUpdate` vigente; número de secuencia no menor que el ya aceptado; tamaño máximo; parser XML sin entidades (`core.trust.tsl`, ADR-0022) | Bajo |
@@ -94,7 +94,7 @@ Pendientes que deja la revisión de la Fase 6 (2026-12-10), por orden de riesgo:
 4. AM-22: ~~tope de tamaño para todas las descargas de datos de validación~~ hecho el 2026-12-10.
 5. AM-14: ~~fusionar el límite de 1 GiB~~ hecho el 2026-12-10 (PR #117, que reemplazó a #94).
 6. AM-13: ~~los intentos restantes del PIN antes de pedirlo~~ hecho el 2026-12-11 (#114).
-7. AM-18: indicar en «Acerca de» si el *build* es oficial.
+7. AM-18: ~~indicar en «Acerca de» si el *build* es oficial~~ hecho el 2026-12-11.
 
 Tareas permanentes:
 

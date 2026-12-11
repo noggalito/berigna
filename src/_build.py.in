@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 noggalito
+"""Written by meson when installing (AM-18): whether this is an official build of noggalito."""
+
+OFFICIAL = @OFFICIAL@

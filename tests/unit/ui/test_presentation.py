@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 
+from berigna.core.build import Build
 from berigna.core.documents import DocumentInfo, DocumentKind
 from berigna.core.i18n import Language, translations
 from berigna.core.report.explanations import format_time
@@ -12,6 +13,7 @@ from berigna.core.token.monitor import DeviceState, DeviceStatus
 from berigna.core.trust import TrustStore
 from berigna.core.validation import Indication, Modifications, PdfVerification, verify_pdf
 from berigna.core.validation.pdf import PdfSignatureReport, TimestampReport
+from berigna.ui import presentation
 from berigna.ui.presentation import (
     Detail,
     ResultView,
@@ -211,3 +213,16 @@ def test_timestamps_in_the_details(pki: Pki) -> None:
     [timestamp] = view.timestamps
     assert timestamp.title == shown
     assert "Autoridad de sellado de tiempo" in {d.label for d in timestamp.details}
+
+
+@pytest.mark.parametrize(
+    ("kind", "start"),
+    [
+        (Build.OFFICIAL, "Compilación oficial de noggalito. Para comprobarla"),
+        (Build.UNOFFICIAL, "Compilación no oficial: no la hizo noggalito."),
+        (Build.SOURCE, "Versión de desarrollo"),
+    ],
+)
+def test_build_note(kind: Build, start: str) -> None:
+    """AM-18: "About" says whether the build is official."""
+    assert presentation.build_note(kind).startswith(start)

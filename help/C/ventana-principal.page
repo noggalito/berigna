@@ -39,7 +39,7 @@
       <item><title><gui>Historial</gui></title><p><link xref="historial"/></p></item>
       <item><title><gui>Diagnóstico</gui></title><p><link xref="diagnostico-del-lector"/></p></item>
       <item><title><gui>Ayuda</gui></title><p>Este manual, que funciona sin conexión. También se abre con <key>F1</key>.</p></item>
-      <item><title><gui>Acerca de berigna</gui></title><p>La versión, la licencia y los créditos.</p></item>
+      <item><title><gui>Acerca de berigna</gui></title><p>La versión, la licencia y los créditos. También dice si es la compilación oficial de noggalito, una compilación no oficial o una versión de desarrollo.</p></item>
     </terms>
   </section>
 </page>

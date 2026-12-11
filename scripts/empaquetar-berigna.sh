@@ -33,6 +33,11 @@ SRC="build/berigna-$VERSION"
 rm -rf "$SRC"
 tar xzf "$TARBALL" -C build
 cp -r debian "$SRC/debian"
+# AM-18: "Acerca de" says the build is official only when the release process builds it
+# (scripts/version.py etiquetar exports BERIGNA_OFICIAL=1); see debian/rules.
+if [ "${BERIGNA_OFICIAL:-}" = 1 ]; then
+    touch "$SRC/debian/oficial"
+fi
 
 cd "$SRC"
 # Reproducible: the timestamp of the packaging in this repository.

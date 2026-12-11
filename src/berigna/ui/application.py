@@ -17,6 +17,7 @@ from pyhanko.sign.timestamps import TimeStamper  # noqa: E402
 
 from berigna import __version__  # noqa: E402
 from berigna.core import crashes  # noqa: E402
+from berigna.core.build import build  # noqa: E402
 from berigna.core.documents import DocumentKind  # noqa: E402
 from berigna.core.errors import TsaError  # noqa: E402
 from berigna.core.files import data_directory  # noqa: E402
@@ -37,6 +38,7 @@ from berigna.core.trust import TrustStore  # noqa: E402
 from berigna.core.trust.cache import Download, TslCache, TslRefresh, refresh  # noqa: E402
 from berigna.core.trust.tsl import extend_store  # noqa: E402
 from berigna.core.verification import Verification, verify_document  # noqa: E402
+from berigna.ui import presentation  # noqa: E402
 from berigna.ui.credentials import Credentials, CredentialStore, Keyring, KeyringError  # noqa: E402
 from berigna.ui.diagnostics import offer_failure_report  # noqa: E402
 from berigna.ui.help import open_manual  # noqa: E402
@@ -363,7 +365,9 @@ class BerignaApplication(Adw.Application):
             application_name="berigna",
             application_icon=APPLICATION_ID,
             version=__version__,
-            comments=_("Sign and verify documents with your Peruvian DNIe."),
+            comments=_("Sign and verify documents with your Peruvian DNIe.")
+            + "\n\n"
+            + presentation.build_note(build()),
             developer_name="noggalito",
             copyright="© 2026 Noggalito S.A.C.S.",
             license_type=Gtk.License.GPL_3_0,

@@ -25,6 +25,7 @@ import argparse
 import datetime as dt
 import email.utils
 import hashlib
+import os
 import re
 import subprocess
 import sys
@@ -189,9 +190,10 @@ def notes(root: Path, version: Version) -> str | None:
 # -- the tag and the package -----------------------------------------------------------------
 
 
-def _run(*command: str) -> None:
+def _run(*command: str, env: dict[str, str] | None = None) -> None:
     """A program of the repository or of the system, with fixed arguments; stops on failure."""
-    subprocess.run(command, cwd=ROOT, check=True)  # noqa: S603 - fixed programs and arguments
+    # S603: fixed programs and arguments
+    subprocess.run(command, cwd=ROOT, check=True, env=env)  # noqa: S603
 
 
 def _git(*args: str) -> str:
@@ -282,7 +284,9 @@ def tag(version: Version, builder: str) -> Path:
     _check_repository(version)
     _run("scripts/verificar.sh")
     start = time.time() - 1  # file times may be rounded down
-    _run("scripts/empaquetar-berigna.sh", builder, "comprobar")
+    # The only official build: "Acerca de" says so (AM-18, debian/rules).
+    official = {**os.environ, "BERIGNA_OFICIAL": "1"}
+    _run("scripts/empaquetar-berigna.sh", builder, "comprobar", env=official)
     for script in DEPENDENCIES.values():
         _run(script, builder, "comprobar")
     debs = built_packages(ROOT / "build", version, start)

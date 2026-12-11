@@ -1,0 +1,4 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 noggalito
+# Only noggalito's release process (scripts/version.py etiquetar) sets it (AM-18).
+option('oficial', type: 'boolean', value: false, description: 'Official build of noggalito, shown in About (AM-18)')
