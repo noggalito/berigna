@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berigna\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 18:59-0500\n"
+"POT-Creation-Date: 2026-12-10 20:43-0500\n"
 "PO-Revision-Date: 2026-10-27 23:38-0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -475,13 +475,13 @@ msgid "Signature verification report"
 msgstr "Informe de verificación de firmas"
 
 #: src/berigna/core/report/messages.py:152
-#: src/berigna/core/report/messages.py:287
-#: src/berigna/core/report/messages.py:306
+#: src/berigna/core/report/messages.py:292
+#: src/berigna/core/report/messages.py:311
 msgid "File"
 msgstr "Archivo"
 
 #: src/berigna/core/report/messages.py:153
-#: src/berigna/core/report/messages.py:307
+#: src/berigna/core/report/messages.py:312
 msgid "SHA-256 of the file"
 msgstr "SHA-256 del archivo"
 
@@ -526,14 +526,14 @@ msgid "Archive time-stamps"
 msgstr "Sellos de archivo"
 
 #: src/berigna/core/report/messages.py:163
-#: src/berigna/core/report/messages.py:290
-#: src/berigna/core/report/messages.py:308 src/berigna/ui/verification.py:315
+#: src/berigna/core/report/messages.py:295
+#: src/berigna/core/report/messages.py:313 src/berigna/ui/verification.py:315
 msgid "Signed file"
 msgstr "Archivo firmado"
 
 #: src/berigna/core/report/messages.py:164
-#: src/berigna/core/report/messages.py:289
-#: src/berigna/core/report/messages.py:313
+#: src/berigna/core/report/messages.py:294
+#: src/berigna/core/report/messages.py:318
 msgid "Result"
 msgstr "Resultado"
 
@@ -542,7 +542,7 @@ msgid "ETSI EN 319 102-1 code"
 msgstr "Código ETSI EN 319 102-1"
 
 #: src/berigna/core/report/messages.py:166
-#: src/berigna/core/report/messages.py:311
+#: src/berigna/core/report/messages.py:316
 msgid "Signer"
 msgstr "Firmante"
 
@@ -571,7 +571,7 @@ msgstr "Versión firmada"
 msgid "First {length} bytes of the file"
 msgstr "Primeros {length} bytes del archivo"
 
-#: src/berigna/core/report/messages.py:173 src/berigna/ui/preferences.py:360
+#: src/berigna/core/report/messages.py:173 src/berigna/ui/preferences.py:361
 msgid "None"
 msgstr "Ninguno"
 
@@ -792,6 +792,17 @@ msgstr ""
 
 #: src/berigna/core/report/messages.py:250
 msgid ""
+"The time-stamping authority has a user name and password, but its address "
+"does not start with https://, so they would travel unencrypted and berigna "
+"does not send them. Use the https:// address of your TSA in Preferences → "
+"Network."
+msgstr ""
+"La autoridad de sellado de tiempo tiene usuario y contraseña, pero su "
+"dirección no empieza con https://, así que viajarían sin cifrar y berigna no "
+"los envía. Usa la dirección https:// de tu TSA en Preferencias → Red."
+
+#: src/berigna/core/report/messages.py:255
+msgid ""
 "The visible signature cannot be drawn: the box is too small, the page is "
 "rotated or the image cannot be read. Make the box larger, use another page "
 "or choose another image in Preferences."
@@ -800,15 +811,15 @@ msgstr ""
 "página está girada o la imagen no se puede leer. Agranda el recuadro, usa "
 "otra página o elige otra imagen en Preferencias."
 
-#: src/berigna/core/report/messages.py:254
+#: src/berigna/core/report/messages.py:259
 msgid "Not signed: the batch was cancelled before this file."
 msgstr "No se firmó: el lote se canceló antes de llegar a este archivo."
 
-#: src/berigna/core/report/messages.py:255
+#: src/berigna/core/report/messages.py:260
 msgid "This file is not an XML document, or it is damaged."
 msgstr "Este archivo no es un documento XML, o está dañado."
 
-#: src/berigna/core/report/messages.py:257
+#: src/berigna/core/report/messages.py:262
 msgid ""
 "This XML document declares a DTD (DOCTYPE). berigna does not sign it, "
 "because a DTD can hide attacks with entities. Save a copy without the "
@@ -818,7 +829,7 @@ msgstr ""
 "DTD puede ocultar ataques con entidades. Guarda una copia sin el DOCTYPE y "
 "firma esa."
 
-#: src/berigna/core/report/messages.py:261
+#: src/berigna/core/report/messages.py:266
 msgid ""
 "This XML document is already signed. An enveloped signature would break the "
 "signature it already has: use a detached or enveloping signature instead."
@@ -826,7 +837,7 @@ msgstr ""
 "Este documento XML ya está firmado. Una firma envuelta rompería la firma que "
 "ya tiene: usa una firma separada o envolvente."
 
-#: src/berigna/core/report/messages.py:265
+#: src/berigna/core/report/messages.py:270
 msgid ""
 "This XML document has processing instructions outside the root element (for "
 "example <?xml-stylesheet?>). The enveloped and detached forms would not "
@@ -837,7 +848,7 @@ msgstr ""
 "raíz (por ejemplo <?xml-stylesheet?>). Las formas envuelta y separada no las "
 "cubrirían y la firma no saldría bien: usa la forma envolvente."
 
-#: src/berigna/core/report/messages.py:270
+#: src/berigna/core/report/messages.py:275
 msgid ""
 "The time-stamping authority is not trusted: its certificate does not come "
 "from an accredited authority (IOFE or the trusted list of INDECOPI), is not "
@@ -849,7 +860,7 @@ msgstr ""
 "es para sellos de tiempo, venció o fue revocado. Revisa la TSA en "
 "Preferencias o firma sin sello de tiempo (B-B)."
 
-#: src/berigna/core/report/messages.py:275
+#: src/berigna/core/report/messages.py:280
 #, python-brace-format
 msgid ""
 "This file is too large for berigna (more than {limit}). Use a smaller file."
@@ -857,7 +868,7 @@ msgstr ""
 "Este archivo es demasiado grande para berigna (más de {limit}). Abre uno más "
 "pequeño."
 
-#: src/berigna/core/report/messages.py:277
+#: src/berigna/core/report/messages.py:282
 msgid ""
 "The author certified this document so that it cannot be changed: it does not "
 "accept more signatures."
@@ -865,77 +876,77 @@ msgstr ""
 "El autor certificó este documento para que no se pueda modificar: no admite "
 "más firmas."
 
-#: src/berigna/core/report/messages.py:280
+#: src/berigna/core/report/messages.py:285
 msgid "The document could not be verified."
 msgstr "No se pudo verificar el documento."
 
-#: src/berigna/core/report/messages.py:281
+#: src/berigna/core/report/messages.py:286
 msgid "The file is not a document that berigna can read, or it is damaged."
 msgstr "El archivo no es un documento que berigna pueda leer, o está dañado."
 
-#: src/berigna/core/report/messages.py:282
+#: src/berigna/core/report/messages.py:287
 msgid "The signature cannot be read, or it is not a CAdES or XAdES signature."
 msgstr "La firma no se puede leer, o no es una firma CAdES ni XAdES."
 
-#: src/berigna/core/report/messages.py:288
+#: src/berigna/core/report/messages.py:293
 msgid "Folder"
 msgstr "Carpeta"
 
-#: src/berigna/core/report/messages.py:291
-#: src/berigna/core/report/messages.py:310 src/berigna/ui/presentation.py:525
+#: src/berigna/core/report/messages.py:296
+#: src/berigna/core/report/messages.py:315 src/berigna/ui/presentation.py:525
 msgid "Level"
 msgstr "Nivel"
 
-#: src/berigna/core/report/messages.py:292
-#: src/berigna/core/report/messages.py:309
+#: src/berigna/core/report/messages.py:297
+#: src/berigna/core/report/messages.py:314
 msgid "SHA-256 of the signed file"
 msgstr "SHA-256 del archivo firmado"
 
-#: src/berigna/core/report/messages.py:293
+#: src/berigna/core/report/messages.py:298
 msgid "Code"
 msgstr "Código"
 
-#: src/berigna/core/report/messages.py:294
+#: src/berigna/core/report/messages.py:299
 msgid "Explanation"
 msgstr "Explicación"
 
-#: src/berigna/core/report/messages.py:297
+#: src/berigna/core/report/messages.py:302
 msgid "Signed"
 msgstr "Firmado"
 
-#: src/berigna/core/report/messages.py:298
+#: src/berigna/core/report/messages.py:303
 msgid "Not signed"
 msgstr "No firmado"
 
-#: src/berigna/core/report/messages.py:299
+#: src/berigna/core/report/messages.py:304
 msgid "Skipped"
 msgstr "Omitido"
 
-#: src/berigna/core/report/messages.py:304
+#: src/berigna/core/report/messages.py:309
 msgid "Date (UTC)"
 msgstr "Fecha (UTC)"
 
-#: src/berigna/core/report/messages.py:305
+#: src/berigna/core/report/messages.py:310
 msgid "Operation"
 msgstr "Operación"
 
-#: src/berigna/core/report/messages.py:312
+#: src/berigna/core/report/messages.py:317
 msgid "Certificate serial number"
 msgstr "Número de serie del certificado"
 
-#: src/berigna/core/report/messages.py:314
+#: src/berigna/core/report/messages.py:319
 msgid "Detail"
 msgstr "Detalle"
 
-#: src/berigna/core/report/messages.py:317
+#: src/berigna/core/report/messages.py:322
 msgid "Signature"
 msgstr "Firma"
 
-#: src/berigna/core/report/messages.py:318
+#: src/berigna/core/report/messages.py:323
 msgid "Signature in a batch"
 msgstr "Firma en un lote"
 
-#: src/berigna/core/report/messages.py:319
+#: src/berigna/core/report/messages.py:324
 msgid "Verification"
 msgstr "Verificación"
 
@@ -1163,7 +1174,7 @@ msgstr "Exportar a CSV"
 msgid "Clear History"
 msgstr "Borrar el historial"
 
-#: src/berigna/ui/history.py:84 src/berigna/ui/preferences.py:164
+#: src/berigna/ui/history.py:84 src/berigna/ui/preferences.py:165
 msgid "History"
 msgstr "Historial"
 
@@ -1231,51 +1242,51 @@ msgstr "Confirmar la firma"
 msgid "DNIe PIN"
 msgstr "PIN del DNIe"
 
-#: src/berigna/ui/preferences.py:116
+#: src/berigna/ui/preferences.py:117
 msgid "General"
 msgstr "General"
 
-#: src/berigna/ui/preferences.py:117
+#: src/berigna/ui/preferences.py:118
 msgid "Language"
 msgstr "Idioma"
 
-#: src/berigna/ui/preferences.py:119
+#: src/berigna/ui/preferences.py:120
 msgid "Interface Language"
 msgstr "Idioma de la interfaz"
 
-#: src/berigna/ui/preferences.py:121
+#: src/berigna/ui/preferences.py:122
 msgid "Use the System Language"
 msgstr "Usar el idioma del sistema"
 
-#: src/berigna/ui/preferences.py:126
+#: src/berigna/ui/preferences.py:127
 msgid "Signatures"
 msgstr "Firmas"
 
-#: src/berigna/ui/preferences.py:128
+#: src/berigna/ui/preferences.py:129
 msgid "Default Level"
 msgstr "Nivel por defecto"
 
-#: src/berigna/ui/preferences.py:133
+#: src/berigna/ui/preferences.py:134
 msgid "Hash Algorithm"
 msgstr "Algoritmo de hash"
 
-#: src/berigna/ui/preferences.py:135
+#: src/berigna/ui/preferences.py:136
 msgid "Suffix of Signed Files"
 msgstr "Sufijo de los archivos firmados"
 
-#: src/berigna/ui/preferences.py:137 src/berigna/ui/preferences.py:205
+#: src/berigna/ui/preferences.py:138 src/berigna/ui/preferences.py:206
 msgid "Folder for Signed Files"
 msgstr "Carpeta de los archivos firmados"
 
-#: src/berigna/ui/preferences.py:141
+#: src/berigna/ui/preferences.py:142
 msgid "Choose Folder"
 msgstr "Elegir carpeta"
 
-#: src/berigna/ui/preferences.py:150
+#: src/berigna/ui/preferences.py:151
 msgid "Use the Folder of the Original"
 msgstr "Usar la carpeta del original"
 
-#: src/berigna/ui/preferences.py:166
+#: src/berigna/ui/preferences.py:167
 msgid ""
 "A list of the documents you sign and verify, kept only on this computer "
 "(Main Menu → History)."
@@ -1283,35 +1294,35 @@ msgstr ""
 "Una lista de los documentos que firmas y verificas, guardada solo en este "
 "equipo (menú principal → Historial)."
 
-#: src/berigna/ui/preferences.py:170
+#: src/berigna/ui/preferences.py:171
 msgid "Keep a History"
 msgstr "Guardar un historial"
 
-#: src/berigna/ui/preferences.py:172
+#: src/berigna/ui/preferences.py:173
 msgid "Keep the Full Path of the Files"
 msgstr "Guardar la ruta completa de los archivos"
 
-#: src/berigna/ui/preferences.py:173
+#: src/berigna/ui/preferences.py:174
 msgid "Otherwise only their names."
 msgstr "Si no, solo sus nombres."
 
-#: src/berigna/ui/preferences.py:191
+#: src/berigna/ui/preferences.py:192
 msgid "The suffix cannot be empty or contain “/”."
 msgstr "El sufijo no puede estar vacío ni contener «/»."
 
-#: src/berigna/ui/preferences.py:197
+#: src/berigna/ui/preferences.py:198
 msgid "The same folder as the original"
 msgstr "La misma carpeta que el original"
 
-#: src/berigna/ui/preferences.py:220 src/berigna/ui/visible_signature.py:47
+#: src/berigna/ui/preferences.py:221 src/berigna/ui/visible_signature.py:47
 msgid "Visible Signature"
 msgstr "Firma visible"
 
-#: src/berigna/ui/preferences.py:222
+#: src/berigna/ui/preferences.py:223
 msgid "Defaults"
 msgstr "Valores por defecto"
 
-#: src/berigna/ui/preferences.py:224
+#: src/berigna/ui/preferences.py:225
 msgid ""
 "The signed PDF always carries the full DNI in its certificate; “DNI in the "
 "Signature” only changes what is printed."
@@ -1319,67 +1330,67 @@ msgstr ""
 "El PDF firmado siempre lleva el DNI completo en su certificado; «DNI en la "
 "firma» solo cambia lo que se imprime."
 
-#: src/berigna/ui/preferences.py:241 src/berigna/ui/visible_signature.py:56
+#: src/berigna/ui/preferences.py:242 src/berigna/ui/visible_signature.py:56
 msgid "Appearance"
 msgstr "Apariencia"
 
-#: src/berigna/ui/preferences.py:248
+#: src/berigna/ui/preferences.py:249
 msgid "Language of the Signature"
 msgstr "Idioma de la firma"
 
-#: src/berigna/ui/preferences.py:253
+#: src/berigna/ui/preferences.py:254
 msgid "DNI in the Signature"
 msgstr "DNI en la firma"
 
-#: src/berigna/ui/preferences.py:262 src/berigna/ui/preferences.py:320
+#: src/berigna/ui/preferences.py:263 src/berigna/ui/preferences.py:321
 msgid "Images"
 msgstr "Imágenes"
 
-#: src/berigna/ui/preferences.py:264
+#: src/berigna/ui/preferences.py:265
 msgid ""
 "Loaded once and kept by berigna, without the metadata of the original file."
 msgstr ""
 "Se cargan una vez y berigna las guarda sin los metadatos del archivo "
 "original."
 
-#: src/berigna/ui/preferences.py:269
+#: src/berigna/ui/preferences.py:270
 msgid "Handwritten Signature"
 msgstr "Rúbrica"
 
-#: src/berigna/ui/preferences.py:270 src/berigna/ui/signing_form.py:45
+#: src/berigna/ui/preferences.py:271 src/berigna/ui/signing_form.py:45
 msgid "Logo"
 msgstr "Logotipo"
 
-#: src/berigna/ui/preferences.py:276 src/berigna/ui/preferences.py:325
+#: src/berigna/ui/preferences.py:277 src/berigna/ui/preferences.py:326
 msgid "Choose Image"
 msgstr "Elegir imagen"
 
-#: src/berigna/ui/preferences.py:285
+#: src/berigna/ui/preferences.py:286
 msgid "Remove Image"
 msgstr "Quitar la imagen"
 
-#: src/berigna/ui/preferences.py:302
+#: src/berigna/ui/preferences.py:303
 msgid "Loaded"
 msgstr "Cargada"
 
-#: src/berigna/ui/preferences.py:302
+#: src/berigna/ui/preferences.py:303
 msgid "No image"
 msgstr "Sin imagen"
 
-#: src/berigna/ui/preferences.py:311 src/berigna/ui/verification.py:431
+#: src/berigna/ui/preferences.py:312 src/berigna/ui/verification.py:431
 #, python-brace-format
 msgid "{name} could not be saved."
 msgstr "No se pudo guardar {name}."
 
-#: src/berigna/ui/preferences.py:340
+#: src/berigna/ui/preferences.py:341
 msgid "Network"
 msgstr "Red"
 
-#: src/berigna/ui/preferences.py:343
+#: src/berigna/ui/preferences.py:344
 msgid "Timestamping Authority"
 msgstr "Autoridad de sellado de tiempo"
 
-#: src/berigna/ui/preferences.py:345
+#: src/berigna/ui/preferences.py:346
 msgid ""
 "Needed for the levels with a timestamp. Use a timestamping authority "
 "accredited by INDECOPI."
@@ -1387,79 +1398,79 @@ msgstr ""
 "Necesaria para los niveles con sello de tiempo. Usa una autoridad de sellado "
 "de tiempo acreditada ante INDECOPI."
 
-#: src/berigna/ui/preferences.py:349
+#: src/berigna/ui/preferences.py:350
 msgid "Address of the Timestamping Authority"
 msgstr "Dirección de la autoridad de sellado de tiempo"
 
-#: src/berigna/ui/preferences.py:351
+#: src/berigna/ui/preferences.py:352
 msgid "_Test"
 msgstr "_Probar"
 
-#: src/berigna/ui/preferences.py:358
+#: src/berigna/ui/preferences.py:359
 msgid "Authentication"
 msgstr "Autenticación"
 
-#: src/berigna/ui/preferences.py:360
+#: src/berigna/ui/preferences.py:361
 msgid "User Name and Password"
 msgstr "Usuario y contraseña"
 
-#: src/berigna/ui/preferences.py:362
+#: src/berigna/ui/preferences.py:363
 msgid "User Name"
 msgstr "Usuario"
 
-#: src/berigna/ui/preferences.py:363
+#: src/berigna/ui/preferences.py:364
 msgid "Password"
 msgstr "Contraseña"
 
-#: src/berigna/ui/preferences.py:367
+#: src/berigna/ui/preferences.py:368
 msgid "Forget the User Name and Password"
 msgstr "Olvidar el usuario y la contraseña"
 
-#: src/berigna/ui/preferences.py:378
+#: src/berigna/ui/preferences.py:379
 msgid "Connection"
 msgstr "Conexión"
 
-#: src/berigna/ui/preferences.py:380
+#: src/berigna/ui/preferences.py:381
 msgid "Network Timeout"
 msgstr "Tiempo de espera de la red"
 
-#: src/berigna/ui/preferences.py:381
+#: src/berigna/ui/preferences.py:382
 msgid "Seconds to wait for each answer"
 msgstr "Segundos que se espera cada respuesta"
 
-#: src/berigna/ui/preferences.py:385
+#: src/berigna/ui/preferences.py:386
 msgid "Proxy"
 msgstr "Proxy"
 
-#: src/berigna/ui/preferences.py:388
+#: src/berigna/ui/preferences.py:389
 msgid "The Proxy of the System"
 msgstr "El proxy del sistema"
 
-#: src/berigna/ui/preferences.py:389
+#: src/berigna/ui/preferences.py:390
 msgid "Manual"
 msgstr "Manual"
 
-#: src/berigna/ui/preferences.py:390
+#: src/berigna/ui/preferences.py:391
 msgid "No Proxy"
 msgstr "Sin proxy"
 
-#: src/berigna/ui/preferences.py:394
+#: src/berigna/ui/preferences.py:395
 msgid "Proxy Address"
 msgstr "Dirección del proxy"
 
-#: src/berigna/ui/preferences.py:407
+#: src/berigna/ui/preferences.py:408
 msgid "The address must start with http:// or https://."
 msgstr "La dirección debe empezar por http:// o https://."
 
-#: src/berigna/ui/preferences.py:434
+#: src/berigna/ui/preferences.py:435
 msgid "Enter the address of the timestamping authority first."
 msgstr "Primero escribe la dirección de la autoridad de sellado de tiempo."
 
-#: src/berigna/ui/preferences.py:437
+#: src/berigna/ui/preferences.py:441
 msgid "Enter the user name and the password."
 msgstr "Escribe el usuario y la contraseña."
 
-#: src/berigna/ui/preferences.py:444
+#: src/berigna/ui/preferences.py:448
 msgid ""
 "The user name and password cannot be saved: the keyring of the session is "
 "not available."
@@ -1467,11 +1478,11 @@ msgstr ""
 "No se pueden guardar el usuario y la contraseña: el llavero de la sesión no "
 "está disponible."
 
-#: src/berigna/ui/preferences.py:451
+#: src/berigna/ui/preferences.py:455
 msgid "The user name and password were saved in the keyring of the session."
 msgstr "Se guardaron el usuario y la contraseña en el llavero de la sesión."
 
-#: src/berigna/ui/preferences.py:461
+#: src/berigna/ui/preferences.py:465
 msgid ""
 "The user name and password cannot be removed: the keyring of the session is "
 "not available."
@@ -1479,31 +1490,31 @@ msgstr ""
 "No se pueden borrar el usuario y la contraseña: el llavero de la sesión no "
 "está disponible."
 
-#: src/berigna/ui/preferences.py:468
+#: src/berigna/ui/preferences.py:472
 msgid "The user name and password were removed from the keyring."
 msgstr "Se borraron el usuario y la contraseña del llavero."
 
-#: src/berigna/ui/preferences.py:474
+#: src/berigna/ui/preferences.py:478
 msgid "There is no timestamping authority configured."
 msgstr "No hay ninguna autoridad de sellado de tiempo configurada."
 
-#: src/berigna/ui/preferences.py:482
+#: src/berigna/ui/preferences.py:486
 msgid "The timestamping authority answered and is trusted."
 msgstr "La autoridad de sellado de tiempo respondió y es de confianza."
 
-#: src/berigna/ui/preferences.py:504
+#: src/berigna/ui/preferences.py:508
 msgid "The proxy address must start with http:// or https://."
 msgstr "La dirección del proxy debe empezar por http:// o https://."
 
-#: src/berigna/ui/preferences.py:511
+#: src/berigna/ui/preferences.py:515
 msgid "Trust"
 msgstr "Confianza"
 
-#: src/berigna/ui/preferences.py:514
+#: src/berigna/ui/preferences.py:518
 msgid "INDECOPI Trusted List"
 msgstr "Lista de confianza de INDECOPI"
 
-#: src/berigna/ui/preferences.py:517
+#: src/berigna/ui/preferences.py:521
 msgid ""
 "berigna adds the certification authorities accredited by INDECOPI to its own "
 "root certificates. The list is checked once a day."
@@ -1511,15 +1522,15 @@ msgstr ""
 "berigna añade a sus propios certificados raíz las entidades de certificación "
 "acreditadas por INDECOPI. La lista se comprueba una vez al día."
 
-#: src/berigna/ui/preferences.py:524
+#: src/berigna/ui/preferences.py:528
 msgid "_Update Now"
 msgstr "_Actualizar ahora"
 
-#: src/berigna/ui/preferences.py:533
+#: src/berigna/ui/preferences.py:537
 msgid "Trusted Certificates"
 msgstr "Certificados de confianza"
 
-#: src/berigna/ui/preferences.py:535
+#: src/berigna/ui/preferences.py:539
 msgid ""
 "The root and intermediate certificates against which signatures are checked. "
 "Compare the SHA-256 with the official source if in doubt."
@@ -1527,11 +1538,11 @@ msgstr ""
 "Los certificados raíz e intermedios con los que se comprueban las firmas. Si "
 "tienes dudas, compara el SHA-256 con la fuente oficial."
 
-#: src/berigna/ui/preferences.py:576
+#: src/berigna/ui/preferences.py:580
 msgid "The trusted list could not be updated."
 msgstr "No se pudo actualizar la lista de confianza."
 
-#: src/berigna/ui/preferences.py:578
+#: src/berigna/ui/preferences.py:582
 msgid "The trusted list is up to date."
 msgstr "La lista de confianza está al día."
 

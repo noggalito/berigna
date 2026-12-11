@@ -230,6 +230,14 @@ class TsaQuotaExhaustedError(TsaError):
     code = "ERR-317"
 
 
+class TsaInsecureCredentialsError(TsaError):
+    """The TSA has a user name and password but an ``http://`` address: they would travel in
+    clear (HTTP basic authentication), so they are never sent (AM-20). Checked before the PIN,
+    as ERR-316."""
+
+    code = "ERR-318"
+
+
 class LevelNotAvailableError(SigningError):
     """The requested signature level cannot be produced (no TSA, or revocation not checked)."""
 

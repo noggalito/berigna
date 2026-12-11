@@ -13,8 +13,19 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 from pyhanko.sign.timestamps.common_utils import TimestampRequestError
 
-from berigna.core.errors import TsaAuthenticationError, TsaError, TsaQuotaExhaustedError
-from berigna.core.net.tsa import TsaSettings, check_token, http_timestamper, probe
+from berigna.core.errors import (
+    TsaAuthenticationError,
+    TsaError,
+    TsaInsecureCredentialsError,
+    TsaQuotaExhaustedError,
+)
+from berigna.core.net.tsa import (
+    TsaSettings,
+    check_token,
+    http_timestamper,
+    probe,
+    sends_credentials_safely,
+)
 from support.net import damaged
 from support.pki import Pki, build_pki
 from support.tsa import local_tsa, make_timestamper
@@ -61,6 +72,19 @@ def test_a_tsa_with_credentials(pki: Pki) -> None:
                     )
                 )
             assert info.value.code == "ERR-316"
+
+
+def test_credentials_are_never_sent_in_clear() -> None:
+    """AM-20: with an http:// address the user name and password would travel in clear, so
+    nothing is sent (ERR-318, before the PIN); to this very computer they may go."""
+    for url in ("http://tsa.example/tsp", "http://192.0.2.1/tsp", "ftp://tsa.example/"):
+        assert not sends_credentials_safely(url)
+    for url in ("https://tsa.example/tsp", "http://127.0.0.1:8080/", "http://localhost/"):
+        assert sends_credentials_safely(url)
+    settings = TsaSettings("http://192.0.2.1/tsp", timeout=5, username="u", password="p")  # noqa: S106
+    with pytest.raises(TsaInsecureCredentialsError) as info:
+        probe(http_timestamper(settings))  # TEST-NET-1: it would hang if a request went out
+    assert info.value.code == "ERR-318"
 
 
 def test_a_used_up_bag_of_time_stamps_is_said_before_the_pin(pki: Pki) -> None:

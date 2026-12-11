@@ -3,7 +3,7 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-REQ-001 |
-| Versión | 0.6.2 |
+| Versión | 0.6.3 |
 | Estado | Borrador |
 | Fecha | 2026-12-10 |
 | Responsable | noggalito |
@@ -242,6 +242,7 @@ Prioridades según MoSCoW (ver convenciones). Cada requisito tiene criterios de 
   - El usuario y la contraseña se guardan en el llavero de la sesión, asociados a la dirección de la TSA. Si la dirección cambia, no se envían a la nueva.
   - Si la TSA los rechaza, berigna lo dice antes de pedir el PIN (ERR-316).
   - Si la TSA responde HTTP 402, porque se agotó la bolsa de sellos comprada, berigna también lo dice antes de pedir el PIN (ERR-317).
+  - El usuario y la contraseña solo se envían por HTTPS, o a una TSA en el propio equipo. Con una dirección `http://` de otro servidor viajarían sin cifrar: no se guardan, y si ya estaban guardados no se envían y berigna lo dice antes del PIN (ERR-318, AM-20).
   - El certificado de cliente todavía no se ofrece en la interfaz: ninguna de las TSA consultadas lo pide (DP-02).
 
 ### RF-063: OCSP y CRL

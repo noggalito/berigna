@@ -19,11 +19,19 @@ class _Answer:
     def __init__(self, content: bytes, content_type: str) -> None:
         self.content = content
         self.headers = {"Content-Type": content_type}
+        self.url = "http://pki.example/"
+
+    def iter_content(self, size: int) -> Iterator[bytes]:
+        for start in range(0, len(self.content), size):
+            yield self.content[start : start + size]
+
+    def close(self) -> None:
+        pass
 
 
 @contextmanager
 def answering(*, ocsp: bytes, crl: bytes) -> Iterator[None]:
-    """OCSP is POSTed (pyhanko-certvalidator), the CRLs of the CAs are fetched with GET
+    """OCSP is POSTed (``requests.request``, AM-22), the CRLs of the CAs are fetched with GET
     (berigna's own client, ``core.net.fetchers``)."""
 
     def post(*_args: Any, **_kwargs: Any) -> _Answer:
@@ -32,10 +40,14 @@ def answering(*, ocsp: bytes, crl: bytes) -> Iterator[None]:
     def get(*_args: Any, **_kwargs: Any) -> _Answer:
         return _Answer(crl, "application/pkix-crl")
 
+    def request(method: str, *_args: Any, **_kwargs: Any) -> _Answer:
+        return post() if method == "POST" else get()
+
     with pytest.MonkeyPatch.context() as patch:
         patch.setattr(fetchers, "RETRY_PAUSE", 0.0)  # every damaged answer is retried once
         patch.setattr(requests, "post", post)
         patch.setattr(requests, "get", get)
+        patch.setattr(requests, "request", request)
         yield
 
 
