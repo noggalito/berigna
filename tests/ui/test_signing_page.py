@@ -23,6 +23,7 @@ from berigna.ui.signing import SigningPage
 from conftest import FakeReaders, drive, open_card, wait_until
 from sim.dnie_v2 import DnieV2Simulator
 from support.certified import certified_pdf
+from support.pdfs import pdf_with
 from support.pki import Pki, minimal_pdf
 from support.signed import sign
 from support.tsa import make_timestamper
@@ -294,6 +295,26 @@ def test_add_a_signature_to_a_signed_pdf(app: BerignaApplication, pki: Pki, tmp_
 
     drive(app, script, args=[str(path)])
     assert inspect_document(tmp_path / "contrato-firmado.pdf").signatures == 2
+
+
+def test_active_content_is_warned_and_can_be_signed(
+    app: BerignaApplication, tmp_path: Path
+) -> None:
+    path = _pdf(tmp_path, pdf_with(b"/OpenAction << /S /JavaScript /JS (app.alert(1)) >>"))
+
+    def script(app: BerignaApplication) -> Generator[None, None, None]:
+        yield from wait_until(lambda: _signing(app))
+        page = _page(app)
+        notices = _labels(page._stack.get_child_by_name("form"))
+        assert any(
+            "contiene JavaScript, acciones que se ejecutan al abrirlo" in text for text in notices
+        )
+        page._sign.emit("clicked")  # a warning, not a block (AM-03)
+        yield from _enter_pin(page, "123456")
+        yield from wait_until(lambda: _shown(page) == "done", 10)
+
+    drive(app, script, args=[str(path)])
+    assert inspect_document(tmp_path / "contrato-firmado.pdf").signatures == 1
 
 
 def test_pin_dialog_in_quechua_offers_spanish(app: BerignaApplication, tmp_path: Path) -> None:

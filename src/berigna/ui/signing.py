@@ -18,6 +18,7 @@ and, for a PDF, the visible signature (:mod:`berigna.ui.visible_signature`); thi
 the page, the signing flow and what both pages record or show when it ends.
 """
 
+import dataclasses
 import datetime as dt
 import hashlib
 import logging
@@ -199,14 +200,8 @@ class SigningPage:
         self._services = services
         self.data = read_document_bytes(document.path)
         # What is signed is what is previewed (RF-018): the hash of these very bytes.
-        self.document = DocumentInfo(
-            document.path,
-            document.kind,
-            len(self.data),
-            hashlib.sha256(self.data).hexdigest(),
-            document.pages,
-            document.signatures,
-            document.locked,
+        self.document = dataclasses.replace(
+            document, size=len(self.data), sha256=hashlib.sha256(self.data).hexdigest()
         )
         self._remaining_tries: int | None = None
         self.result: SignResult | None = None
@@ -234,6 +229,8 @@ class SigningPage:
         notices = []
         if self.document.locked:
             notices.append(explain_error("ERR-307", catalogue()) or "")
+        if active := presentation.active_content_notice(self.document.active):
+            notices.append(active)
         if existing_problems:
             notices.append(
                 _(
