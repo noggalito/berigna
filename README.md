@@ -26,7 +26,13 @@ Aplicación de escritorio para GNU/Linux (Debian) que permite firmar digitalment
 
 Si `curl` no está instalado (Ubuntu no siempre lo trae): `sudo apt install -y curl`. Quien haya instalado el sistema con contraseña de root y no tenga `sudo` puede ejecutar los mismos comandos en una sesión de root (`su -`), sin `sudo`.
 
-Desde el repositorio APT de noggalito, el mismo para toda la familia Debian:
+Desde el repositorio APT de noggalito, el mismo para toda la familia Debian. La forma más sencilla es con doble clic:
+
+1. Descargar el paquete de configuración del repositorio, [`noggalito-archive-keyring_2026.11.08_all.deb`](https://noggalito.com/apps/deb/pool/main/n/noggalito-archive-keyring/noggalito-archive-keyring_2026.11.08_all.deb) (SHA-256 `548deb22f0ea8022e3586b632dc92b4c032c1b71d643c0492f3641310c0910d4`). Instala la clave y el repositorio de noggalito, nada más.
+2. Abrirlo con doble clic e instalarlo con Software.
+3. Buscar berigna en Software e instalarlo.
+
+O, desde la terminal:
 
 ```sh
 sudo curl -fsSLo /usr/share/keyrings/noggalito-archive-keyring.asc \
