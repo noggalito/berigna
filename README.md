@@ -48,6 +48,14 @@ Desde ahí, las versiones nuevas llegan con `apt upgrade`, y `noggalito-archive-
 
 Los paquetes también están en cada [versión publicada](https://github.com/noggalito/berigna/releases/latest), con su `SHA256SUMS`, para instalarlos a mano (`sudo apt install ./berigna_*_all.deb ./python3-pyhanko_*_all.deb`).
 
+## Autoridades de sellado de tiempo probadas
+
+Los niveles B-T a B-LTA necesitan una autoridad de sellado de tiempo (TSA) acreditada ante INDECOPI. berigna no trae ninguna configurada: cada persona usa la que tenga contratada. Esta lista es informativa, no una recomendación ni un acuerdo comercial.
+
+| TSA | Sitio | Probada | Notas |
+| --- | --- | --- | --- |
+| GIRASOL (FirmEasy) | <https://girasol.pe> | 2026-12-10, berigna 0.4: PAdES, CAdES y XAdES de B-T a B-LTA, válidas en Firma Perú | Usuario y contraseña; una firma B-LTA usa dos sellos de la bolsa; solo CRL, sin OCSP |
+
 ## Por dónde empezar
 
 1. [Índice de la documentación técnica](docs/README.md)

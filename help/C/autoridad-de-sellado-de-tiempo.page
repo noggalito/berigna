@@ -31,4 +31,11 @@
       <p>A la TSA solo se envía el hash del documento, nunca el documento ni datos de quien firma.</p>
     </note>
   </section>
+  <section id="probadas">
+    <title>TSA probadas</title>
+    <p>Estas TSA se probaron con berigna y un DNIe v2 real, y sus firmas son válidas en el validador de Firma Perú. La lista es informativa: no es una recomendación ni un acuerdo comercial.</p>
+    <list>
+      <item><p>GIRASOL (FirmEasy), <link href="https://girasol.pe">girasol.pe</link>. Se probó el 2026-12-10 con berigna 0.4, de B-T a B-LTA, en PAdES, CAdES y XAdES. Pide usuario y contraseña, y da la dirección del servicio al contratar la bolsa de sellos. Cada sello cuenta como un consumo de la bolsa: una firma B-LTA usa dos. Su certificado solo publica una CRL, sin OCSP, así que para B-LT y B-LTA berigna necesita descargarla de <code>crl.girasol.pe</code>.</p></item>
+    </list>
+  </section>
 </page>

@@ -32,4 +32,11 @@
       <p>TSAmanqa qillqap hashnillanmi apachikun, manan hayk'appas qillqachu nitaq firmaqmanta willakuykunachu.</p>
     </note>
   </section>
+  <section id="probadas">
+    <title>Pruebasqa TSAkuna</title>
+    <p>Kay TSAkunaqa berignawan, chiqap DNIe v2wan pruebasqa karqan, firmankunataq Firma Perúp validadorninpi allinmi. Kay listaqa willakuyllam: manan recomendacionchu nitaq negocio rimanakuychu.</p>
+    <list>
+      <item><p>GIRASOL (FirmEasy), <link href="https://girasol.pe">girasol.pe</link>. 2026-12-10 p'unchawpi berigna 0.4wan pruebakurqan, B-Tmanta B-LTAkama, PAdES, CAdES, XAdESpi. Usuario sutita pakasqa simitapas mañakun, servicio tiyanantataq sello bolsata rantiptiyki qun. Sapa sellom bolsamanta huk kaq tukukun: huk B-LTA firmaqa iskaytam llamk'achin. Certificadonqa huk CRLllatam willan, mana OCSPyuq, chayraykum B-LT, B-LTApaq berignaqa <code>crl.girasol.pe</code> nisqamanta uraykachinan.</p></item>
+    </list>
+  </section>
 </page>
