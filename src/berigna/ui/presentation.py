@@ -117,12 +117,32 @@ def active_content_notice(active: tuple[ActiveContent, ...]) -> str | None:
     """The warning before signing a PDF with content the preview may not show (AM-03)."""
     if not active:
         return None
-    items = _(", ").join(_(_ACTIVE_CONTENT[kind]) for kind in active)
     return _(
         "This PDF contains {items}. Other programs may show it differently from this "
         "preview, or it may act on its own when opened. Your signature covers all of it: "
         "sign only if you trust where it comes from."
-    ).format(items=items)
+    ).format(items=active_content_items(active))
+
+
+def active_content_items(active: tuple[ActiveContent, ...]) -> str:
+    """ "JavaScript, attached files": what :func:`active_content_notice` lists."""
+    return _(", ").join(_(_ACTIVE_CONTENT[kind]) for kind in active)
+
+
+def batch_active_content_notice(count: int) -> str | None:
+    """The warning of :func:`active_content_notice` for a batch, where the PDFs concerned are
+    marked in the list (AM-03)."""
+    if not count:
+        return None
+    return ngettext(
+        "{n} PDF, marked in the list, contains content that other programs may show "
+        "differently, or that may act on its own when opened. Your signature covers all of "
+        "it: sign only if you trust where it comes from.",
+        "{n} PDFs, marked in the list, contain content that other programs may show "
+        "differently, or that may act on its own when opened. Your signature covers all of "
+        "it: sign only if you trust where they come from.",
+        count,
+    ).format(n=count)
 
 
 def file_size(size: int, translations: gettext.NullTranslations | None = None) -> str:

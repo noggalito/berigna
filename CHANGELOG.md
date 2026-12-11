@@ -6,7 +6,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ### Añadido
 
-- Antes de firmar un PDF, berigna avisa si tiene JavaScript, acciones que se ejecutan al abrirlo, capas que un visor puede ocultar, archivos adjuntos o un formulario XFA: contenido que otros programas pueden mostrar distinto de la vista previa (AM-03). Es un aviso, no un bloqueo: la firma cubre el archivo entero.
+- Antes de firmar un PDF, berigna avisa si tiene JavaScript, acciones que se ejecutan al abrirlo, capas que un visor puede ocultar, archivos adjuntos o un formulario XFA: contenido que otros programas pueden mostrar distinto de la vista previa (AM-03). Es un aviso, no un bloqueo: la firma cubre el archivo entero. En la firma por lotes, esos PDF se marcan en la lista.
 
 ### Seguridad
 

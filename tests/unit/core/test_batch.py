@@ -10,6 +10,7 @@ from pathlib import Path
 
 import pytest
 
+from berigna.core.active_content import ActiveContent
 from berigna.core.batch import BatchItem, Outcome, batch_outputs, read_files, sign_batch
 from berigna.core.documents import DocumentKind, inspect_document
 from berigna.core.errors import CardRemovedError, SigningCancelledError, UntrustedTsaError
@@ -21,6 +22,7 @@ from berigna.core.signing import SigningJob
 from berigna.core.token.dnie_v2 import INS_PSO, INS_VERIFY, DnieV2Token
 from berigna.core.validation import Indication, verify_cades, verify_pdf
 from support.cards import make_card
+from support.pdfs import pdf_with
 from support.pki import Pki, build_pki, minimal_pdf
 from support.prompts import PinPrompt
 
@@ -337,7 +339,7 @@ def test_read_files_leaves_out_a_file_over_the_limit(
     big.write_bytes(b"12345")
     monkeypatch.setattr("berigna.core.documents.MAX_DOCUMENT_BYTES", 4)
     with caplog.at_level(logging.WARNING):
-        found, unreadable = read_files([big])
+        found, unreadable, _active = read_files([big])
     assert found == []
     assert unreadable == 1
     assert "video.mp4" in caplog.text
@@ -351,9 +353,21 @@ def test_read_files_gives_digest_and_kind(tmp_path: Path) -> None:
     pdf.write_bytes(minimal_pdf())
     xml = tmp_path / "factura.xml"
     xml.write_bytes(b"<factura/>")
-    found, unreadable = read_files([pdf, xml, tmp_path / "no-existe.pdf"])
+    found, unreadable, active = read_files([pdf, xml, tmp_path / "no-existe.pdf"])
     assert found == [
         (pdf, hashlib.sha256(pdf.read_bytes()).hexdigest(), DocumentKind.PDF),
         (xml, hashlib.sha256(b"<factura/>").hexdigest(), DocumentKind.XML),
     ]
     assert unreadable == 1
+    assert active == {}
+
+
+def test_read_files_finds_active_content(tmp_path: Path) -> None:
+    """AM-03 in a batch: the PDFs with JavaScript or the like are known when they are added,
+    from the same bytes that are signed."""
+    plain = tmp_path / "acta.pdf"
+    plain.write_bytes(minimal_pdf())
+    scripted = tmp_path / "formulario.pdf"
+    scripted.write_bytes(pdf_with(b"/OpenAction << /S /JavaScript /JS (x) >>"))
+    _found, _unreadable, active = read_files([plain, scripted])
+    assert active == {scripted: (ActiveContent.JAVASCRIPT, ActiveContent.AUTOMATIC_ACTIONS)}

@@ -22,6 +22,7 @@ gi.require_version("Gtk", "4.0")
 gi.require_version("Adw", "1")
 from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402
 
+from berigna.core.active_content import ActiveContent  # noqa: E402
 from berigna.core.batch import (  # noqa: E402
     BatchItem,
     Outcome,
@@ -132,6 +133,7 @@ class BatchPage:
         self._window = window
         self._services = services
         self.files: list[tuple[Path, str, DocumentKind]] = []  # path, SHA-256 when added, kind
+        self.active: dict[Path, tuple[ActiveContent, ...]] = {}  # PDFs to warn about (AM-03)
         self.items: list[BatchItem] | None = None
         self.pin_dialog: PinDialog | None = None
         self._remaining_tries: int | None = None
@@ -164,6 +166,11 @@ class BatchPage:
             button.add_css_class("flat")
             button.connect("clicked", lambda _b, c=callback: c())
             buttons.append(button)
+        self.notice = Adw.ActionRow(title_lines=0)
+        self.notice.add_prefix(Gtk.Image(icon_name="dialog-warning-symbolic"))
+        self._notice_group = _group_with(self.notice)
+        self._notice_group.set_visible(False)
+        panel.add(self._notice_group)
         self.files_group = Adw.PreferencesGroup(title=_("Documents"), header_suffix=buttons)
         self.recursive = Adw.SwitchRow(title=_("Include Subfolders When Adding a Folder"))
         self.files_group.add(self.recursive)
@@ -192,14 +199,18 @@ class BatchPage:
 
         def work() -> None:
             signatures = sum(1 for p in paths if p.is_file() and is_signature(p))
-            hashed, left_out = read_files(collect_files(paths, recursive=recursive))
+            hashed, left_out, active = read_files(collect_files(paths, recursive=recursive))
             left_out += sum(1 for p in paths if not p.is_dir() and not p.is_file())
-            GLib.idle_add(self._added, hashed, left_out, signatures)
+            GLib.idle_add(self._added, hashed, left_out, signatures, active)
 
         threading.Thread(target=work, name="berigna-batch-add", daemon=True).start()
 
     def _added(
-        self, hashed: list[tuple[Path, str, DocumentKind]], left_out: int, signatures: int = 0
+        self,
+        hashed: list[tuple[Path, str, DocumentKind]],
+        left_out: int,
+        signatures: int = 0,
+        active: dict[Path, tuple[ActiveContent, ...]] | None = None,
     ) -> bool:
         self._adding -= 1
         listed = {path for path, _sha, _kind in self.files}
@@ -207,6 +218,8 @@ class BatchPage:
             if path not in listed:
                 self.files.append((path, sha, kind))
                 listed.add(path)
+                if active and path in active:
+                    self.active[path] = active[path]
         if left_out:
             self._window.toast(
                 ngettext(
@@ -228,6 +241,7 @@ class BatchPage:
 
     def remove(self, path: Path) -> None:
         self.files = [file for file in self.files if file[0] != path]
+        self.active.pop(path, None)
         self._show_files()
 
     def _show_files(self) -> None:
@@ -247,12 +261,22 @@ class BatchPage:
                     valign=Gtk.Align.CENTER,
                 )
             )
+            if path in self.active:
+                row.add_prefix(
+                    Gtk.Image(
+                        icon_name="dialog-warning-symbolic",
+                        tooltip_text=presentation.active_content_items(self.active[path]),
+                    )
+                )
             remove.add_css_class("flat")
             remove.connect("clicked", lambda _b, p=path: self.remove(p))
             row.add_suffix(remove)
             self.files_group.add(row)
             self._rows.append(row)
         count = len(self.files)
+        notice = presentation.batch_active_content_notice(len(self.active))
+        self.notice.set_title(brand_markup(notice) if notice else "")
+        self._notice_group.set_visible(notice is not None)
         self.formats.show_for({kind for _path, _sha, kind in self.files})
         self.files_group.set_description(
             ngettext(
