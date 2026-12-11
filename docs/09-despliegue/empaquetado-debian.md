@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-DSP-001 |
-| Versión | 0.10.2 |
+| Versión | 0.10.3 |
 | Estado | Borrador |
-| Fecha | 2026-12-09 |
+| Fecha | 2026-12-11 |
 | Responsable | noggalito |
 
 ## 1. Paquetes binarios
@@ -84,6 +84,7 @@ Desde la v1.0 estable se solicita la entrada de berigna en Debian. Orden de trab
 3. Publicar el paquete fuente en mentors.debian.net y pedir patrocinio (RFS) en la lista del equipo de Python.
 4. Revisión de la cola NEW por los ftpmasters (licencias y `debian/copyright`); después, *unstable* → *testing* → *trixie-backports*.
 5. Resolver antes las tipografías incluidas (ADR-0020, requisito 2).
+6. Decidir qué dice «Acerca de» en el paquete de Debian (AM-18): con la regla actual sale como no oficial, aunque lo compile Debian a partir de las mismas fuentes.
 
 El campo `Maintainer` debe ser una dirección que lea una persona (`berigna@noggalito.com` sirve si llega al titular) o la lista del equipo de Python, con quien sube el paquete en `Uploaders`.
 
@@ -138,7 +139,7 @@ Ubuntu 24.04 y Linux Mint 22 quedan fuera: no traen signxml y sus versiones de c
 | Archivo | Contenido |
 | --- | --- |
 | `debian/control` | Fuente 3.0 (quilt); `Build-Depends` para Meson con dh-python (`debhelper-compat (= 13)`, `meson`, `ninja-build`, `blueprint-compiler` con los typelibs `gir1.2-gtk-4.0` y `gir1.2-adw-1` que las vistas importan, `gettext`, `libglib2.0-dev`, `gtk-update-icon-cache`, `desktop-file-utils`, `appstream`, `python3`); el `Depends` de §1 |
-| `debian/rules` | `dh $@ --with python3 --buildsystem=meson`; `dh_auto_test` ejecuta las pruebas de Meson (`desktop-file-validate` y `appstreamcli validate`); `dh_installdocs` añade la página de manual, como en `python3-pyhanko` |
+| `debian/rules` | `dh $@ --with python3 --buildsystem=meson`; configura Meson con `-Doficial=true` solo si existe `debian/oficial`, que `scripts/empaquetar-berigna.sh` crea cuando `scripts/version.py etiquetar` lo llama con `BERIGNA_OFICIAL=1` (AM-18); cualquier otra compilación instala `berigna/_build.py` con `OFFICIAL = False` y «Acerca de» dice que no es oficial; `dh_auto_test` ejecuta las pruebas de Meson (`desktop-file-validate` y `appstreamcli validate`); `dh_installdocs` añade la página de manual, como en `python3-pyhanko` |
 | `debian/copyright` | DEP-5: GPL-3.0-or-later para el código y la marca, SIL OFL 1.1 con el texto completo para las 4 tipografías (Arvo y Source Sans 3, con los nombres reservados de cada licencia) y los certificados públicos de la IOFE (RENIEC e INDECOPI) como datos públicos con su origen |
 | `debian/changelog` | `berigna (0.1.0~dev0-1) trixie`: la forma Debian de la versión de `meson.build` (`0.1.0.dev0`) |
 | `debian/berigna.1` | Página de manual: sinopsis, opciones, instancia única (RF-073) y carpetas de datos |

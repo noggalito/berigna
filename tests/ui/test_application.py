@@ -8,6 +8,7 @@ from gi.repository import Adw, Gdk, Gio
 
 from berigna import main as entry
 from berigna.core import crashes
+from berigna.core.build import Build, build
 from berigna.core.i18n import Language
 from berigna.core.logs import log_directory
 from berigna.core.token.dnie_v2 import DNIE_V2_ATR
@@ -157,7 +158,11 @@ def test_about(app: BerignaApplication) -> None:
         yield from wait_until(lambda: app.main_window is not None)
         app.activate_action("about", None)
         yield
-        assert _window(app).window.get_visible_dialog() is not None
+        about = _window(app).window.get_visible_dialog()
+        assert isinstance(about, Adw.AboutDialog)
+        # AM-18: the source tree or a CI package, never presented as the official build
+        assert build() is not Build.OFFICIAL
+        assert about.get_comments().endswith(presentation.build_note(build()))
 
     drive(app, script)
 

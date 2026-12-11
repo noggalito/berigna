@@ -8,6 +8,7 @@ from collections import Counter
 from dataclasses import dataclass
 
 from berigna.core.active_content import ActiveContent
+from berigna.core.build import Build
 from berigna.core.diagnostics import Result as DiagnosisResult
 from berigna.core.diagnostics import Status as DiagnosisStatus
 from berigna.core.diagnostics import Step
@@ -750,6 +751,21 @@ def diagnosis_report(results: list[DiagnosisResult], version: str, system: str) 
         mark = DIAGNOSIS_MARKS[result.status]
         lines.append(f"[{mark}] {_(DIAGNOSIS_TITLES[result.step])}: {diagnosis_text(result)}")
     return mask_numbers("\n".join(lines)) + "\n"
+
+
+def build_note(kind: Build) -> str:
+    """Whether this copy is an official build, for "About" (AM-18)."""
+    if kind is Build.OFFICIAL:
+        return _(
+            "Official build of noggalito. To check it, compare the package with the SHA-256 "
+            "sums published on the website."
+        )
+    if kind is Build.UNOFFICIAL:
+        return _(
+            "Unofficial build: noggalito did not build it. The official version is installed "
+            "from noggalito's package repository."
+        )
+    return _("Development version, run from the source code.")
 
 
 def failure_report(failure: str, version: str, system: str) -> str:

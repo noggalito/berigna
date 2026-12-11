@@ -16,3 +16,12 @@ install_data(
   'berigna_nautilus.py',
   install_dir: get_option('datadir') / 'nautilus-python' / 'extensions',
 )
+
+# Whether the build is official (AM-18, meson option "oficial"); read by berigna.core.build.
+configure_file(
+  input: '_build.py.in',
+  output: '_build.py',
+  configuration: {'OFFICIAL': get_option('oficial') ? 'True' : 'False'},
+  install: true,
+  install_dir: python.get_install_dir(pure: true) / 'berigna',
+)

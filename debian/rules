@@ -5,6 +5,12 @@
 %:
 	dh $@ --with python3 --buildsystem=meson
 
+# AM-18: only noggalito's release process marks the build as official: scripts/version.py
+# etiquetar runs scripts/empaquetar-berigna.sh with BERIGNA_OFICIAL=1, which leaves
+# debian/oficial in the tree it builds. Any other build says it is not official.
+override_dh_auto_configure:
+	dh_auto_configure -- -Doficial=$(if $(wildcard debian/oficial),true,false)
+
 # dh_installman is not part of the default sequence (as in python3-pyhanko):
 # install the manual page alongside the docs.
 override_dh_installdocs:
