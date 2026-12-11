@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 noggalito
+# The default rules of gitleaks, with the false positives reviewed one by one.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Falsos positivos revisados"
+paths = [
+    # 2026-12-10: the public INDECOPI trusted list, mutated by fuzzing; the "key" is the
+    # Id "signingCertificate-1" of its KeyInfo.
+    '''^tests/data/fuzz/tsl/signaturevalue-fuera-del-esquema\.xml$''',
+]

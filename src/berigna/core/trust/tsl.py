@@ -235,7 +235,9 @@ def _verified_list(data: bytes, root_element: Any, signer: x509.Certificate) -> 
     )
     try:
         results = XMLVerifier().verify(data, x509_cert=signer, expect_config=config)
-    except (InvalidInput, XmlInvalidSignature, ValueError) as exc:
+    # etree.LxmlError: signxml validates the signature against its schema (DocumentInvalid,
+    # found by fuzzing on 2026-12-10, AM-15)
+    except (InvalidInput, XmlInvalidSignature, ValueError, etree.LxmlError) as exc:
         raise TslError(f"the signature of the trusted list does not verify: {exc}") from exc
     if not isinstance(results, list):
         results = [results]
