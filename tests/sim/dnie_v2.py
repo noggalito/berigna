@@ -37,6 +37,7 @@ class DnieV2Simulator:
     mse_set: bool = False
     closed: bool = False
     headers: list[bytes] = field(default_factory=list)  # CLA INS P1 P2 only: never PIN bytes
+    pins_sent: int = 0  # VERIFY with a PIN; the query of the tries left carries none (#114)
 
     @property
     def atr(self) -> bytes:
@@ -94,8 +95,12 @@ class DnieV2Simulator:
     def _verify(self, p1: int, p2: int, data: bytes) -> tuple[bytes, int]:
         if p2 != 0x81:
             return b"", 0x6A88
+        if data:
+            self.pins_sent += 1
         if self.tries_left == 0:
             return b"", 0x6983
+        if not data:  # the query of the tries left (ISO/IEC 7816-4 §11.5.6), as the DNIe answers it
+            return b"", 0x9000 if self.authenticated else 0x63C0 | self.tries_left
         if data == self.pin:
             self.tries_left, self.authenticated = self.max_tries, True
             return b"", 0x9000

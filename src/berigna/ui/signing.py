@@ -336,7 +336,7 @@ class SigningPage:
                         output,
                         token,
                         services.trust_store(),
-                        lambda check: self._ask_pin(check, level, packaging),
+                        lambda check, tries: self._ask_pin(check, level, packaging, tries),
                         level,
                         services.timestamper(),
                     )
@@ -407,13 +407,17 @@ class SigningPage:
         )
 
     def _ask_pin(
-        self, check: SignerCheck, level: SignatureLevel, packaging: Packaging = None
+        self,
+        check: SignerCheck,
+        level: SignatureLevel,
+        packaging: Packaging = None,
+        tries: int | None = None,
     ) -> Pin | None:
         self._check = check
 
         def dialog(reply: Callable[[Pin | None], None]) -> PinDialog:
             self.pin_dialog = PinDialog(
-                self.document, check, level, self._remaining_tries, reply, packaging
+                self.document, check, level, self._remaining_tries, reply, packaging, tries
             )
             return self.pin_dialog
 

@@ -142,6 +142,39 @@ def test_blocked_pin(card: DnieV2Simulator) -> None:
         token.verify_pin(Pin("123456"))
 
 
+def test_tries_left_are_asked_without_sending_the_pin_or_spending_a_try(
+    card: DnieV2Simulator,
+) -> None:
+    """P-07, #114: VERIFY without data, the exact 4-byte form, as many times as needed."""
+    with DnieV2Token(card) as token:
+        assert [token.pin_tries_left() for _ in range(3)] == [3, 3, 3]
+    assert card.tries_left == 3
+    assert [h for h in card.headers if h[1] == INS_VERIFY] == [bytes([0, INS_VERIFY, 0, 0x81])] * 3
+
+
+def test_tries_left_after_a_wrong_pin_and_once_verified(card: DnieV2Simulator) -> None:
+    with DnieV2Token(card) as token:
+        with pytest.raises(PinIncorrectError):
+            token.verify_pin(Pin("000000"))
+        assert token.pin_tries_left() == 2
+        token.verify_pin(Pin("123456"))
+        assert token.pin_tries_left() is None  # 9000: already verified in this session
+
+
+def test_tries_left_of_a_blocked_pin(card: DnieV2Simulator) -> None:
+    card.tries_left = 0
+    with DnieV2Token(card) as token, pytest.raises(PinBlockedError):
+        token.pin_tries_left()
+
+
+@pytest.mark.parametrize("status_word", [0x6700, 0x6A86, 0x6D00, 0x6982])
+def test_tries_left_unknown_when_the_card_does_not_say(
+    card: DnieV2Simulator, status_word: int
+) -> None:
+    with DnieV2Token(_scripted(card, INS_VERIFY, (b"", status_word))) as token:
+        assert token.pin_tries_left() is None
+
+
 def test_instructions_outside_the_allow_list_never_reach_the_card(
     card: DnieV2Simulator,
 ) -> None:
@@ -156,6 +189,9 @@ def test_instructions_outside_the_allow_list_never_reach_the_card(
         bytes([0x00, 0xA4, 0x02, 0x04, 0x02, 0x3F, 0x00]),  # a file that is not a cert
         bytes([0x00, 0x20, 0x00, 0x83, 0x04]) + b"1234",  # encryption PIN reference
         bytes([0x00, 0x20, 0x00, 0x81, 0x04]) + b"12",  # Lc does not match the body
+        bytes([0x00, 0x20, 0x00, 0x81, 0x00]),  # VERIFY with an empty body
+        bytes([0x00, 0x20, 0x00, 0x83]),  # the query, for another PIN
+        bytes([0x00, 0x20, 0x00, 0x81, 0x00, 0x00]),  # the query with a trailing byte
         bytes([0x00, 0x22, 0x41, 0xB6, 0x06]) + bytes.fromhex("80018A840183"),  # other key
         bytes([0x00, 0x2A, 0x9E, 0x9A, 0x04]) + b"junk",  # raw data instead of DigestInfo
         bytes([0x00, 0xB1, 0x00, 0x00, 0x04, 0x54, 0x01, 0x00, 0x00, 0xFF]),
@@ -174,6 +210,8 @@ def test_random_apdus_are_refused_or_exactly_allowed(apdu: bytes) -> None:
     try:
         _check_allowed(apdu)
     except InstructionNotAllowedError:
+        return
+    if apdu == bytes([0x00, 0x20, 0x00, 0x81]):  # the query of the tries left (#114)
         return
     assert apdu[0] == 0x00
     assert len(apdu) == 5 + apdu[4]

@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-INV-001 |
-| Versión | 0.4.2 |
+| Versión | 0.4.3 |
 | Estado | Cerrado (2026-10-27): firma con PIN verificada (§8.6); PAdES B-B del DNIe real válido en DSS y en el validador oficial Firma Perú (SPK-03 §7) |
-| Fecha | 2026-11-18 |
+| Fecha | 2026-12-11 |
 | Responsable | noggalito |
 
 ## 1. Pregunta
@@ -171,6 +171,7 @@ Las operaciones sin PIN se verificaron el 2026-10-27. Las operaciones con PIN se
 | Seleccionar un certificado | `00 A4 02 04 02 00 1D` (firma), `00 1C` (autenticación), `00 1B` (cifrado) | Sí |
 | Leer el certificado | READ BINARY con INS impar: `00 B1 00 00 04 54 02 <offset_hi> <offset_lo> FF`. La respuesta va envuelta en `53 81 xx`. Se lee en bloques de 0xE4 bytes hasta SW `6282` (fin de archivo). El archivo ocupa 4096 bytes con relleno; el certificado se recorta usando la longitud de su cabecera DER | Sí |
 | Verificar el PIN de firma | `00 20 00 81 <Lc> <PIN ASCII>` | Sí (2026-10-27) |
+| Consultar los intentos restantes | `00 20 00 81` (VERIFY sin datos); responde `63Cx`, con x intentos, sin gastar ninguno | Sí (2026-12-11) |
 | MSE:SET (firma, relleno en la tarjeta) | `00 22 41 B6 06 80 01 8A 84 01 81` | Sí |
 | PSO: COMPUTE DIGITAL SIGNATURE | `00 2A 9E 9A <Lc> <DigestInfo>` (sin Le); devuelve 256 bytes. Sin autenticación responde `6982` | Sí |
 
@@ -229,7 +230,7 @@ Conclusiones:
 
 Estas pruebas debe ejecutarlas el titular del DNIe, con su PIN, una sola vez y sin reintentos:
 
-1. Pendiente: consultar los intentos restantes del PIN con `00 20 00 81` sin datos (VERIFY sin datos devuelve `63Cx` según ISO 7816-4). Hay que confirmar antes con el titular que la tarjeta no cuenta esta consulta como intento fallido.
+1. Hecho (2026-12-11, con la confirmación del titular y sin PIN): tres consultas seguidas con `00 20 00 81` respondieron `63C5` las tres, así que la consulta no gasta intentos. Falta comprobar que un PIN incorrecto la baja en uno y que una firma con el PIN correcto la devuelve al máximo (#114).
 2. Hecho (§8.6).
 3. Hecho (§8.6): la autenticación persiste.
 4. Hecho (§8.6): unos 277 ms.

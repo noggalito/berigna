@@ -131,6 +131,36 @@ def test_wrong_pin_shows_the_tries_left_and_then_blocks(
     assert not (tmp_path / "contrato-firmado.pdf").exists()
 
 
+def test_pin_dialog_shows_the_tries_left_before_the_pin(
+    app: BerignaApplication, card: DnieV2Simulator, tmp_path: Path
+) -> None:
+    """#114: the card is asked before the dialog opens; with few tries left, as a warning."""
+    path = _pdf(tmp_path)
+
+    def script(app: BerignaApplication) -> Generator[None, None, None]:
+        yield from wait_until(lambda: _signing(app))
+        page = _page(app)
+        page._sign.emit("clicked")
+        dialog = yield from _dialog(page)
+        assert dialog.tries_label is not None
+        assert dialog.tries_label.get_label() == (
+            "Te quedan 3 intentos antes de que el PIN se bloquee."
+        )
+        page.pin_dialog = None
+        dialog.close()  # cancelled: no PIN sent
+        yield from wait_until(lambda: _shown(page) == "form", 10)
+        card.tries_left = 2
+        page._sign.emit("clicked")
+        dialog = yield from _dialog(page)
+        assert dialog.tries_label is None
+        assert "Te quedan 2 intentos antes de que el PIN se bloquee." in _labels(dialog)
+        page.pin_dialog = None
+        dialog.close()
+
+    drive(app, script, args=[str(path)])
+    assert card.pins_sent == 0
+
+
 def test_cancel_sends_no_pin(
     app: BerignaApplication, card: DnieV2Simulator, tmp_path: Path
 ) -> None:

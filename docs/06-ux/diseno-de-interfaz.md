@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-UX-001 |
-| Versión | 0.8.2 |
+| Versión | 0.8.3 |
 | Estado | Borrador (bocetos de baja fidelidad) |
-| Fecha | 2026-12-09 |
+| Fecha | 2026-12-11 |
 | Responsable | noggalito |
 
 ## 1. Principios de UX
@@ -118,7 +118,7 @@ Otros archivos (CU-05; Fase 4, incremento 6). Lo que no es PDF no siempre se pue
 
 ### 3.3 Resumen y PIN
 
-Implementado en la Fase 3, incremento 3, con `Gtk.PasswordEntry` (P-05). Tras un PIN incorrecto el diálogo vuelve a aparecer con los intentos restantes (P-07) y el usuario debe escribir y confirmar de nuevo (P-06); con 0 intentos se explica el bloqueo. El campo se vacía en cuanto se toma el PIN.
+Implementado en la Fase 3, incremento 3, con `Gtk.PasswordEntry` (P-05). Desde el 2026-12-11 el diálogo muestra los intentos que quedan antes de escribir el PIN, como advertencia si son 2 o menos (#114). Tras un PIN incorrecto el diálogo vuelve a aparecer con los intentos restantes (P-07) y el usuario debe escribir y confirmar de nuevo (P-06); con 0 intentos se explica el bloqueo. El campo se vacía en cuanto se toma el PIN.
 
 ```text
 ┌───────────────────────────────────────────────┐

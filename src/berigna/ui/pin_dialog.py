@@ -66,6 +66,7 @@ class PinDialog(Adw.Dialog):
         remaining_tries: int | None,
         reply: Callable[[Pin | None], None],
         packaging: Packaging = None,
+        tries_left: int | None = None,
     ) -> None:
         super().__init__(title=_("Confirm Signature"), content_width=420)
         self._reply = reply
@@ -83,10 +84,21 @@ class PinDialog(Adw.Dialog):
         box.set_margin_end(18)
         box.set_margin_bottom(18)
         box.append(summary)
-        for warning in presentation.pin_warnings(check, remaining_tries):
+        for warning in presentation.pin_warnings(check, remaining_tries, tries_left):
             label = Gtk.Label(label=warning, wrap=True, xalign=0)
             label.add_css_class("warning")
             box.append(label)
+        self.tries_label: Gtk.Label | None = None
+        if (
+            remaining_tries is None
+            and tries_left is not None
+            and tries_left > presentation.LOW_PIN_TRIES
+        ):
+            self.tries_label = Gtk.Label(
+                label=presentation.pin_tries(tries_left), wrap=True, xalign=0
+            )
+            self.tries_label.add_css_class("dim-label")
+            box.append(self.tries_label)
 
         self.entry = Gtk.PasswordEntry(show_peek_icon=True, hexpand=True)
         self.entry.update_property([Gtk.AccessibleProperty.LABEL], [_("DNIe PIN")])

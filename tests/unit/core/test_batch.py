@@ -19,7 +19,7 @@ from berigna.core.formats.xades import XadesPackaging
 from berigna.core.i18n import Language
 from berigna.core.report.batch_report import batch_csv
 from berigna.core.signing import SigningJob
-from berigna.core.token.dnie_v2 import INS_PSO, INS_VERIFY, DnieV2Token
+from berigna.core.token.dnie_v2 import INS_PSO, DnieV2Token
 from berigna.core.validation import Indication, verify_cades, verify_pdf
 from support.cards import make_card
 from support.pdfs import pdf_with
@@ -71,7 +71,7 @@ def test_one_pin_for_the_whole_batch(pki: Pki, tmp_path: Path) -> None:
     )
     assert [item.outcome for item in items] == [Outcome.SIGNED] * 5
     assert len(prompt.shown) == 1
-    assert card.instructions().count(INS_VERIFY) == 1  # type: ignore[attr-defined]
+    assert card.pins_sent == 1  # type: ignore[attr-defined]
     assert card.instructions().count(INS_PSO) == 5  # type: ignore[attr-defined]
     assert seen == [(n, 5) for n in range(1, 6)]
     for job in jobs:
@@ -146,7 +146,7 @@ def test_nothing_to_sign_asks_no_pin(pki: Pki, tmp_path: Path) -> None:
     items, card, _leaf = _sign(pki, jobs, prompt=prompt)
     assert {item.outcome for item in items} == {Outcome.FAILED}
     assert prompt.shown == []
-    assert INS_VERIFY not in card.instructions()  # type: ignore[attr-defined]
+    assert card.pins_sent == 0  # type: ignore[attr-defined]
 
 
 def test_cancelling_the_pin_signs_nothing(pki: Pki, tmp_path: Path) -> None:
@@ -222,7 +222,7 @@ def test_a_mixed_batch_signs_each_file_in_its_format(pki: Pki, tmp_path: Path) -
     items, card, _leaf = _sign(pki, jobs)
     assert [item.outcome for item in items] == [Outcome.SIGNED] * 3 + [Outcome.FAILED]
     assert items[3].code == "ERR-312"
-    assert card.instructions().count(INS_VERIFY) == 1  # type: ignore[attr-defined]
+    assert card.pins_sent == 1  # type: ignore[attr-defined]
     assert [output.name for output in outputs[:3]] == [
         "contrato-firmado.pdf",
         "acta-firmado.xml",

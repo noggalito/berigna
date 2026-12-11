@@ -84,7 +84,7 @@ def _signed(
             expected_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
             token=token,
             store=pki.store,
-            ask_pin=lambda _check: Pin("123456"),
+            ask_pin=lambda _check, _tries: Pin("123456"),
             packaging=packaging,  # type: ignore[arg-type]
             online=False,
         )

@@ -183,7 +183,7 @@ def _sign(
     asked: list[object] = []
     card, _leaf = make_card(pki, "QUISPE MAMANI ROSA FIR 87654321 hard")
 
-    def ask_pin(check: object) -> Pin:
+    def ask_pin(check: object, _tries: int | None) -> Pin:
         asked.append(check)
         return Pin("123456")
 

@@ -22,6 +22,7 @@ from berigna.core.errors import (
     LevelNotAvailableError,
     OutputExistsError,
     PdfFormatError,
+    PinBlockedError,
     SigningCancelledError,
     SourceChangedError,
     TsaError,
@@ -31,7 +32,7 @@ from berigna.core.files import write_atomically
 from berigna.core.formats.pades import SignatureLevel
 from berigna.core.net.tsa import TsaSettings, http_timestamper
 from berigna.core.signing import output_path, sign_pdf_file
-from berigna.core.token.dnie_v2 import INS_PSO, INS_VERIFY, DnieV2Token
+from berigna.core.token.dnie_v2 import INS_PSO, DnieV2Token
 from berigna.core.token.pin import Pin
 from berigna.core.validation import Indication, SignerCheck, verify_pdf
 from berigna.core.validation.tsa import TrustedTimeStamper
@@ -81,6 +82,7 @@ def test_signs_and_writes_a_new_file(pki: Pki, document: tuple[Path, str]) -> No
     assert len(PdfFileReader(io.BytesIO(output.read_bytes())).embedded_signatures) == 1
     assert source.read_bytes() == minimal_pdf()  # the original is never modified
     assert prompt.pins[0].wiped
+    assert prompt.tries == [3]  # asked before the PIN, without spending a try (P-07, #114)
     assert sorted(p.name for p in source.parent.iterdir()) == [
         "contrato-firmado.pdf",
         "contrato.pdf",
@@ -124,7 +126,7 @@ def test_revoked_certificate_is_rejected_before_asking_the_pin(
             crls=[pki.arl()],
         )
     assert prompt.shown == []
-    assert INS_VERIFY not in card.instructions()
+    assert card.pins_sent == 0
 
 
 def test_cancelling_sends_no_pin(pki: Pki, document: tuple[Path, str]) -> None:
@@ -141,7 +143,31 @@ def test_cancelling_sends_no_pin(pki: Pki, document: tuple[Path, str]) -> None:
             ask_pin=PinPrompt(answer=None),
             online=False,
         )
-    assert INS_VERIFY not in card.instructions()
+    assert card.pins_sent == 0
+    assert not output.exists()
+
+
+def test_a_blocked_pin_is_explained_without_asking_for_it(
+    pki: Pki, document: tuple[Path, str]
+) -> None:
+    """#114: the query answers 6983, so the dialog never opens and no PIN reaches the card."""
+    source, sha = document
+    card, _ = make_card(pki, "FIRMANTE")
+    card.tries_left = 0
+    prompt = PinPrompt()
+    output = source.with_name("f.pdf")
+    with DnieV2Token(card) as token, pytest.raises(PinBlockedError):
+        sign_pdf_file(
+            source,
+            output,
+            expected_sha256=sha,
+            token=token,
+            store=pki.store,
+            ask_pin=prompt,
+            online=False,
+        )
+    assert prompt.shown == []
+    assert card.pins_sent == 0
     assert not output.exists()
 
 
@@ -163,7 +189,7 @@ def test_damaged_pdf_is_rejected_before_asking_the_pin(pki: Pki, tmp_path: Path)
             online=False,
         )
     assert prompt.shown == []
-    assert INS_VERIFY not in card.instructions()
+    assert card.pins_sent == 0
 
 
 def test_file_changed_before_starting(pki: Pki, document: tuple[Path, str]) -> None:
@@ -190,7 +216,7 @@ def test_file_changed_while_the_pin_was_being_typed(pki: Pki, document: tuple[Pa
     card, _ = make_card(pki, "FIRMANTE")
     output = source.with_name("f.pdf")
 
-    def tampering_prompt(check: SignerCheck) -> Pin:
+    def tampering_prompt(check: SignerCheck, _tries: int | None) -> Pin:
         source.write_bytes(minimal_pdf("Contenido cambiado"))
         return Pin("123456")
 
@@ -345,7 +371,7 @@ def _refused_before_the_pin(
             crls=[pki.arl()] if revinfo else [],
         )
     assert prompt.shown == []
-    assert INS_VERIFY not in card.instructions()
+    assert card.pins_sent == 0
     assert not output.exists()
 
 
@@ -485,7 +511,7 @@ def test_a_revoked_tsa_is_refused_before_the_pin(pki: Pki, document: tuple[Path,
             crls=[pki.arl()],
         )
     assert prompt.shown == []
-    assert INS_VERIFY not in card.instructions()
+    assert card.pins_sent == 0
 
 
 def test_a_trusted_tsa_without_revocation_data_still_stamps(

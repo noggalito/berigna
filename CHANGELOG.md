@@ -7,6 +7,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 ### Añadido
 
 - Antes de firmar un PDF, berigna avisa si tiene JavaScript, acciones que se ejecutan al abrirlo, capas que un visor puede ocultar, archivos adjuntos o un formulario XFA: contenido que otros programas pueden mostrar distinto de la vista previa (AM-03). Es un aviso, no un bloqueo: la firma cubre el archivo entero. En la firma por lotes, esos PDF se marcan en la lista.
+- El diálogo del PIN muestra cuántos intentos le quedan al DNIe antes de escribirlo, y lo dice como advertencia si quedan uno o dos ([#114](https://github.com/noggalito/berigna/issues/114), AM-13). La consulta no envía el PIN ni gasta un intento, como se comprobó con el DNIe real. Con el PIN ya bloqueado, berigna lo explica sin pedirlo.
 
 ### Corregido
 

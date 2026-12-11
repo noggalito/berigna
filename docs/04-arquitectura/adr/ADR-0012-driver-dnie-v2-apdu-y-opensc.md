@@ -1,7 +1,7 @@
 # ADR-0012: Driver APDU propio para el DNIe v2 y contribución a OpenSC
 
-- Estado: Aceptado
-- Fecha: 2026-10-27
+- Estado: Aceptado, enmendado el 2026-12-11 (consulta de intentos del PIN, #114)
+- Fecha: 2026-12-11 (enmienda); 2026-10-27 (aceptación)
 - Origen: DP-01, a partir de SPK-01
 - Modifica: ADR-0003 (deja de ser cierto que berigna "no implementa comandos APDU propios")
 
@@ -25,6 +25,7 @@ Selección del *backend*: se decide por el ATR. Los ATR conocidos del DNIe v2 (c
 - La clave privada sigue sin salir del chip (RNF-SEG-01 y ACR-03 se cumplen igual): fuera de la tarjeta solo se calcula el `DigestInfo`.
 - Lista blanca de instrucciones: SELECT, READ BINARY, VERIFY, MSE:SET y PSO:CDS. Cualquier otra instrucción se rechaza en el código. No hay comandos de cambio de PIN, de gestión ni de GlobalPlatform.
 - El VERIFY solo se envía como respuesta a una acción explícita del usuario y nunca se reintenta automáticamente (P-06).
+- Enmienda del 2026-12-11 (#114): la lista blanca admite también el VERIFY sin datos, solo en su forma exacta de 4 bytes `00 20 00 81`, que consulta los intentos restantes sin enviar el PIN ni gastar un intento (SPK-01 §9, punto 1). Se envía antes de mostrar el diálogo del PIN.
 - Soporte de PIN pad mediante las funciones PC/SC v2 parte 10 (`FEATURE_VERIFY_PIN_DIRECT` vía `SCardControl`), si el lector las anuncia.
 - Conexión con `SCARD_SHARE_EXCLUSIVE` desde antes del VERIFY hasta el cierre de la sesión, para que ningún otro proceso use la sesión autenticada (AM-01).
 - Cierre de sesión obligatorio con `SCardDisconnect(SCARD_UNPOWER_CARD)` o `SCARD_RESET_CARD`, también ante errores y cancelaciones (`finally`) y al cerrar la aplicación. Nunca `SCARD_LEAVE_CARD`. Motivo: en el DNIe v2 la autenticación sobrevive a varias firmas y a volver a seleccionar el *applet*; solo se pierde con un reinicio de la tarjeta (SPK-01 §8.6).

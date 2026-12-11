@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-SEG-002 |
-| Versión | 0.2.0 |
+| Versión | 0.2.1 |
 | Estado | Borrador |
-| Fecha | 2026-12-09 |
+| Fecha | 2026-12-11 |
 | Responsable | noggalito |
 
 ## 1. Ciclo de vida del PIN
@@ -31,7 +31,7 @@ stateDiagram-v2
 | P-04 | Vive en un `bytearray` mutable que se sobrescribe con ceros después de `C_Login`. Se documenta la limitación de que Python y GTK (el búfer de `Gtk.PasswordEntry`) pueden dejar copias que no se pueden controlar |
 | P-05 | El widget es `Gtk.PasswordEntry`, que oculta los caracteres e impide copiar |
 | P-06 | Nunca se reintenta un login automáticamente. Cada intento es una acción explícita del usuario |
-| P-07 | Antes de enviar el PIN se advierte al usuario si quedan pocos intentos. Con PKCS#11 se leen `CKF_USER_PIN_COUNT_LOW`, `CKF_USER_PIN_FINAL_TRY` y `CKF_USER_PIN_LOCKED`. Con el driver del DNIe v2 los intentos se conocen por la respuesta `63Cx` de un VERIFY fallido, y se muestran antes del siguiente intento |
+| P-07 | Antes de enviar el PIN se advierte al usuario si quedan pocos intentos. Con PKCS#11 se leen `CKF_USER_PIN_COUNT_LOW`, `CKF_USER_PIN_FINAL_TRY` y `CKF_USER_PIN_LOCKED`. Con el driver del DNIe v2 los intentos se consultan antes de pedir el PIN con un VERIFY sin datos (`00 20 00 81`, ISO/IEC 7816-4 §11.5.6), que no envía el PIN ni gasta un intento (SPK-01 §9); el diálogo los muestra siempre y, con 2 o menos, como advertencia. Tras un VERIFY fallido, la respuesta `63Cx` da los que quedan |
 | P-08 | Si el lector tiene PIN pad, no se muestra el campo; se indica "Introduce tu PIN en el lector". Con PKCS#11: `CKF_PROTECTED_AUTHENTICATION_PATH` y `C_Login` con PIN nulo. Con el DNIe v2: `FEATURE_VERIFY_PIN_DIRECT` (PC/SC parte 10, `SCardControl`), y la tarjeta recibe el VERIFY desde el lector |
 | P-09 | La sesión autenticada se cierra al terminar la operación o el lote, al cancelar, al retirar la tarjeta o al cerrar la aplicación. Con PKCS#11: `C_Logout` y `C_CloseSession`. Con el DNIe v2: `SCardDisconnect(SCARD_UNPOWER_CARD)`, porque volver a seleccionar el *applet* no anula el VERIFY (SPK-01 §8.6). Durante la sesión, la conexión PC/SC es exclusiva |
 | P-10 | Se mitigan los volcados de memoria: `prctl(PR_SET_DUMPABLE, 0)` mientras dura la sesión de firma, y se valora `mlock` en el búfer del PIN. Su viabilidad desde Python se comprueba al implementar el driver en la Fase 1 (tarea de la hoja de ruta), no en SPK-01 |

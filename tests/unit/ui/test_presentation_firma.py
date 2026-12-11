@@ -29,6 +29,7 @@ from berigna.ui.presentation import (
     packaging_note,
     packagings_for,
     pin_summary,
+    pin_tries,
     pin_warnings,
     signed_summary,
 )
@@ -108,6 +109,23 @@ def test_pin_summary_in_spanish_from_quechua() -> None:
 )
 def test_pin_warnings(tries: int | None, checked: bool, expected: list[str]) -> None:
     assert list(pin_warnings(_check(checked=checked), tries)) == expected
+
+
+@pytest.mark.parametrize(
+    ("remaining", "tries_left", "expected"),
+    [
+        (None, 5, []),  # not low: the dialog shows it apart, not as a warning
+        (None, 2, ["Te quedan 2 intentos antes de que el PIN se bloquee."]),
+        (None, 1, ["Te queda 1 intento antes de que el PIN se bloquee."]),
+        (2, 2, ["El PIN no era correcto. Te quedan 2 intentos antes de que el PIN se bloquee."]),
+    ],
+)
+def test_tries_asked_before_the_pin(
+    remaining: int | None, tries_left: int, expected: list[str]
+) -> None:
+    """P-07, #114: the count the card gives before the PIN; a wrong PIN says it its own way."""
+    assert list(pin_warnings(_check(), remaining, tries_left)) == expected
+    assert pin_tries(5) == "Te quedan 5 intentos antes de que el PIN se bloquee."
 
 
 @pytest.mark.parametrize(

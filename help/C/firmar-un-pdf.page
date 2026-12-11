@@ -25,6 +25,7 @@
     <title>El PIN</title>
     <list>
       <item><p>El PIN solo se pide al final, una vez por firma, y nunca se guarda.</p></item>
+      <item><p>Antes de escribir el PIN, el diálogo muestra cuántos intentos le quedan al DNIe. Si quedan uno o dos, lo dice como advertencia.</p></item>
       <item><p>Si el PIN es incorrecto, berigna no lo vuelve a enviar solo: avisa cuántos intentos quedan antes de que el DNIe se bloquee. Conviene revisarlo con calma antes de intentarlo otra vez.</p></item>
       <item><p>Un PIN bloqueado se desbloquea en la plataforma Ciudadano Digital de RENIEC o en una agencia de RENIEC.</p></item>
       <item><p>Si se cierra el diálogo o se pulsa <gui style="button">Cancelar</gui>, la firma se cancela y el PIN no se envía.</p></item>

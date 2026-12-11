@@ -98,7 +98,7 @@ def test_signs_an_xml_document_without_touching_it(
     assert result.sha256 == hashlib.sha256(output.read_bytes()).hexdigest()
     assert source.read_bytes() == CONTENT  # the signed document is never modified
     assert prompt.pins[0].wiped
-    assert instructions.count(INS_VERIFY) == 1
+    assert instructions.count(INS_VERIFY) == 2  # the tries left (#114), then the PIN once
     assert instructions.count(INS_PSO) == 1
     signature = signature_element(parse_xml(output.read_bytes()))
     assert signature.find(".//xades:QualifyingProperties", NS) is not None
@@ -168,9 +168,9 @@ def test_a_file_changed_while_the_pin_was_typed_is_not_signed(
     source, _sha = document
 
     class ChangingPrompt(PinPrompt):
-        def __call__(self, check: SignerCheck) -> Pin | None:
+        def __call__(self, check: SignerCheck, tries: int | None = None) -> Pin | None:
             source.write_bytes(b"<otro/>")
-            return super().__call__(check)
+            return super().__call__(check, tries)
 
     output = source.with_name("x.xsig")
     with pytest.raises(SourceChangedError):
