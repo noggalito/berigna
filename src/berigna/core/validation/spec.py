@@ -88,9 +88,13 @@ log = logging.getLogger(__name__)
 # 0.25.1 looks a digest algorithm up with getattr (``get_pyca_cryptography_hash``), so an
 # OID it does not know in a time-stamp raises it (R-DES-18, DP-20 option A). IndexError comes
 # from asn1crypto's lazy parsing, and UNREADABLE_DATA has InvalidVersion, from a certificate
-# with a mutated version.
+# with a mutated version. UnboundLocalError: asn1crypto computes the size of a public key
+# only for RSA, DSA and EC, and fails that way on a certificate with another algorithm
+# (found by fuzzing CAdES on 2026-12-11, AM-14); it stays out of UNREADABLE_DATA so that the
+# card driver does not hide its own bugs behind it.
 MALFORMED: tuple[type[Exception], ...] = (
     SignatureValidationError,
+    UnboundLocalError,
     *UNREADABLE_DATA,
 )
 
