@@ -387,7 +387,7 @@ class BatchPage:
                         jobs,
                         token=token,
                         store=services.trust_store(),
-                        ask_pin=lambda check: self._ask_pin(check, level, len(jobs)),
+                        ask_pin=lambda check, tries: self._ask_pin(check, level, len(jobs), tries),
                         options=options,
                         level=level,
                         timestamper=services.timestamper(),
@@ -407,11 +407,15 @@ class BatchPage:
 
         threading.Thread(target=work, name="berigna-batch", daemon=True).start()
 
-    def _ask_pin(self, check: SignerCheck, level: SignatureLevel, count: int) -> Pin | None:
+    def _ask_pin(
+        self, check: SignerCheck, level: SignatureLevel, count: int, tries: int | None = None
+    ) -> Pin | None:
         self._check = check
 
         def dialog(reply: Callable[[Pin | None], None]) -> PinDialog:
-            self.pin_dialog = PinDialog(count, check, level, self._remaining_tries, reply)
+            self.pin_dialog = PinDialog(
+                count, check, level, self._remaining_tries, reply, tries_left=tries
+            )
             return self.pin_dialog
 
         def signing() -> None:

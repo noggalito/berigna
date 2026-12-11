@@ -56,7 +56,7 @@ from berigna.core.validation import (
 )
 from berigna.core.validation.tsa import probe_trusted
 
-AskPin = Callable[[SignerCheck], Pin | None]
+AskPin = Callable[[SignerCheck, int | None], Pin | None]
 
 
 @dataclass(frozen=True)
@@ -293,8 +293,9 @@ def prepare(
 
 
 def send_pin(token: TokenSigner, ask_pin: AskPin, check: SignerCheck) -> None:
-    """Step 3: the PIN, through the UI, which may cancel; sent once (P-06)."""
-    pin = ask_pin(check)
+    """Step 3: the PIN, through the UI, which may cancel; sent once (P-06). The UI is told the
+    tries left, when the token says, before the PIN is typed (P-07, #114)."""
+    pin = ask_pin(check, token.pin_tries_left())
     if pin is None:
         raise SigningCancelledError("signature cancelled before sending the PIN")
     token.verify_pin(pin)

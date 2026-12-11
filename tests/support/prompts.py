@@ -12,10 +12,12 @@ class PinPrompt:
     def __init__(self, answer: str | None = "123456") -> None:
         self.answer = answer
         self.shown: list[SignerCheck] = []
+        self.tries: list[int | None] = []
         self.pins: list[Pin] = []
 
-    def __call__(self, check: SignerCheck) -> Pin | None:
+    def __call__(self, check: SignerCheck, tries: int | None = None) -> Pin | None:
         self.shown.append(check)
+        self.tries.append(tries)
         if self.answer is None:
             return None
         pin = Pin(self.answer)

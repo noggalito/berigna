@@ -23,6 +23,10 @@ class TokenSigner(Protocol):
         """The non-repudiation certificate used for signing (RF-004)."""
         ...
 
+    def pin_tries_left(self) -> int | None:
+        """The tries left before the PIN blocks, without sending it; None if unknown (P-07)."""
+        ...
+
     def verify_pin(self, pin: Pin) -> None:
         """Send the PIN once. Never retries (P-06). Wipes ``pin`` in every case."""
         ...

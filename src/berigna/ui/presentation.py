@@ -546,8 +546,15 @@ def pin_summary(
     return tuple(rows)
 
 
-def pin_warnings(check: SignerCheck, remaining_tries: int | None) -> tuple[str, ...]:
-    """Warnings shown above the PIN entry (P-07, RF-006)."""
+# From this many tries left down, the count asked before the PIN is a warning (P-07, #114).
+LOW_PIN_TRIES = 2
+
+
+def pin_warnings(
+    check: SignerCheck, remaining_tries: int | None, tries_left: int | None = None
+) -> tuple[str, ...]:
+    """Warnings shown above the PIN entry (P-07, RF-006). ``remaining_tries`` comes from a
+    wrong PIN; ``tries_left``, from asking the card before the PIN (#114)."""
     warnings = []
     if remaining_tries is not None:
         warnings.append(
@@ -557,6 +564,8 @@ def pin_warnings(check: SignerCheck, remaining_tries: int | None) -> tuple[str, 
                 remaining_tries,
             ).format(n=remaining_tries)
         )
+    elif tries_left is not None and tries_left <= LOW_PIN_TRIES:
+        warnings.append(pin_tries(tries_left))
     if check.only_basic_level:
         warnings.append(
             _(
@@ -576,6 +585,15 @@ def pin_warnings(check: SignerCheck, remaining_tries: int | None) -> tuple[str, 
             ).format(date=check.expires.astimezone().strftime("%Y-%m-%d"), n=days)
         )
     return tuple(warnings)
+
+
+def pin_tries(tries_left: int) -> str:
+    """The tries left as the card tells them before the PIN is typed (P-07, #114)."""
+    return ngettext(
+        "You have {n} try left before the PIN is blocked.",
+        "You have {n} tries left before the PIN is blocked.",
+        tries_left,
+    ).format(n=tries_left)
 
 
 def signed_summary(result: SignResult, requested: SignatureLevel) -> str:

@@ -13,7 +13,6 @@ from berigna.core.batch import Outcome, collect_files
 from berigna.core.documents import DocumentKind, inspect_document
 from berigna.core.formats.cades import CadesPackaging
 from berigna.core.formats.xades import XadesPackaging
-from berigna.core.token.dnie_v2 import INS_VERIFY
 from berigna.ui.application import BerignaApplication
 from berigna.ui.batch import BatchPage, FormatChoices, display_folder
 from conftest import drive, wait_until
@@ -110,7 +109,7 @@ def test_sign_a_batch_with_one_pin(
         assert not page._sign.get_sensitive()
 
     drive(app, script)
-    assert card.instructions().count(INS_VERIFY) == 1
+    assert card.pins_sent == 1
     outputs = sorted(p.relative_to(tmp_path) for p in tmp_path.rglob("*-firmado*.pdf"))
     assert [str(p) for p in outputs] == [
         "dos/contrato-firmado.pdf",
@@ -163,7 +162,7 @@ def test_a_mixed_batch(app: BerignaApplication, card: DnieV2Simulator, tmp_path:
         assert page.items[3].code == "ERR-312"  # reported before the PIN, the rest went on
 
     drive(app, script)
-    assert card.instructions().count(INS_VERIFY) == 1
+    assert card.pins_sent == 1
     assert inspect_document(tmp_path / "contrato-firmado.pdf").signatures == 1
     assert inspect_document(tmp_path / "factura-firmado.xml").signatures == 1
     enveloping = inspect_document(tmp_path / "planilla.csv.p7m")

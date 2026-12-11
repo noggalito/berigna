@@ -103,7 +103,7 @@ class _ScriptedCard:
         self.verifies = 0
 
     def transmit(self, apdu: bytes | bytearray) -> tuple[bytes, int]:
-        if apdu[1] == INS_VERIFY:
+        if apdu[1] == INS_VERIFY and len(apdu) > 4:  # not the query of the tries left (#114)
             self.verifies += 1
             if self.verifies > 1:
                 raise AssertionError("VERIFY sent twice in one session")
@@ -127,6 +127,8 @@ def _card(data: bytes) -> None:
             token.read_certificate(CertificateSlot.AUTHENTICATION)
         with suppress(BerignaError):
             token.signing_certificate()
+        with suppress(BerignaError):
+            token.pin_tries_left()
         with suppress(BerignaError):
             token.verify_pin(Pin("123456"))
         token.sign_digest(hashlib.sha256(b"berigna").digest())

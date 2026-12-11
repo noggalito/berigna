@@ -61,6 +61,10 @@ PIN_REFERENCE_SIGNATURE: Final = 0x81
 MAX_CERTIFICATE: Final = 0xFFFF
 READ_CHUNK: Final = 0xE4  # the applet returns at most 228 data bytes per READ BINARY
 
+# VERIFY without data asks for the tries left (ISO/IEC 7816-4 §11.5.6): no PIN is sent and
+# no try is spent, as checked on the real DNIe (HIL 2026-12-11, #114: three queries, 63C5 each).
+_VERIFY_QUERY: Final = bytes([0x00, INS_VERIFY, 0x00, PIN_REFERENCE_SIGNATURE])
+
 # MSE:SET for digital signature with key 0x81, padding done by the card (SPK-01 §8.4).
 _MSE_SET_SIGNATURE: Final = bytes.fromhex("002241B60680018A840181")
 
@@ -94,6 +98,8 @@ def _check_allowed(apdu: bytes | bytearray) -> None:
 
     VERIFY bodies are never copied or inspected: only their declared length is checked.
     """
+    if bytes(apdu) == _VERIFY_QUERY:  # the only command without Lc (#114)
+        return
     if len(apdu) < 5 or apdu[0] != 0x00:
         raise InstructionNotAllowedError("malformed APDU or unexpected class byte")
     ins, p1, p2, lc = apdu[1], apdu[2], apdu[3], apdu[4]
@@ -282,6 +288,20 @@ class DnieV2Token:
         if sw == SW_PIN_BLOCKED:
             raise PinBlockedError("PIN blocked")
         _check_sw(sw, "VERIFY")
+
+    def pin_tries_left(self) -> int | None:
+        """The tries left before the PIN blocks, asked without sending it (P-07, #114).
+
+        None when the card does not say: an answer other than 63Cx, or 9000 if the PIN is
+        already verified in this session. A blocked PIN raises :class:`PinBlockedError`.
+        """
+        self._select_applet()
+        _, sw = self._transmit(_VERIFY_QUERY)
+        if sw & 0xFFF0 == 0x63C0:
+            return sw & 0x000F
+        if sw == SW_PIN_BLOCKED:
+            raise PinBlockedError("PIN blocked")
+        return None
 
     def sign_digest(self, digest: bytes, algorithm: HashAlgorithmName = "sha256") -> bytes:
         if len(digest) != hashlib.new(algorithm).digest_size:

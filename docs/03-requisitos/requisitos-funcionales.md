@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-REQ-001 |
-| Versión | 0.6.3 |
+| Versión | 0.6.4 |
 | Estado | Borrador |
-| Fecha | 2026-12-10 |
+| Fecha | 2026-12-11 |
 | Responsable | noggalito |
 
 Prioridades según MoSCoW (ver convenciones). Cada requisito tiene criterios de aceptación verificables. La columna CU indica los casos de uso relacionados.
@@ -50,7 +50,7 @@ Prioridades según MoSCoW (ver convenciones). Cada requisito tiene criterios de 
 - Descripción: se solicita el PIN en un diálogo propio, justo antes de la operación y después de que el usuario haya revisado lo que va a firmar. El soporte de PIN pad queda aplazado a la versión 1.1 (decisión del 2026-10-27): hace falta un lector de clase 2 para desarrollarlo y probarlo. Si el lector tiene PIN pad, se pide al usuario que lo teclee en el lector. La detección depende del *backend*: `CKF_PROTECTED_AUTHENTICATION_PATH` (PKCS#11) o `FEATURE_VERIFY_PIN_DIRECT` de PC/SC parte 10 (driver del DNIe v2, ADR-0012).
 - Aceptación:
   1. El campo del PIN oculta los caracteres y no se puede copiar de él.
-  2. Si el *token* informa de que quedan pocos intentos, se muestra una advertencia antes de enviar el PIN. Con PKCS#11: `CKF_USER_PIN_COUNT_LOW` o `CKF_USER_PIN_FINAL_TRY`. Con el DNIe v2 el contador se conoce por la respuesta `63Cx` de un VERIFY fallido; no se consulta por adelantado mientras no se confirme que la consulta sin datos no consume intentos (SPK-01 §9, punto 1).
+  2. Si el *token* informa de que quedan pocos intentos, se muestra una advertencia antes de enviar el PIN. Con PKCS#11: `CKF_USER_PIN_COUNT_LOW` o `CKF_USER_PIN_FINAL_TRY`. Con el DNIe v2 el contador se consulta antes de pedir el PIN con un VERIFY sin datos, que no consume intentos (SPK-01 §9, punto 1); el diálogo muestra los intentos que quedan, como advertencia si son 2 o menos, y con el PIN bloqueado (`6983`) se explica el bloqueo sin pedirlo ([#114](https://github.com/noggalito/berigna/issues/114)).
   3. Si el PIN es incorrecto, se informa sin revelar detalles internos y se indican los intentos restantes si se conocen (`63Cx`). Si está bloqueado (`CKR_PIN_LOCKED` en PKCS#11; `6983` en el DNIe v2), se explica cómo desbloquearlo ante RENIEC.
   4. El PIN no persiste en memoria más allá de la sesión de firma (ver 05-seguridad).
 
