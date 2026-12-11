@@ -13,6 +13,7 @@ import asyncio
 import dataclasses
 import datetime as dt
 import enum
+import hashlib
 import logging
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
@@ -22,6 +23,11 @@ from asn1crypto import cms
 from asn1crypto import x509 as asn1_x509
 from cryptography import x509
 from pyhanko.sign.ades.report import AdESFailure, AdESIndeterminate, AdESPassed
+from pyhanko.sign.general import (
+    MultivaluedAttributeError,
+    NonexistentAttributeError,
+    find_unique_cms_attribute,
+)
 from pyhanko.sign.validation import ades
 from pyhanko.sign.validation.errors import SignatureValidationError
 from pyhanko.sign.validation.policy_decl import (
@@ -244,6 +250,36 @@ def validate_timestamp(
     return asyncio.run(
         ades.ades_timestamp_validation(tst, spec, expected_tst_imprint=imprint, timing_info=timing)
     )
+
+
+def signature_tst(signer_info: cms.SignerInfo) -> cms.SignedData | None:
+    """The ``SignedData`` of the one ``signature-time-stamp`` of ``signer_info``, if any.
+
+    What pyHanko's extract_tst_data did (an internal API, also behind
+    ``EmbeddedPdfSignature.attached_timestamp_data``); pyHanko 0.38 has neither (R-DES-08).
+    """
+    try:
+        token = find_unique_cms_attribute(  # type: ignore[no-untyped-call]
+            signer_info["unsigned_attrs"], "signature_time_stamp_token"
+        )
+    except (NonexistentAttributeError, MultivaluedAttributeError):
+        return None
+    signed_data: cms.SignedData = token["content"]
+    return signed_data
+
+
+def signature_tst_digest(signer_info: cms.SignerInfo) -> bytes | None:
+    """The digest of the signature value with the algorithm of its time-stamp's imprint.
+
+    What pyHanko's compute_signature_tst_digest did (an internal API); pyHanko 0.38 removed
+    it (R-DES-08). ``None`` when the signature has no time-stamp.
+    """
+    tst = signature_tst(signer_info)
+    if tst is None:
+        return None
+    imprint = tst["encap_content_info"]["content"].parsed["message_imprint"]
+    algorithm: str = imprint["hash_algorithm"]["algorithm"].native
+    return hashlib.new(algorithm, signer_info["signature"].native).digest()
 
 
 def diagnose_chain(

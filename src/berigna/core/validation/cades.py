@@ -73,6 +73,8 @@ from berigna.core.validation.spec import (
     indication,
     log_malformed,
     offline_on_format_failure,
+    signature_tst,
+    signature_tst_digest,
     timestamp_report,
     validate_timestamp,
     validation_spec,
@@ -284,8 +286,8 @@ def _signature_timestamp_report(
     signer_info: cms.SignerInfo, spec: SignatureValidationSpec, context: Context
 ) -> TimestampReport:
     """§5.4 for the ``signature-time-stamp`` attribute of one signature."""
-    tst = generic_cms.extract_tst_data(signer_info, signed=False)
-    imprint: bytes | None = generic_cms.compute_signature_tst_digest(signer_info)
+    tst = signature_tst(signer_info)
+    imprint: bytes | None = signature_tst_digest(signer_info)
     if tst is None or imprint is None:
         raise ValueError("the signature has no readable time-stamp")
     return timestamp_report(validate_timestamp(tst, imprint, spec, context.timing))
@@ -323,7 +325,7 @@ def _verify_signer_info(
             if packaging is CadesPackaging.ENVELOPING
             else hashlib.new(digest_algorithm, content).digest()
         )
-        tst = generic_cms.extract_tst_data(signer_info, signed=False)
+        tst = signature_tst(signer_info)
         ts_report: TimestampReport | None = None
         if tst is None:
             result: ades.AdESBasicValidationResult[Any] = asyncio.run(

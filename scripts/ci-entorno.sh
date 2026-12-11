@@ -31,6 +31,9 @@ if [ "$PYHANKO" = reciente ]; then
   # with its dependencies: the latest pyHanko needs newer cryptography and certvalidator
   # than Debian 13 has (SPK-05); they go into the virtual environment, over Debian's
   .venv/bin/pip install --no-cache-dir --upgrade pyHanko
+  # Debian 13's signxml 4.0.5 names binary curves that recent cryptography removed, and
+  # fails on import; the last signxml 4 no longer does
+  .venv/bin/pip install --no-cache-dir --upgrade 'signxml~=4.0'
 else
   .venv/bin/pip install --no-cache-dir --no-deps 'pyHanko==0.25.1'
 fi

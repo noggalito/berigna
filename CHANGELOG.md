@@ -12,6 +12,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - Lista de TSA probadas en el README y en la ayuda (Autoridad de sellado de tiempo), con la de GIRASOL (FirmEasy), mencionada con su autorización.
 - La ayuda «Seguridad y privacidad» avisa que la TSA y el servicio de revocación ven la dirección IP del equipo y pueden registrarla; GIRASOL, por ejemplo, conserva la IP y el *hash* de cada solicitud durante 10 años.
 
+### Cambiado
+
+- Práctica de desarrollo: berigna ya no usa cuatro funciones internas de pyHanko y pyhanko-certvalidator que la última pyHanko quitó; hace lo mismo con su propio código, que sirve con la 0.25.1 y con la última. La prueba semanal con la última pyHanko (R-DES-08) vuelve a ejecutar toda la suite en lugar de cortarse al importar, e instala la última signxml 4, porque la 4.0.5 de Debian 13 no se importa con la cryptography reciente.
+
 ### Corregido
 
 - Algunos PDF dañados daban un error inesperado (ERR-000) al abrirlos o verificarlos, en lugar de decir que el PDF no se puede leer; uno dejaba la verificación leyendo en un bucle sin fin. Una TSL con la firma dañada tampoco se rechazaba con su error propio. Los encontró el *fuzzing* con atheris, que ahora forma parte de las pruebas (AM-14, AM-15).

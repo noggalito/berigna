@@ -62,7 +62,7 @@ from pyhanko_certvalidator.fetchers.requests_fetchers.cert_fetch_client import (
     RequestsCertificateFetcher,
 )
 from pyhanko_certvalidator.fetchers.requests_fetchers.ocsp_client import RequestsOCSPFetcher
-from pyhanko_certvalidator.util import get_relevant_crl_dps, issuer_serial
+from pyhanko_certvalidator.util import issuer_serial
 
 RETRY_PAUSE = 0.5  # seconds
 HEDGE_DELAY = 2.0  # seconds before trying the next CRL mirror
@@ -180,11 +180,12 @@ class CaOnlyCrlFetcher(CRLFetcher):
         key = issuer_serial(cert)
         if key in self._by_cert:
             return self._by_cert[key]
-        urls = [
-            point.url
-            for point in get_relevant_crl_dps(cert, use_deltas=bool(use_deltas))
-            if point.url.startswith("http")
-        ]
+        # What pyhanko-certvalidator's get_relevant_crl_dps did for a certificate; 0.33
+        # removed it (R-DES-08).
+        points = list(cert.crl_distribution_points)
+        if use_deltas:
+            points += cert.delta_crl_distribution_points
+        urls = [point.url for point in points if point.url.startswith("http")]
         if not urls:
             raise CRLFetchError("the certificate has no HTTP CRL distribution point")
         try:
