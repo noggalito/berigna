@@ -24,6 +24,10 @@ UNREADABLE_DATA: tuple[type[Exception], ...] = (
     AttributeError,
     IndexError,
     x509.InvalidVersion,
+    # Neither are these: a certificate with an extension twice (found by fuzzing the card's
+    # answers on 2026-12-10, AM-19), or with a name of a type cryptography does not know.
+    x509.DuplicateExtension,
+    x509.UnsupportedGeneralNameType,
 )
 
 

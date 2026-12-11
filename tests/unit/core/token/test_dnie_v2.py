@@ -236,6 +236,8 @@ def _scripted(card: DnieV2Simulator, ins: int, answer: tuple[bytes, int]) -> _Sc
         ((b"\x53\x04\x30\x82\x10\x00", 0x6282), "ended early"),
         ((b"\x53\x85", 0x9000), "unsupported BER"),
         ((b"\x53", 0x9000), "truncated BER"),
+        # 16 MiB declared: past 64 KiB the offset of READ BINARY would overflow (fuzzing)
+        ((b"\x53\x81\xe4\x30\x83\xff\xff\xff" + b"A" * 223, 0x9000), "larger than 64 KiB"),
     ],
 )
 def test_malformed_certificate_reads_are_rejected(

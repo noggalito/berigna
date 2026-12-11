@@ -3,7 +3,7 @@
 # SPDX-FileCopyrightText: 2026 noggalito
 # Fuzzing with atheris of what berigna reads from files (AM-14, AM-15 of BRG-SEG-001):
 #
-#   scripts/fuzzing.sh <documentos|pdf|cades|xades|tsl> [segundos]   (600 by default)
+#   scripts/fuzzing.sh <documentos|pdf|cades|xades|tsl|tarjeta> [segundos]   (600 by default)
 #   scripts/fuzzing.sh horas                                         (time accumulated)
 #
 # atheris is not packaged in Debian: it is installed apart, in build/fuzz/lib, for the
@@ -24,7 +24,7 @@ if [ "${1:-}" = horas ]; then
     exit 0
 fi
 
-objetivo=${1:?"uso: $0 <documentos|pdf|cades|xades|tsl> [segundos] | horas"}
+objetivo=${1:?"uso: $0 <documentos|pdf|cades|xades|tsl|tarjeta> [segundos] | horas"}
 segundos=${2:-600}
 if [ ! -d build/fuzz/lib/atheris ]; then
     uv pip install --quiet --python "$PY" --target build/fuzz/lib "atheris==$ATHERIS"

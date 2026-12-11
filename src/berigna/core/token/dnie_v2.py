@@ -28,6 +28,7 @@ from typing import Final, Self
 from cryptography import x509
 
 from berigna.core.errors import (
+    UNREADABLE_DATA,
     CardCommunicationError,
     CardTransientError,
     CertificateUsageError,
@@ -56,6 +57,8 @@ SW_SECURITY_NOT_SATISFIED: Final = 0x6982
 SW_PIN_BLOCKED: Final = 0x6983
 
 PIN_REFERENCE_SIGNATURE: Final = 0x81
+# The two-byte offset of READ BINARY reaches 64 KiB; the DNIe certificates take ~1.5 KiB.
+MAX_CERTIFICATE: Final = 0xFFFF
 READ_CHUNK: Final = 0xE4  # the applet returns at most 228 data bytes per READ BINARY
 
 # MSE:SET for digital signature with key 0x81, padding done by the card (SPK-01 §8.4).
@@ -228,6 +231,8 @@ class DnieV2Token:
                     raise CardCommunicationError("certificate file does not hold DER")
                 body_length, header_end = _ber_length(bytes(content), 1)
                 total = header_end + body_length
+                if total > MAX_CERTIFICATE:  # READ BINARY addresses 64 KiB (AM-19)
+                    raise CardCommunicationError("certificate file larger than 64 KiB")
             if sw == SW_END_OF_FILE or length == 0:
                 break
             if length != READ_CHUNK and (total is None or len(content) < total):
@@ -240,11 +245,16 @@ class DnieV2Token:
         return der
 
     def signing_certificate(self) -> x509.Certificate:
-        cert = x509.load_der_x509_certificate(self.read_certificate(CertificateSlot.SIGNATURE))
+        der = self.read_certificate(CertificateSlot.SIGNATURE)
         try:
+            cert = x509.load_der_x509_certificate(der)
             key_usage = cert.extensions.get_extension_for_class(x509.KeyUsage).value
         except x509.ExtensionNotFound as exc:
             raise CertificateUsageError("signing certificate without keyUsage") from exc
+        # cryptography parses lazily: a damaged certificate on the card fails here or on its
+        # extensions (found by fuzzing, AM-19)
+        except UNREADABLE_DATA as exc:
+            raise CardCommunicationError(f"unreadable certificate on the card: {exc}") from exc
         if not key_usage.content_commitment:
             raise CertificateUsageError("signing certificate lacks nonRepudiation")
         return cert

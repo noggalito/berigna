@@ -3,7 +3,7 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-CAL-001 |
-| Versión | 0.6.4 |
+| Versión | 0.6.5 |
 | Estado | Borrador |
 | Fecha | 2026-12-10 |
 | Responsable | noggalito |
@@ -128,7 +128,7 @@ Cada celda se ejecuta en tres entornos: (a) SoftHSM en CI, (b) validación con D
 
 ## 7. Pruebas de seguridad
 
-- *Fuzzing* con atheris de lo que berigna lee de archivos ajenos, con un mínimo de 24 h acumuladas antes de cada versión mayor. Los objetivos están en `tests/fuzz/targets.py`: `documentos` (lo que hace abrir un archivo), `pdf`, `cades` y `xades` (la verificación, sin red) y `tsl` (el lector de la lista de confianza). Cada uno solo puede terminar bien o con un error de berigna; cualquier otra excepción, o un bucle, es un hallazgo. Se ejecutan con `scripts/fuzzing.sh <objetivo> [segundos]`, que instala atheris aparte en `build/fuzz/lib` (no está en Debian) y anota cada ejecución en `build/fuzz/registro.tsv`; `scripts/fuzzing.sh horas` suma el tiempo. Cada hallazgo, una vez corregido, se guarda en `tests/data/fuzz/<objetivo>/` y la CI lo reproduce en cada ejecución, junto con las semillas (`tests/unit/test_fuzz_targets.py`). Falta el objetivo de las respuestas de la tarjeta en el driver APDU.
+- *Fuzzing* con atheris de lo que berigna lee de archivos ajenos, con un mínimo de 24 h acumuladas antes de cada versión mayor. Los objetivos están en `tests/fuzz/targets.py`: `documentos` (lo que hace abrir un archivo), `pdf`, `cades` y `xades` (la verificación, sin red), `tsl` (el lector de la lista de confianza) y `tarjeta` (el driver APDU ante una tarjeta que responde cualquier cosa; además, comprueba que el driver nunca envía un comando fuera de su lista blanca ni repite el VERIFY del PIN). Cada uno solo puede terminar bien o con un error de berigna; cualquier otra excepción, o un bucle, es un hallazgo. Se ejecutan con `scripts/fuzzing.sh <objetivo> [segundos]`, que instala atheris aparte en `build/fuzz/lib` (no está en Debian) y anota cada ejecución en `build/fuzz/registro.tsv`; `scripts/fuzzing.sh horas` suma el tiempo. Cada hallazgo, una vez corregido, se guarda en `tests/data/fuzz/<objetivo>/` y la CI lo reproduce en cada ejecución, junto con las semillas (`tests/unit/test_fuzz_targets.py`).
 - Análisis estático con bandit y ruff (reglas de seguridad).
 - `pip-audit` y revisión de los avisos de seguridad de Debian para las dependencias de sistema.
 - Captura de tráfico (RNF-SEG-03 y RNF-SEG-07).
