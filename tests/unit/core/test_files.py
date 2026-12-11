@@ -166,3 +166,68 @@ def test_private_files_are_for_their_owner_only(tmp_path: Path) -> None:
     os.chmod(path, 0o664)
     write_atomically(path, b"imagen", replace=True, private=True)
     assert _mode(path) == 0o600
+
+
+def _synced_directories(monkeypatch: pytest.MonkeyPatch) -> list[str]:
+    """Record the folders fsync is called on (#118)."""
+    synced: list[str] = []
+    real_fsync = os.fsync
+
+    def fsync(fd: int) -> None:
+        if stat.S_ISDIR(os.fstat(fd).st_mode):
+            synced.append(os.readlink(f"/proc/self/fd/{fd}"))
+        real_fsync(fd)
+
+    monkeypatch.setattr(os, "fsync", fsync)
+    return synced
+
+
+@pytest.mark.parametrize("hardlinks", [True, False])
+def test_the_folder_is_synced_after_publishing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, hardlinks: bool
+) -> None:
+    """Without it, a power cut can lose the name of a file whose data are written (#118)."""
+    if not hardlinks:
+        monkeypatch.setattr(os, "link", _no_hardlinks)
+        monkeypatch.setattr(files, "_rename_noreplace", _fake_rename)
+    synced = _synced_directories(monkeypatch)
+    write_atomically(tmp_path / "firmado.pdf", b"datos")
+    assert synced == [str(tmp_path)]
+
+
+def test_the_folder_is_synced_after_replacing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    path = tmp_path / "informe.pdf"
+    path.write_bytes(b"antes")
+    synced = _synced_directories(monkeypatch)
+    write_atomically(path, b"despues", replace=True)
+    assert synced == [str(tmp_path)]
+
+
+def test_a_folder_that_cannot_be_synced_does_not_fail_the_write(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    real_fsync = os.fsync
+
+    def fsync(fd: int) -> None:
+        if stat.S_ISDIR(os.fstat(fd).st_mode):
+            raise OSError(errno.EINVAL, "Invalid argument")
+        real_fsync(fd)
+
+    monkeypatch.setattr(os, "fsync", fsync)
+    write_atomically(tmp_path / "firmado.pdf", b"datos")
+    assert (tmp_path / "firmado.pdf").read_bytes() == b"datos"
+
+
+def test_a_failing_folder_sync_is_reported(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    real_fsync = os.fsync
+
+    def fsync(fd: int) -> None:
+        if stat.S_ISDIR(os.fstat(fd).st_mode):
+            raise OSError(errno.EIO, "Input/output error")
+        real_fsync(fd)
+
+    monkeypatch.setattr(os, "fsync", fsync)
+    with pytest.raises(OSError, match="Input/output"):
+        write_atomically(tmp_path / "firmado.pdf", b"datos")

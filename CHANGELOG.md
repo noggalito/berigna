@@ -16,6 +16,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - Algunos PDF dañados daban un error inesperado (ERR-000) al abrirlos o verificarlos, en lugar de decir que el PDF no se puede leer; uno dejaba la verificación leyendo en un bucle sin fin. Una TSL con la firma dañada tampoco se rechazaba con su error propio. Los encontró el *fuzzing* con atheris, que ahora forma parte de las pruebas (AM-14, AM-15).
 - Una tarjeta con el certificado dañado, o que declara uno de más de 64 KiB, daba un error inesperado (ERR-000) en lugar de ERR-103 (AM-19).
 - Una firma CAdES o PDF con un certificado cuya clave usa un algoritmo que asn1crypto no conoce daba un error inesperado (ERR-000) en lugar de un resultado de verificación (AM-14).
+- Después de escribir un archivo firmado, un informe o el historial, berigna sincroniza también la carpeta: antes, un corte de luz justo después de firmar podía dejar el archivo escrito pero sin su nombre en la carpeta ([#118](https://github.com/noggalito/berigna/issues/118), RNF-FIA-01).
 
 ### Seguridad
 
