@@ -8,6 +8,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 - Antes de firmar un PDF, berigna avisa si tiene JavaScript, acciones que se ejecutan al abrirlo, capas que un visor puede ocultar, archivos adjuntos o un formulario XFA: contenido que otros programas pueden mostrar distinto de la vista previa (AM-03). Es un aviso, no un bloqueo: la firma cubre el archivo entero.
 
+### Seguridad
+
+- El usuario y la contraseña de la TSA solo se envían por HTTPS (AM-20). Con una dirección `http://` viajarían sin cifrar: Preferencias no los guarda, y si ya estaban guardados, berigna no los envía y lo dice antes de pedir el PIN (ERR-318).
+- Las CRL, las respuestas OCSP y los certificados que berigna descarga para comprobar la revocación se leen hasta un tamaño máximo (AM-22). Antes, una respuesta enorme servida por HTTP sin cifrar podía agotar la memoria.
+
 ## [0.4.0] - 2026-12-10
 
 ### Añadido

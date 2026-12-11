@@ -10,6 +10,7 @@ before the PIN is requested, so an unreachable TSA does not cost the user a PIN 
 import asyncio
 import hashlib
 import threading
+import urllib.parse
 from dataclasses import dataclass, field
 
 import requests
@@ -25,6 +26,7 @@ from berigna.core.errors import (
     UNREADABLE_DATA,
     TsaAuthenticationError,
     TsaError,
+    TsaInsecureCredentialsError,
     TsaQuotaExhaustedError,
 )
 
@@ -95,6 +97,10 @@ class _HttpTimeStamper(HTTPTimeStamper):
     """
 
     async def async_request_tsa_response(self, req: tsp.TimeStampReq) -> tsp.TimeStampResp:
+        if self.auth is not None and not sends_credentials_safely(self.url):  # AM-20
+            raise TsaInsecureCredentialsError(
+                "the TSA has credentials but no https:// address: they are not sent in clear"
+            )
         try:
             response = requests.post(
                 self.url,
@@ -144,6 +150,15 @@ def http_timestamper(settings: TsaSettings) -> TimeStamper:
     )
 
 
+def sends_credentials_safely(url: str) -> bool:
+    """Whether a user name and password may go to ``url`` (AM-20): over HTTPS, or to this
+    very computer, where they never reach the network."""
+    parts = urllib.parse.urlsplit(url)
+    return parts.scheme == "https" or (
+        parts.scheme == "http" and parts.hostname in ("localhost", "127.0.0.1", "::1")
+    )
+
+
 PROBE_DIGEST = "sha256"  # the digest of the test token: pyHanko keeps it by algorithm
 
 
@@ -173,7 +188,7 @@ def probe(
     worker.join(deadline)
     if not outcome:
         raise TsaError(f"the TSA did not answer within {deadline:g} s")
-    if isinstance(outcome[0], TsaError):  # already says what went wrong (ERR-316, ERR-317)
+    if isinstance(outcome[0], TsaError):  # already says what went wrong (ERR-316 to ERR-318)
         raise outcome[0]
     if outcome[0] is not None:
         raise TsaError(f"the TSA did not issue a time-stamp: {outcome[0]}") from outcome[0]

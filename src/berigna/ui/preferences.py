@@ -26,6 +26,7 @@ from berigna.core.appearance import (  # noqa: E402
 )
 from berigna.core.errors import AppearanceError, BerignaError  # noqa: E402
 from berigna.core.net.proxy import ProxyMode, valid_proxy_url  # noqa: E402
+from berigna.core.net.tsa import sends_credentials_safely  # noqa: E402
 from berigna.core.report.explanations import explain_error  # noqa: E402
 from berigna.core.trust.cache import TslRefresh  # noqa: E402
 from berigna.core.validation.tsa import probe_trusted  # noqa: E402
@@ -432,6 +433,9 @@ class PreferencesDialog(Adw.PreferencesDialog):
         password = self.tsa_password.get_text()
         if not url:
             self.toast(_("Enter the address of the timestamping authority first."))
+            return
+        if not sends_credentials_safely(url):  # they would travel in clear (AM-20)
+            self.toast(explain_error("ERR-318", catalogue()) or "")
             return
         if not username or not password:
             self.toast(_("Enter the user name and the password."))

@@ -246,6 +246,11 @@ ERRORS: dict[str, str] = {
         "The time-stamps you bought from the time-stamping authority are used up. Buy more "
         "from your provider, or sign without a time-stamp (B-B)."
     ),
+    "ERR-318": N_(
+        "The time-stamping authority has a user name and password, but its address does not "
+        "start with https://, so they would travel unencrypted and berigna does not send them. "
+        "Use the https:// address of your TSA in Preferences → Network."
+    ),
     "ERR-308": N_(
         "The visible signature cannot be drawn: the box is too small, the page is rotated or "
         "the image cannot be read. Make the box larger, use another page or choose another "

@@ -3,7 +3,7 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-SEG-001 |
-| Versión | 0.4.1 |
+| Versión | 0.4.2 |
 | Estado | Borrador |
 | Fecha | 2026-12-10 |
 | Responsable | noggalito |
@@ -78,9 +78,9 @@ La distribución tiene su propio límite: el paquete se arma y se firma en la es
 | AM-17 | Tampering | Cadena de suministro: dependencia o paquete comprometido | Alto | Baja | CS-16: versiones fijadas, compilación reproducible, repositorio firmado, revisión de cambios en las dependencias (RNF-SEG-06, RNF-SEG-08) | Medio |
 | AM-18 | Spoofing | Una versión modificada de berigna se presenta como la acreditada | Medio | Media | CS-17: firma de los paquetes, publicación de las sumas, e indicación en "Acerca de" de si el build es oficial. Hecho: repositorio APT firmado (DP-24), SHA-256 publicados en el sitio. **Pendiente:** la indicación en «Acerca de» | Medio |
 | AM-19 | Tampering / DoS | El driver APDU propio envía un comando no previsto a la tarjeta (por un error o una manipulación) y bloquea el PIN o altera el estado del *applet* | Alto | Baja | CS-18: lista blanca de instrucciones (SELECT, READ BINARY, VERIFY, MSE:SET, PSO:CDS) aplicada en el código; uso exclusivo de la tarjeta por transacción; pruebas con simulador (ADR-0012) | Bajo |
-| AM-20 | Information disclosure | Las credenciales de la TSA viajan legibles: con una URL `http://` van en claro (autenticación básica), y un proxy HTTP las ve | Alto | Media | CS-19: se guardan en el llavero, nunca en GSettings, asociadas a la URL de la TSA, así que no se envían a otra; `requests` las quita al seguir una redirección a otro servidor. **Pendiente:** berigna acepta credenciales para una URL `http://`; debería rechazarlas o advertirlo al guardarlas | Medio |
+| AM-20 | Information disclosure | Las credenciales de la TSA viajan legibles: con una URL `http://` van en claro (autenticación básica), y un proxy HTTP las ve | Alto | Media | CS-19: se guardan en el llavero, nunca en GSettings, asociadas a la URL de la TSA, así que no se envían a otra; `requests` las quita al seguir una redirección a otro servidor. Hecho (2026-12-10): solo se envían por HTTPS o a la propia máquina; con `http://` no se guardan y, si ya estaban guardadas, no se envían (ERR-318 antes del PIN, `core.net.tsa.sends_credentials_safely`) | Bajo |
 | AM-21 | Tampering | Una TSL falsa, vencida o vieja (*rollback*) cambia las CA de confianza | Alto | Baja | CS-20: solo por HTTPS; firma verificada contra la raíz fijada en el paquete y comprobación de la CRL del firmante; `NextUpdate` vigente; número de secuencia no menor que el ya aceptado; tamaño máximo; parser XML sin entidades (`core.trust.tsl`, ADR-0022) | Bajo |
-| AM-22 | Denial of service | Una CRL, una respuesta OCSP o un certificado AIA enorme, servido por HTTP sin cifrar, agota la memoria | Medio | Baja | CS-21: tiempos de espera de conexión y de lectura en cada descarga; tope de 1 MiB para la CRL de una TSA. **Pendiente:** tope para las demás CRL (las de RENIEC pesan varios MB) y para OCSP y AIA, que hoy se leen enteras | Medio |
+| AM-22 | Denial of service | Una CRL, una respuesta OCSP o un certificado AIA enorme, servido por HTTP sin cifrar, agota la memoria | Medio | Baja | CS-21: tiempos de espera de conexión y de lectura en cada descarga. Hecho (2026-12-10): cada respuesta se lee por partes hasta un tope (CRL de una TSA, 1 MiB; CRL de una CA, 10 MiB, cuando las de RENIEC pesan menos de 1 KB; OCSP y certificados AIA, 1 MiB) y se rechaza si lo pasa (`core.net.fetchers`) | Bajo |
 | AM-23 | Denial of service | Se gasta la bolsa de sellos pagada: lotes grandes en B-LTA (al menos dos sellos por archivo), firmas repetidas o credenciales filtradas (AM-20) | Bajo | Media | CS-22: el diálogo del PIN muestra el número de archivos (RF-040); sin reintentos automáticos del sello; con la bolsa agotada (HTTP 402), ERR-317 antes del PIN | Bajo |
 | AM-24 | Tampering | Un paquete firmado con la clave del repositorio robada se instala como oficial | Alto | Baja | CS-23: maestra Ed25519 fuera de línea en dos USB cifradas; en la estación solo la subclave de firma; publicación sin credenciales en la CI; vigilancia semanal del repositorio publicado; rotación antes del 2028-08-08 (BRG-MAN-001) | Bajo |
 
@@ -90,9 +90,9 @@ Pendientes que deja la revisión de la Fase 6 (2026-12-10), por orden de riesgo:
 
 1. AM-03: ~~avisar antes de firmar un PDF con contenido activo~~ hecho el 2026-12-10 en la firma de un documento; falta en la firma por lotes.
 2. AM-14 y AM-15: *fuzzing* con atheris de la lectura de documentos (`core.documents`), de la verificación PDF, CMS y XML, del lector de la TSL y de las respuestas de la tarjeta en el driver APDU, con 24 h acumuladas antes de la v1.0 (BRG-CAL-001 §7). La previsualización de Poppler se cubre con los avisos de seguridad de Debian, no con *fuzzing* propio.
-3. AM-20: rechazar o advertir las credenciales de la TSA con una URL `http://`.
-4. AM-22: tope de tamaño para todas las descargas de datos de validación.
-5. AM-14: fusionar el límite de 1 GiB (PR #94).
+3. AM-20: ~~rechazar las credenciales de la TSA con una URL `http://`~~ hecho el 2026-12-10 (ERR-318).
+4. AM-22: ~~tope de tamaño para todas las descargas de datos de validación~~ hecho el 2026-12-10.
+5. AM-14: ~~fusionar el límite de 1 GiB~~ hecho el 2026-12-10 (PR #117, que reemplazó a #94).
 6. AM-13: los intentos restantes del PIN antes de pedirlo (#114).
 7. AM-18: indicar en «Acerca de» si el *build* es oficial.
 

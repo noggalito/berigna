@@ -9,6 +9,10 @@ Two rules apply everywhere berigna goes online for OCSP or CRLs:
   The exception is a time-stamping unit (extended key usage ``timeStamping``): some
   accredited TSAs publish only a CRL for it, of a few hundred bytes, and without it B-LT
   cannot be reached (2026-12-10). Its CRL is capped at ``TSA_CRL_LIMIT``.
+- every answer is read up to a size limit (AM-22 of BRG-SEG-001): CRLs of a CA up to
+  ``CA_CRL_LIMIT`` (RENIEC's weigh under 1 KB), OCSP responses and certificates of the
+  authority information access up to ``RESPONSE_LIMIT``. Most of them travel over plain HTTP:
+  without the limit, whoever sits on the path could answer with gigabytes and exhaust memory.
 - a failed request is retried once after a short pause. RENIEC's services have failed the
   first request after a while without use and answered the next one in ~1 s (R-17).
 
@@ -54,19 +58,35 @@ from pyhanko_certvalidator.fetchers.api import (
     Fetchers,
     OCSPFetcher,
 )
-from pyhanko_certvalidator.fetchers.requests_fetchers import RequestsFetcherBackend
+from pyhanko_certvalidator.fetchers.requests_fetchers.cert_fetch_client import (
+    RequestsCertificateFetcher,
+)
+from pyhanko_certvalidator.fetchers.requests_fetchers.ocsp_client import RequestsOCSPFetcher
 from pyhanko_certvalidator.util import get_relevant_crl_dps, issuer_serial
 
 RETRY_PAUSE = 0.5  # seconds
 HEDGE_DELAY = 2.0  # seconds before trying the next CRL mirror
 TSA_CRL_LIMIT = 1024 * 1024  # bytes; the CRL of a time-stamping unit, never that of the DNIe
+CA_CRL_LIMIT = 10 * 1024 * 1024  # bytes; the CRL of a CA (an ARL): RENIEC's weigh under 1 KB
+RESPONSE_LIMIT = 1024 * 1024  # bytes; an OCSP response or a certificate (AIA)
 CONNECT_TIMEOUT = 20.0  # seconds; covers the SYN retransmission at 15 s
 
 Timeouts = tuple[float, float]  # (connect, read), as requests takes them
 
 
+def read_limited(response: requests.Response, limit: int) -> bytes:
+    """The body of a streamed ``response``, refused beyond ``limit`` bytes (AM-22)."""
+    received = bytearray()
+    for chunk in response.iter_content(64 * 1024):
+        received += chunk
+        if len(received) > limit:
+            response.close()
+            raise OSError(f"{response.url}: the answer exceeds {limit} bytes")
+    return bytes(received)
+
+
 def _download_crl(
-    url: str, timeouts: Timeouts, limit: int | None = None
+    url: str, timeouts: Timeouts, limit: int = CA_CRL_LIMIT
 ) -> asn1_crl.CertificateList:
     try:
         response = requests.get(
@@ -74,16 +94,7 @@ def _download_crl(
         )
         if response.status_code != 200:
             raise CRLFetchError(f"{url}: HTTP {response.status_code}")
-        if limit is None:
-            data = response.content
-        else:
-            received = bytearray()
-            for chunk in response.iter_content(64 * 1024):
-                received += chunk
-                if len(received) > limit:
-                    response.close()
-                    raise CRLFetchError(f"{url}: the CRL exceeds {limit} bytes")
-            data = bytes(received)
+        data = read_limited(response, limit)
         if pem.detect(data):
             _, _, data = pem.unarmor(data)
         return asn1_crl.CertificateList.load(data)
@@ -126,7 +137,7 @@ class CaOnlyCrlFetcher(CRLFetcher):
         timeouts: Timeouts,
         pause: float = RETRY_PAUSE,
         hedge: float = HEDGE_DELAY,
-        download: Callable[[str, Timeouts, int | None], asn1_crl.CertificateList] = _download_crl,
+        download: Callable[[str, Timeouts, int], asn1_crl.CertificateList] = _download_crl,
     ) -> None:
         self._timeouts = timeouts
         self._pause = pause
@@ -134,7 +145,7 @@ class CaOnlyCrlFetcher(CRLFetcher):
         self._download = download
         self._by_cert: dict[Any, list[asn1_crl.CertificateList]] = {}
 
-    async def _first(self, urls: list[str], limit: int | None = None) -> asn1_crl.CertificateList:
+    async def _first(self, urls: list[str], limit: int = CA_CRL_LIMIT) -> asn1_crl.CertificateList:
         """First CRL obtained; the next mirror starts after the hedge delay or a failure."""
         failures: list[CRLFetchError] = []
         pending: set[asyncio.Future[asn1_crl.CertificateList]] = set()
@@ -165,7 +176,7 @@ class CaOnlyCrlFetcher(CRLFetcher):
             cert.ca or _is_time_stamping_unit(cert)
         ):
             raise CRLFetchError("CRLs of end-entity certificates are never downloaded")
-        limit = None if cert.ca else TSA_CRL_LIMIT
+        limit = CA_CRL_LIMIT if cert.ca else TSA_CRL_LIMIT
         key = issuer_serial(cert)
         if key in self._by_cert:
             return self._by_cert[key]
@@ -231,22 +242,80 @@ class RetryingOcspFetcher(OCSPFetcher):
         return self._inner.fetched_responses_for_cert(cert)
 
 
+class _CappedRequests:
+    """The GET and POST of pyhanko-certvalidator's ``requests`` fetchers, with the body read
+    up to :data:`RESPONSE_LIMIT` (AM-22). Same headers, time-outs and errors as theirs."""
+
+    user_agent: str
+    per_request_timeout: Any
+
+    def _request(self, method: str, url: str, headers: dict[str, str], data: Any) -> Any:
+        def task() -> requests.Response:
+            response = requests.request(
+                method,
+                url,
+                headers=headers,
+                data=data,
+                timeout=self.per_request_timeout,
+                stream=True,
+            )
+            if response.status_code != 200:
+                response.close()
+                raise requests.RequestException(f"status code {response.status_code}")
+            try:
+                body = read_limited(response, RESPONSE_LIMIT)
+            except OSError as exc:
+                raise requests.RequestException(str(exc)) from exc
+            response._content = body  # what .content returns from now on
+            return response
+
+        return asyncio.to_thread(task)
+
+    def _get(self, url: str, *, acceptable_content_types: Iterable[str]) -> Any:
+        headers = {"Accept": ",".join(acceptable_content_types), "User-Agent": self.user_agent}
+        return self._request("GET", url, headers, None)
+
+    def _post(
+        self,
+        url: str,
+        data: bytes,
+        *,
+        content_type: str,
+        acceptable_content_types: Iterable[str],
+    ) -> Any:
+        headers = {
+            "Accept": ",".join(acceptable_content_types),
+            "User-Agent": self.user_agent,
+            "Content-Type": content_type,
+        }
+        return self._request("POST", url, headers, data)
+
+
+class CappedOcspFetcher(_CappedRequests, RequestsOCSPFetcher):
+    """pyhanko-certvalidator's OCSP client, with the response capped (AM-22)."""
+
+
+class CappedCertificateFetcher(_CappedRequests, RequestsCertificateFetcher):
+    """pyhanko-certvalidator's AIA client, with each certificate capped (AM-22)."""
+
+
 class RevocationFetcherBackend(FetcherBackend):
-    """HTTP fetchers (``requests``) with the two rules of this module."""
+    """HTTP fetchers (``requests``) with the rules of this module."""
 
     def __init__(self, timeout: float) -> None:
         self._timeouts: Timeouts = (max(CONNECT_TIMEOUT, timeout), timeout)
-        # pyHanko hands per_request_timeout to requests, which accepts (connect, read).
-        self._inner = RequestsFetcherBackend(per_request_timeout=self._timeouts)  # type: ignore[no-untyped-call]
 
     def get_fetchers(self) -> Fetchers:
-        fetchers = self._inner.get_fetchers()
+        # pyHanko hands per_request_timeout to requests, which accepts (connect, read).
+        ocsp = CappedOcspFetcher(per_request_timeout=self._timeouts)  # type: ignore[no-untyped-call]
         return Fetchers(
             # the pause read here, not when the module loads: the tests of damaged answers
             # set it to 0 (tests/support/net.py)
-            ocsp_fetcher=RetryingOcspFetcher(fetchers.ocsp_fetcher, pause=RETRY_PAUSE),
+            ocsp_fetcher=RetryingOcspFetcher(ocsp, pause=RETRY_PAUSE),
             crl_fetcher=CaOnlyCrlFetcher(self._timeouts, pause=RETRY_PAUSE),
-            cert_fetcher=fetchers.cert_fetcher,
+            cert_fetcher=CappedCertificateFetcher(  # type: ignore[no-untyped-call]
+                per_request_timeout=self._timeouts
+            ),
         )
 
 

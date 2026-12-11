@@ -27,6 +27,8 @@ from berigna.core.net import fetchers
 from berigna.core.net.fetchers import (
     CONNECT_TIMEOUT,
     CaOnlyCrlFetcher,
+    CappedCertificateFetcher,
+    CappedOcspFetcher,
     RetryingOcspFetcher,
     RevocationFetcherBackend,
     revocation_fetchers,
@@ -77,10 +79,10 @@ class Mirrors:
         self.behaviour = behaviour
         self.crl = crl
         self.calls: list[str] = []
-        self.limits: list[int | None] = []
+        self.limits: list[int] = []
 
     def __call__(
-        self, url: str, timeouts: tuple[float, float], limit: int | None
+        self, url: str, timeouts: tuple[float, float], limit: int
     ) -> asn1_crl.CertificateList:
         self.calls.append(url)
         self.limits.append(limit)
@@ -123,7 +125,7 @@ def test_crl_is_fetched_once_and_cached(crl: asn1_crl.CertificateList) -> None:
     assert asyncio.run(fetcher.fetch(ca)) == [crl]
     assert asyncio.run(fetcher.fetch(ca)) == [crl]
     assert mirrors.calls == ["http://crl.example/ca.crl"]
-    assert mirrors.limits == [None]  # the CRL of a CA has no cap
+    assert mirrors.limits == [fetchers.CA_CRL_LIMIT]  # the CRL of a CA is capped too (AM-22)
     assert list(fetcher.fetched_crls()) == [crl]
     assert list(fetcher.fetched_crls_for_cert(ca)) == [crl]
 
@@ -163,9 +165,7 @@ def test_all_mirrors_failing_is_retried_once(
     url = "http://crl.example/ca.crl"
     rounds = iter([False, second_round_works])
 
-    def download(
-        u: str, timeouts: tuple[float, float], limit: int | None
-    ) -> asn1_crl.CertificateList:
+    def download(u: str, timeouts: tuple[float, float], limit: int) -> asn1_crl.CertificateList:
         if not next(rounds):
             raise CRLFetchError("timed out")
         return crl
@@ -208,6 +208,10 @@ def serving(status: int, body: bytes) -> Iterator[str]:
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
+
+        def do_POST(self) -> None:  # the OCSP request (AM-22)
+            self.rfile.read(int(self.headers.get("Content-Length", "0")))
+            self.do_GET()
 
         def log_message(self, format: str, *args: Any) -> None:
             pass
@@ -321,3 +325,23 @@ def test_http_fetchers_apply_the_rules() -> None:
     assert fetchers_.cert_fetcher is not None
     assert RevocationFetcherBackend(3.0)._timeouts == (CONNECT_TIMEOUT, 3.0)
     assert RevocationFetcherBackend(30.0)._timeouts == (30.0, 30.0)
+
+
+@pytest.mark.parametrize("fetcher", [CappedOcspFetcher, CappedCertificateFetcher])
+def test_ocsp_and_aia_answers_are_capped(
+    fetcher: type[CappedOcspFetcher] | type[CappedCertificateFetcher],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """AM-22: an answer over plain HTTP is read up to RESPONSE_LIMIT, never whole."""
+    client = fetcher(per_request_timeout=TIMEOUTS)
+    body = b"x" * 1000
+    monkeypatch.setattr(fetchers, "RESPONSE_LIMIT", len(body))
+    with serving(200, body) as url:
+        assert asyncio.run(client._get(url, acceptable_content_types=["a/b"])).content == body
+        answer = client._post(url, b"q", content_type="a/c", acceptable_content_types=["a/b"])
+        assert asyncio.run(answer).content == body
+    monkeypatch.setattr(fetchers, "RESPONSE_LIMIT", len(body) - 1)
+    with serving(200, body) as url, pytest.raises(requests.RequestException, match="exceeds"):
+        asyncio.run(client._get(url, acceptable_content_types=["a/b"]))
+    with serving(404, b"no") as url, pytest.raises(requests.RequestException, match="404"):
+        asyncio.run(client._get(url, acceptable_content_types=["a/b"]))
