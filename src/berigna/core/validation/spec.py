@@ -14,6 +14,7 @@ import dataclasses
 import datetime as dt
 import enum
 import hashlib
+import inspect
 import logging
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
@@ -240,6 +241,25 @@ def timestamp_report(
     )
 
 
+# pyHanko up to 0.34 takes the imprint a time-stamp must cover as bytes; from 0.35, as a
+# function of the digest algorithm named in the time-stamp (R-DES-08, ADR-0023).
+_IMPRINT_AS_BYTES = inspect.signature(ades.ades_timestamp_validation).parameters[
+    "expected_tst_imprint"
+].annotation in (bytes, "bytes")
+
+
+def _expected_imprint(imprint: bytes) -> Any:
+    """``imprint`` in the form the installed pyHanko asks for.
+
+    berigna computes the imprint with the algorithm of the time-stamp itself, so the function
+    form returns it for any algorithm: one the time-stamp does not name never reaches it, and a
+    wrong imprint fails the comparison as it did with bytes.
+    """
+    if _IMPRINT_AS_BYTES:
+        return imprint
+    return lambda _algorithm: imprint
+
+
 def validate_timestamp(
     tst: cms.SignedData,
     imprint: bytes,
@@ -248,7 +268,9 @@ def validate_timestamp(
 ) -> "ades.AdESBasicValidationResult[Any]":
     """§5.4: one time-stamp token against the imprint it must cover."""
     return asyncio.run(
-        ades.ades_timestamp_validation(tst, spec, expected_tst_imprint=imprint, timing_info=timing)
+        ades.ades_timestamp_validation(
+            tst, spec, expected_tst_imprint=_expected_imprint(imprint), timing_info=timing
+        )
     )
 
 
