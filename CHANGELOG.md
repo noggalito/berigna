@@ -10,6 +10,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - El diálogo del PIN muestra cuántos intentos le quedan al DNIe antes de escribirlo, y lo dice como advertencia si quedan uno o dos ([#114](https://github.com/noggalito/berigna/issues/114), AM-13). La consulta no envía el PIN ni gasta un intento, como se comprobó con el DNIe real. Con el PIN ya bloqueado, berigna lo explica sin pedirlo.
 - «Acerca de berigna» dice si la copia es la compilación oficial de noggalito, una compilación no oficial o una versión de desarrollo (AM-18). Solo el proceso de publicación marca la compilación como oficial; para comprobarla, se compara el paquete con las sumas SHA-256 publicadas en el sitio.
 - Lista de TSA probadas en el README y en la ayuda (Autoridad de sellado de tiempo), con la de GIRASOL (FirmEasy), mencionada con su autorización.
+- La ayuda «Seguridad y privacidad» avisa que la TSA y el servicio de revocación ven la dirección IP del equipo y pueden registrarla; GIRASOL, por ejemplo, conserva la IP y el *hash* de cada solicitud durante 10 años.
 
 ### Corregido
 
