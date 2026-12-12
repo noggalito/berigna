@@ -46,9 +46,12 @@ from cryptography import x509
 from pyhanko.pdf_utils.misc import PdfError
 from pyhanko.pdf_utils.reader import PdfFileReader
 from pyhanko.sign.diff_analysis import ModificationLevel, SuspiciousModification
-from pyhanko.sign.validation import ades, generic_cms
-from pyhanko.sign.validation.errors import ValidationInfoReadingError
-from pyhanko.sign.validation.ltv import retrieve_adobe_revocation_info
+from pyhanko.sign.general import (
+    MultivaluedAttributeError,
+    NonexistentAttributeError,
+    find_unique_cms_attribute,
+)
+from pyhanko.sign.validation import ades
 from pyhanko.sign.validation.pdf_embedded import EmbeddedPdfSignature
 from pyhanko.sign.validation.policy_decl import (
     PdfSignatureValidationSpec,
@@ -71,6 +74,8 @@ from berigna.core.validation.spec import (
     indication,
     log_malformed,
     offline_on_format_failure,
+    signature_tst,
+    signature_tst_digest,
     timestamp_report,
 )
 from berigna.core.validation.spec import diagnose_chain as _diagnose_cms_chain
@@ -146,11 +151,15 @@ def _dss_contents(reader: PdfFileReader) -> tuple[list[Any], list[Any], list[Any
 
 
 def _adobe_revinfo(signed_data: cms.SignedData) -> tuple[list[Any], list[Any]]:
+    # What pyHanko's retrieve_adobe_revocation_info did (an internal API); pyHanko 0.38 has
+    # no pyhanko.sign.validation.ltv any more (R-DES-08).
     try:
-        ocsps, crls = retrieve_adobe_revocation_info(signed_data["signer_infos"][0])
-    except ValidationInfoReadingError:
+        revinfo = find_unique_cms_attribute(  # type: ignore[no-untyped-call]
+            signed_data["signer_infos"][0]["signed_attrs"], "adobe_revocation_info_archival"
+        )
+    except (NonexistentAttributeError, MultivaluedAttributeError):
         return [], []
-    return list(ocsps), list(crls)
+    return list(revinfo["ocsp"] or ()), list(revinfo["crl"] or ())
 
 
 def _modifications(integrity: dict[str, Any]) -> Modifications:
@@ -229,8 +238,8 @@ def _validate_signature(
     time-stamp."""
     timestamp: TimestampReport | None = None
     spec = _spec(context, dss, _adobe_revinfo(sig.signed_data))
-    tst = sig.attached_timestamp_data
-    tst_imprint = generic_cms.compute_signature_tst_digest(sig.signer_info)
+    tst = signature_tst(sig.signer_info)
+    tst_imprint = signature_tst_digest(sig.signer_info)
     if tst is None or tst_imprint is None:
         result: ades.AdESBasicValidationResult[Any] = asyncio.run(
             ades.ades_basic_validation(
@@ -273,7 +282,7 @@ def _verify_signature(
     try:
         result, timestamp, spec = _validate_signature(sig, digest, context, dss)
         indication, subindication = _indication(result.ades_subindic)
-        if subindication == GENERIC_CHAIN_FAILURE and sig.attached_timestamp_data is None:
+        if subindication == GENERIC_CHAIN_FAILURE and signature_tst(sig.signer_info) is None:
             # Basic process only: under the LTA process the cause may be in the past validation.
             subindication = _diagnose_chain(sig, spec, context)
         # pyHanko reads both lazily: a damaged certificate or /M fails here (review of the
