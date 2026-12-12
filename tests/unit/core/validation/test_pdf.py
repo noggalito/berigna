@@ -448,8 +448,10 @@ def test_hostile_cms_past_the_digest_is_a_format_failure(
         assert stamp.subindication == "FORMAT_FAILURE"
         return
     if stage == "_diagnose_chain":
-        data, moment = _signed_with_revinfo(pki)[0], NOW + dt.timedelta(days=400)  # expired
-        [report] = verify_pdf(data, pki.store, moment=moment, online=False).signatures
+        # No revocation data and no network: the generic chain failure that berigna diagnoses,
+        # in every pyHanko. An expired CA, the case used before, gives it only in 0.25: from
+        # 0.34 the stale CRL comes out first, and the diagnosis is never reached (R-DES-08).
+        [report] = verify_pdf(_sign(pki, minimal_pdf())[0], pki.store, online=False).signatures
     else:
         [report] = verify_pdf(_signed_with_revinfo(pki)[0], pki.store, online=False).signatures
     assert report.indication is Indication.TOTAL_FAILED

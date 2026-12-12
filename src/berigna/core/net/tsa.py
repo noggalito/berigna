@@ -3,8 +3,9 @@
 """RFC 3161 time-stamping client (RF-062).
 
 The protocol work (request with nonce, check of status, nonce and message imprint) is pyHanko's
-``HTTPTimeStamper``; this module adds the configuration berigna exposes and a probe that is run
-before the PIN is requested, so an unreachable TSA does not cost the user a PIN entry.
+``requests`` client, ``HTTPTimeStamper`` of ``pyhanko.sign.timestamps.requests_client``; this
+module adds the configuration berigna exposes and a probe that is run before the PIN is
+requested, so an unreachable TSA does not cost the user a PIN entry.
 """
 
 import asyncio
@@ -17,8 +18,13 @@ import requests
 from asn1crypto import cms, tsp
 from asn1crypto import x509 as asn1_x509
 from pyhanko.sign.general import extract_signer_info
-from pyhanko.sign.timestamps import HTTPTimeStamper, TimeStamper
+from pyhanko.sign.timestamps import TimeStamper
 from pyhanko.sign.timestamps.common_utils import TimestampRequestError, handle_tsp_response
+
+# The requests client under the name it has in every pyHanko from 0.25 to 0.38: from 0.37,
+# ``pyhanko.sign.timestamps.HTTPTimeStamper`` is the aiohttp one, which berigna does not use
+# (ADR-0013: aiohttp is not a dependency) and whose ``auth`` is not a requests tuple (R-DES-08).
+from pyhanko.sign.timestamps.requests_client import HTTPTimeStamper
 from pyhanko.sign.validation.errors import SignatureValidationError
 from pyhanko.sign.validation.generic_cms import extract_certs_for_validation, validate_sig_integrity
 

@@ -77,6 +77,7 @@ from berigna.core.validation.spec import (
     signature_tst,
     signature_tst_digest,
     timestamp_report,
+    validate_timestamp,
 )
 from berigna.core.validation.spec import diagnose_chain as _diagnose_cms_chain
 from berigna.core.validation.spec import validation_spec as _spec_of
@@ -208,11 +209,7 @@ def _validate_timestamp(
     tst: cms.SignedData, imprint: bytes, spec: SignatureValidationSpec, context: Context
 ) -> ades.AdESBasicValidationResult[Any]:
     """§5.4: a document time-stamp or a signature time-stamp validated on its own."""
-    return asyncio.run(
-        ades.ades_timestamp_validation(
-            tst, spec, expected_tst_imprint=imprint, timing_info=context.timing
-        )
-    )
+    return validate_timestamp(tst, imprint, spec, context.timing)
 
 
 def _timestamp_report(

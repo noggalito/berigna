@@ -15,6 +15,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 ### Cambiado
 
 - Práctica de desarrollo: berigna ya no usa cuatro funciones internas de pyHanko y pyhanko-certvalidator que la última pyHanko quitó; hace lo mismo con su propio código, que sirve con la 0.25.1 y con la última. La prueba semanal con la última pyHanko (R-DES-08) vuelve a ejecutar toda la suite en lugar de cortarse al importar, e instala la última signxml 4, porque la 4.0.5 de Debian 13 no se importa con la cryptography reciente.
+- Práctica de desarrollo: berigna pide a pyHanko su cliente de sellado de tiempo basado en `requests` por la ruta que existe en todas las versiones, porque desde la 0.37 el cliente por omisión usa aiohttp, y le pasa el resumen que debe cubrir un sello en la forma que pide cada versión (bytes hasta la 0.34, una función desde la 0.35). Con esto, el código funciona con pyHanko 0.25.1 (Debian 13), 0.34 (la pareja de la certvalidator de Debian 14) y 0.38 (ADR-0023, R-DES-08).
 
 ### Corregido
 
