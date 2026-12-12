@@ -106,31 +106,59 @@ def write_atomically(
             os.fsync(handle.fileno())
         if replace:
             os.replace(temporary, path)
-            return
-        try:
-            os.link(temporary, path)  # fails if path appeared meanwhile: no silent overwrite
-        except FileExistsError:
-            raise
-        except OSError as exc:
-            if exc.errno not in _NO_HARDLINKS:
-                raise
-            try:
-                _rename_noreplace(Path(temporary), path)
-            except FileExistsError:
-                raise
-            except OSError as exc:
-                if exc.errno not in _RENAMEAT2_UNAVAILABLE:
-                    raise
-                # Last resort: renameat2 does not exist or the filesystem rejects it. The
-                # temporary is complete, but a power cut during this copy would leave a
-                # partial file with its final name, which RNF-FIA-01 forbids. FAT/exFAT
-                # support renameat2, so only old kernels or unusual filesystems reach here.
-                _write_exclusive(path, data, mode)
+        else:
+            _publish(Path(temporary), path, data, mode)
     except FileExistsError as exc:
         raise OutputExistsError(f"{path.name} already exists") from exc
     finally:
         if os.path.exists(temporary):
             os.unlink(temporary)
+    _fsync_directory(path.parent)
+
+
+def _publish(temporary: Path, path: Path, data: bytes, mode: int) -> None:
+    """Give the complete ``temporary`` the name ``path``, never replacing a file there."""
+    try:
+        os.link(temporary, path)  # fails if path appeared meanwhile: no silent overwrite
+    except FileExistsError:
+        raise
+    except OSError as exc:
+        if exc.errno not in _NO_HARDLINKS:
+            raise
+        try:
+            _rename_noreplace(temporary, path)
+        except FileExistsError:
+            raise
+        except OSError as exc:
+            if exc.errno not in _RENAMEAT2_UNAVAILABLE:
+                raise
+            # Last resort: renameat2 does not exist or the filesystem rejects it. The
+            # temporary is complete, but a power cut during this copy would leave a
+            # partial file with its final name, which RNF-FIA-01 forbids. FAT/exFAT
+            # support renameat2, so only old kernels or unusual filesystems reach here.
+            _write_exclusive(path, data, mode)
+
+
+# Filesystems that cannot fsync a directory answer EINVAL (some FUSE and network mounts).
+_NO_DIRECTORY_FSYNC = frozenset({errno.EINVAL, errno.EOPNOTSUPP, errno.ENOTSUP})
+
+
+def _fsync_directory(folder: Path) -> None:
+    """Make the new name durable (#118, RNF-FIA-01). The data of the file are on disk after
+    its own fsync, but its entry in the folder is not until the folder is synced: after a
+    power cut the signed file could be missing. A folder that cannot be opened for reading
+    (write-only permissions) or synced is left as it is: the file is already written."""
+    try:
+        fd = os.open(folder, os.O_RDONLY | os.O_DIRECTORY)
+    except OSError:
+        return
+    try:
+        os.fsync(fd)
+    except OSError as exc:
+        if exc.errno not in _NO_DIRECTORY_FSYNC:
+            raise
+    finally:
+        os.close(fd)
 
 
 def data_directory() -> Path:
