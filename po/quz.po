@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berigna\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-11 11:57-0500\n"
+"POT-Creation-Date: 2026-12-12 18:40-0500\n"
 "PO-Revision-Date: 2026-10-27 23:37-0500\n"
 "Last-Translator: noggalito <berigna@noggalito.com>\n"
 "Language-Team: none\n"
@@ -81,7 +81,7 @@ msgid "firma digital"
 msgstr "firma digital"
 
 #: data/com.noggalito.Berigna.metainfo.xml.in:24
-#: src/berigna/ui/presentation.py:649
+#: src/berigna/ui/presentation.py:650
 msgid "DNIe"
 msgstr "DNIe"
 
@@ -570,7 +570,7 @@ msgstr "Firmasqa kaq"
 msgid "First {length} bytes of the file"
 msgstr "Archivoq ñawpaq {length} bytenkuna"
 
-#: src/berigna/core/report/messages.py:173 src/berigna/ui/preferences.py:361
+#: src/berigna/core/report/messages.py:173 src/berigna/ui/preferences.py:368
 msgid "None"
 msgstr "Mana imapas"
 
@@ -579,7 +579,7 @@ msgstr "Mana imapas"
 msgid "{date} at {hour}h{minute} {zone}"
 msgstr "{date}, {hour}h{minute} {zone}"
 
-#: src/berigna/core/report/messages.py:176 src/berigna/ui/presentation.py:458
+#: src/berigna/core/report/messages.py:176 src/berigna/ui/presentation.py:459
 #: src/berigna/ui/verification.py:281
 msgid "Document time-stamps"
 msgstr "Qillqaq pacha sellonkuna"
@@ -901,7 +901,7 @@ msgid "Folder"
 msgstr "Carpeta"
 
 #: src/berigna/core/report/messages.py:296
-#: src/berigna/core/report/messages.py:315 src/berigna/ui/presentation.py:546
+#: src/berigna/core/report/messages.py:315 src/berigna/ui/presentation.py:547
 msgid "Level"
 msgstr "Pata"
 
@@ -958,7 +958,7 @@ msgstr "Huñupi firma"
 msgid "Verification"
 msgstr "Chiqaqchay"
 
-#: src/berigna/ui/application.py:368
+#: src/berigna/ui/application.py:378
 msgid "Sign and verify documents with your Peruvian DNIe."
 msgstr "DNIeykiwan qillqakunata firmay, chiqaqchaypas."
 
@@ -995,7 +995,7 @@ msgstr "Qillqakunata yapay"
 msgid "Add Folder"
 msgstr "Carpetata yapay"
 
-#: src/berigna/ui/batch.py:174 src/berigna/ui/presentation.py:518
+#: src/berigna/ui/batch.py:174 src/berigna/ui/presentation.py:519
 msgid "Documents"
 msgstr "Qillqakuna"
 
@@ -1037,7 +1037,7 @@ msgid_plural "_Sign {n} Documents"
 msgstr[0] "{n} qillqata _firmay"
 
 #: src/berigna/ui/batch.py:327 src/berigna/ui/history.py:165
-#: src/berigna/ui/pin_dialog.py:116
+#: src/berigna/ui/pin_dialog.py:116 src/berigna/ui/preferences.py:644
 msgid "_Cancel"
 msgstr "_Saqiy"
 
@@ -1178,7 +1178,7 @@ msgstr "CSVman hurquy"
 msgid "Clear History"
 msgstr "Ruwasqakunata chinkachiy"
 
-#: src/berigna/ui/history.py:84 src/berigna/ui/preferences.py:165
+#: src/berigna/ui/history.py:84 src/berigna/ui/preferences.py:172
 msgid "History"
 msgstr "Ruwasqakuna"
 
@@ -1246,51 +1246,51 @@ msgstr "Firmata takyachiy"
 msgid "DNIe PIN"
 msgstr "DNIeq PINnin"
 
-#: src/berigna/ui/preferences.py:117
+#: src/berigna/ui/preferences.py:124
 msgid "General"
 msgstr "Llapanpaq"
 
-#: src/berigna/ui/preferences.py:118
+#: src/berigna/ui/preferences.py:125
 msgid "Language"
 msgstr "Simi"
 
-#: src/berigna/ui/preferences.py:120
+#: src/berigna/ui/preferences.py:127
 msgid "Interface Language"
 msgstr "Interfazpa siminqa"
 
-#: src/berigna/ui/preferences.py:122
+#: src/berigna/ui/preferences.py:129
 msgid "Use the System Language"
 msgstr "Sistemaq siminta llamk'achiy"
 
-#: src/berigna/ui/preferences.py:127
+#: src/berigna/ui/preferences.py:134
 msgid "Signatures"
 msgstr "Firmakuna"
 
-#: src/berigna/ui/preferences.py:129
+#: src/berigna/ui/preferences.py:136
 msgid "Default Level"
 msgstr "Ñawpaq akllasqa pata"
 
-#: src/berigna/ui/preferences.py:134
+#: src/berigna/ui/preferences.py:141
 msgid "Hash Algorithm"
 msgstr "Hash algoritmo"
 
-#: src/berigna/ui/preferences.py:136
+#: src/berigna/ui/preferences.py:143
 msgid "Suffix of Signed Files"
 msgstr "Firmasqa archivokunaq qhipa sutin"
 
-#: src/berigna/ui/preferences.py:138 src/berigna/ui/preferences.py:206
+#: src/berigna/ui/preferences.py:145 src/berigna/ui/preferences.py:213
 msgid "Folder for Signed Files"
 msgstr "Firmasqa archivokunaq carpetan"
 
-#: src/berigna/ui/preferences.py:142
+#: src/berigna/ui/preferences.py:149
 msgid "Choose Folder"
 msgstr "Carpetata akllay"
 
-#: src/berigna/ui/preferences.py:151
+#: src/berigna/ui/preferences.py:158
 msgid "Use the Folder of the Original"
 msgstr "Ñawpaq archivoq carpetanta llamk'achiy"
 
-#: src/berigna/ui/preferences.py:167
+#: src/berigna/ui/preferences.py:174
 msgid ""
 "A list of the documents you sign and verify, kept only on this computer "
 "(Main Menu → History)."
@@ -1298,35 +1298,35 @@ msgstr ""
 "Firmasqayki chiqaqchasqayki qillqakunaq listan, kay computadorallapi "
 "waqaychasqa (hatun menú → Ruwasqakuna)."
 
-#: src/berigna/ui/preferences.py:171
+#: src/berigna/ui/preferences.py:178
 msgid "Keep a History"
 msgstr "Ruwasqakunata waqaychay"
 
-#: src/berigna/ui/preferences.py:173
+#: src/berigna/ui/preferences.py:180
 msgid "Keep the Full Path of the Files"
 msgstr "Archivokunaq llapan ñanninta waqaychay"
 
-#: src/berigna/ui/preferences.py:174
+#: src/berigna/ui/preferences.py:181
 msgid "Otherwise only their names."
 msgstr "Mana chayqa, sutinkunallata."
 
-#: src/berigna/ui/preferences.py:192
+#: src/berigna/ui/preferences.py:199
 msgid "The suffix cannot be empty or contain “/”."
 msgstr "Qhipa sutiqa manan ch'usaqchu kanan, manataq «/» nisqayuqchu."
 
-#: src/berigna/ui/preferences.py:198
+#: src/berigna/ui/preferences.py:205
 msgid "The same folder as the original"
 msgstr "Ñawpaq archivoq kaq carpetan"
 
-#: src/berigna/ui/preferences.py:221 src/berigna/ui/visible_signature.py:47
+#: src/berigna/ui/preferences.py:228 src/berigna/ui/visible_signature.py:47
 msgid "Visible Signature"
 msgstr "Rikukuq firma"
 
-#: src/berigna/ui/preferences.py:223
+#: src/berigna/ui/preferences.py:230
 msgid "Defaults"
 msgstr "Ñawpaq akllasqakuna"
 
-#: src/berigna/ui/preferences.py:225
+#: src/berigna/ui/preferences.py:232
 msgid ""
 "The signed PDF always carries the full DNI in its certificate; “DNI in the "
 "Signature” only changes what is printed."
@@ -1334,67 +1334,67 @@ msgstr ""
 "Firmasqa PDFqa certificadonpi llapan DNIta apan; «Firmapi DNI» nisqaqa "
 "imprimisqallatam tikran."
 
-#: src/berigna/ui/preferences.py:242 src/berigna/ui/visible_signature.py:56
+#: src/berigna/ui/preferences.py:249 src/berigna/ui/visible_signature.py:56
 msgid "Appearance"
 msgstr "Rikch'ay"
 
-#: src/berigna/ui/preferences.py:249
+#: src/berigna/ui/preferences.py:256
 msgid "Language of the Signature"
 msgstr "Firmaq siminqa"
 
-#: src/berigna/ui/preferences.py:254
+#: src/berigna/ui/preferences.py:261
 msgid "DNI in the Signature"
 msgstr "Firmapi DNI"
 
-#: src/berigna/ui/preferences.py:263 src/berigna/ui/preferences.py:321
+#: src/berigna/ui/preferences.py:270 src/berigna/ui/preferences.py:328
 msgid "Images"
 msgstr "Siq'ikuna"
 
-#: src/berigna/ui/preferences.py:265
+#: src/berigna/ui/preferences.py:272
 msgid ""
 "Loaded once and kept by berigna, without the metadata of the original file."
 msgstr ""
 "Huk kutilla churakun, berignataq ñawpaq archivoq metadatosninta mana "
 "waqaychaspa waqaychan."
 
-#: src/berigna/ui/preferences.py:270
+#: src/berigna/ui/preferences.py:277
 msgid "Handwritten Signature"
 msgstr "Rúbrica"
 
-#: src/berigna/ui/preferences.py:271 src/berigna/ui/signing_form.py:45
+#: src/berigna/ui/preferences.py:278 src/berigna/ui/signing_form.py:45
 msgid "Logo"
 msgstr "Logotipo"
 
-#: src/berigna/ui/preferences.py:277 src/berigna/ui/preferences.py:326
+#: src/berigna/ui/preferences.py:284 src/berigna/ui/preferences.py:333
 msgid "Choose Image"
 msgstr "Siq'ita akllay"
 
-#: src/berigna/ui/preferences.py:286
+#: src/berigna/ui/preferences.py:293
 msgid "Remove Image"
 msgstr "Siq'ita qichuy"
 
-#: src/berigna/ui/preferences.py:303
+#: src/berigna/ui/preferences.py:310
 msgid "Loaded"
 msgstr "Churasqa"
 
-#: src/berigna/ui/preferences.py:303
+#: src/berigna/ui/preferences.py:310
 msgid "No image"
 msgstr "Mana siq'iyuq"
 
-#: src/berigna/ui/preferences.py:312 src/berigna/ui/verification.py:431
+#: src/berigna/ui/preferences.py:319 src/berigna/ui/verification.py:431
 #, python-brace-format
 msgid "{name} could not be saved."
 msgstr "Manan atikurqanchu {name} waqaychayta."
 
-#: src/berigna/ui/preferences.py:341
+#: src/berigna/ui/preferences.py:348
 msgid "Network"
 msgstr "Llika"
 
-#: src/berigna/ui/preferences.py:344
+#: src/berigna/ui/preferences.py:351
 msgid "Timestamping Authority"
 msgstr "Pacha sello churaq"
 
-#: src/berigna/ui/preferences.py:346
+#: src/berigna/ui/preferences.py:353
 msgid ""
 "Needed for the levels with a timestamp. Use a timestamping authority "
 "accredited by INDECOPI."
@@ -1402,79 +1402,79 @@ msgstr ""
 "Pacha selloyuq patakunapaq necesitakun. INDECOPIpa chiqaqchasqan pacha sello "
 "churaqta llamk'achiy."
 
-#: src/berigna/ui/preferences.py:350
+#: src/berigna/ui/preferences.py:357
 msgid "Address of the Timestamping Authority"
 msgstr "Pacha sello churaqpa tiyanan"
 
-#: src/berigna/ui/preferences.py:352
+#: src/berigna/ui/preferences.py:359
 msgid "_Test"
 msgstr "_Pruebay"
 
-#: src/berigna/ui/preferences.py:359
+#: src/berigna/ui/preferences.py:366
 msgid "Authentication"
 msgstr "Riqsichikuy"
 
-#: src/berigna/ui/preferences.py:361
+#: src/berigna/ui/preferences.py:368
 msgid "User Name and Password"
 msgstr "Usuario sutiwan pakasqa simiwan"
 
-#: src/berigna/ui/preferences.py:363
+#: src/berigna/ui/preferences.py:370
 msgid "User Name"
 msgstr "Usuario suti"
 
-#: src/berigna/ui/preferences.py:364
+#: src/berigna/ui/preferences.py:371
 msgid "Password"
 msgstr "Pakasqa simi"
 
-#: src/berigna/ui/preferences.py:368
+#: src/berigna/ui/preferences.py:375
 msgid "Forget the User Name and Password"
 msgstr "Usuario sutita pakasqa simitapas qunqay"
 
-#: src/berigna/ui/preferences.py:379
+#: src/berigna/ui/preferences.py:386
 msgid "Connection"
 msgstr "Tinkuy"
 
-#: src/berigna/ui/preferences.py:381
+#: src/berigna/ui/preferences.py:388
 msgid "Network Timeout"
 msgstr "Llikaq suyana pachan"
 
-#: src/berigna/ui/preferences.py:382
+#: src/berigna/ui/preferences.py:389
 msgid "Seconds to wait for each answer"
 msgstr "Sapa kutichiyta hayk'a segundota suyakun"
 
-#: src/berigna/ui/preferences.py:386
+#: src/berigna/ui/preferences.py:393
 msgid "Proxy"
 msgstr "Proxy"
 
-#: src/berigna/ui/preferences.py:389
+#: src/berigna/ui/preferences.py:396
 msgid "The Proxy of the System"
 msgstr "Sistemaq proxynin"
 
-#: src/berigna/ui/preferences.py:390
+#: src/berigna/ui/preferences.py:397
 msgid "Manual"
 msgstr "Makiwan"
 
-#: src/berigna/ui/preferences.py:391
+#: src/berigna/ui/preferences.py:398
 msgid "No Proxy"
 msgstr "Mana proxyyuq"
 
-#: src/berigna/ui/preferences.py:395
+#: src/berigna/ui/preferences.py:402
 msgid "Proxy Address"
 msgstr "Proxyq tiyanan"
 
-#: src/berigna/ui/preferences.py:408
+#: src/berigna/ui/preferences.py:415
 msgid "The address must start with http:// or https://."
 msgstr "Tiyananqa http:// utaq https:// nisqawan qallarinan."
 
-#: src/berigna/ui/preferences.py:435
+#: src/berigna/ui/preferences.py:442
 msgid "Enter the address of the timestamping authority first."
 msgstr "Ñawpaqta pacha sello churaqpa tiyananta qillqay."
 
-#: src/berigna/ui/preferences.py:441
+#: src/berigna/ui/preferences.py:448
 msgid "Enter the user name and the password."
 msgstr "Usuario sutita pakasqa simitapas qillqay."
 
-#: src/berigna/ui/preferences.py:448
+#: src/berigna/ui/preferences.py:455
 msgid ""
 "The user name and password cannot be saved: the keyring of the session is "
 "not available."
@@ -1482,13 +1482,13 @@ msgstr ""
 "Manan usuario sutita pakasqa simitapas waqaychayta atikunchu: sesionpa llave "
 "waqaychanan mana kanchu."
 
-#: src/berigna/ui/preferences.py:455
+#: src/berigna/ui/preferences.py:462
 msgid "The user name and password were saved in the keyring of the session."
 msgstr ""
 "Usuario sutiwan pakasqa simiwan sesionpa llave waqaychananpi waqaychasqa "
 "kashan."
 
-#: src/berigna/ui/preferences.py:465
+#: src/berigna/ui/preferences.py:472
 msgid ""
 "The user name and password cannot be removed: the keyring of the session is "
 "not available."
@@ -1496,32 +1496,32 @@ msgstr ""
 "Manan usuario sutita pakasqa simitapas chinkachiyta atikunchu: sesionpa "
 "llave waqaychanan mana kanchu."
 
-#: src/berigna/ui/preferences.py:472
+#: src/berigna/ui/preferences.py:479
 msgid "The user name and password were removed from the keyring."
 msgstr ""
 "Usuario sutiwan pakasqa simiwan llave waqaychanamanta chinkachisqa kashan."
 
-#: src/berigna/ui/preferences.py:478
+#: src/berigna/ui/preferences.py:485
 msgid "There is no timestamping authority configured."
 msgstr "Manan ni huk pacha sello churaqpas churasqachu."
 
-#: src/berigna/ui/preferences.py:486
+#: src/berigna/ui/preferences.py:493
 msgid "The timestamping authority answered and is trusted."
 msgstr "Pacha sello churaqqa kutichirqanmi, iñisqataqmi."
 
-#: src/berigna/ui/preferences.py:508
+#: src/berigna/ui/preferences.py:515
 msgid "The proxy address must start with http:// or https://."
 msgstr "Proxyq tiyananqa http:// utaq https:// nisqawan qallarinan."
 
-#: src/berigna/ui/preferences.py:515
+#: src/berigna/ui/preferences.py:522
 msgid "Trust"
 msgstr "Iñiy"
 
-#: src/berigna/ui/preferences.py:518
+#: src/berigna/ui/preferences.py:525
 msgid "INDECOPI Trusted List"
 msgstr "INDECOPIpa iñisqa listan"
 
-#: src/berigna/ui/preferences.py:521
+#: src/berigna/ui/preferences.py:528
 msgid ""
 "berigna adds the certification authorities accredited by INDECOPI to its own "
 "root certificates. The list is checked once a day."
@@ -1529,15 +1529,23 @@ msgstr ""
 "berignaqa INDECOPIpa chiqaqchasqan certificación entidadkunata kikin saphi "
 "certificadonkunaman yapan. Listaqa sapa p'unchaw huk kuti qhawarikun."
 
-#: src/berigna/ui/preferences.py:528
+#: src/berigna/ui/preferences.py:535
 msgid "_Update Now"
 msgstr "Kunan _musuqchay"
 
-#: src/berigna/ui/preferences.py:537
+#: src/berigna/ui/preferences.py:544
+msgid "_Add…"
+msgstr "_Yapay…"
+
+#: src/berigna/ui/preferences.py:546 src/berigna/ui/preferences.py:602
+msgid "Add a Root Certificate"
+msgstr "Saphi certificadota yapay"
+
+#: src/berigna/ui/preferences.py:552
 msgid "Trusted Certificates"
 msgstr "Iñisqa certificadokuna"
 
-#: src/berigna/ui/preferences.py:539
+#: src/berigna/ui/preferences.py:554
 msgid ""
 "The root and intermediate certificates against which signatures are checked. "
 "Compare the SHA-256 with the official source if in doubt."
@@ -1545,89 +1553,141 @@ msgstr ""
 "Firmakuna chiqaqchanapaq saphi certificadokuna, chawpi certificadokunapas. "
 "Iskayrayaspaqa SHA-256 nisqata oficial pukyuwan tupachiy."
 
-#: src/berigna/ui/preferences.py:580
+#: src/berigna/ui/preferences.py:577 src/berigna/ui/presentation.py:791
+msgid "Added by you"
+msgstr "Qampa yapasqaykikuna"
+
+#: src/berigna/ui/preferences.py:581
+msgid "Stop Trusting This Certificate"
+msgstr "Kay certificadoman iñiyta saqiy"
+
+#: src/berigna/ui/preferences.py:594
+msgid "Certificates"
+msgstr "Certificadokuna"
+
+#: src/berigna/ui/preferences.py:623
+#, python-brace-format
+msgid "{name} is not the certificate of a certification authority."
+msgstr "{name}qa manan certificación entidadpa certificadonchu."
+
+#: src/berigna/ui/preferences.py:629
+msgid "That certificate is already trusted."
+msgstr "Chay certificadoqa ñam iñisqa."
+
+#: src/berigna/ui/preferences.py:633
+msgid "Trust This Certificate?"
+msgstr "¿Kay certificadoman iñinki?"
+
+#: src/berigna/ui/preferences.py:635
+msgid ""
+"Signatures that depend on it will be shown as valid. Add it only if you "
+"compared its SHA-256 with the official source of the authority. Verification "
+"results and reports will say that a certificate you added was used."
+msgstr "Paymanta hamuq firmakunaqa chiqaq hina rikhurinqa. Entidadpa oficial pukyunwan SHA-256 nisqanta tupachirqanki chayllam yapay. Chiqaqchaypa lluqsiyninpas willakuykunapas ninqakum yapasqayki certificadota llamk'achisqanta."
+
+#: src/berigna/ui/preferences.py:645
+msgid "_Trust"
+msgstr "_Iñiy"
+
+#: src/berigna/ui/preferences.py:663
+msgid "The certificate could not be saved."
+msgstr "Manan atikurqanchu certificadota waqaychayta."
+
+#: src/berigna/ui/preferences.py:666
+msgid "Certificate added."
+msgstr "Certificadoqa yapasqa."
+
+#: src/berigna/ui/preferences.py:672
+msgid "The certificate could not be removed."
+msgstr "Manan atikurqanchu certificadota qichuyta."
+
+#: src/berigna/ui/preferences.py:675
+msgid "The certificate is no longer trusted."
+msgstr "Certificadomanqa manaña iñikunchu."
+
+#: src/berigna/ui/preferences.py:693
 msgid "The trusted list could not be updated."
 msgstr "Manan atikurqanchu iñisqa listata musuqchayta."
 
-#: src/berigna/ui/preferences.py:582
+#: src/berigna/ui/preferences.py:695
 msgid "The trusted list is up to date."
 msgstr "Iñisqa listaqa kunanpaqmi."
 
-#: src/berigna/ui/presentation.py:74
+#: src/berigna/ui/presentation.py:75
 msgid "The smart card service (pcscd) is not running"
 msgstr "Tarjetakunaq servicion (pcscd) manan llamk'ashanchu"
 
-#: src/berigna/ui/presentation.py:76
+#: src/berigna/ui/presentation.py:77
 msgid "Connect a card reader"
 msgstr "Huk tarjeta lectorta tinkuchiy"
 
-#: src/berigna/ui/presentation.py:77
+#: src/berigna/ui/presentation.py:78
 msgid "Insert your DNIe in the reader"
 msgstr "DNIeykita lectorman satiy"
 
-#: src/berigna/ui/presentation.py:78
+#: src/berigna/ui/presentation.py:79
 msgid "This card is not supported"
 msgstr "Mana llamk'aq tarjeta"
 
-#: src/berigna/ui/presentation.py:79
+#: src/berigna/ui/presentation.py:80
 msgid "DNIe ready"
 msgstr "DNIe wakichisqa"
 
-#: src/berigna/ui/presentation.py:86
+#: src/berigna/ui/presentation.py:87
 msgid "Looking for card readers…"
 msgstr "Tarjeta lectorkunata maskhashan…"
 
-#: src/berigna/ui/presentation.py:93
+#: src/berigna/ui/presentation.py:94
 #, python-brace-format
 msgid "{n} signature"
 msgid_plural "{n} signatures"
 msgstr[0] "{n} firma"
 
-#: src/berigna/ui/presentation.py:97
+#: src/berigna/ui/presentation.py:98
 msgid "File to sign in CAdES"
 msgstr "CAdESpi firmanapaq archivo"
 
-#: src/berigna/ui/presentation.py:99
+#: src/berigna/ui/presentation.py:100
 msgid "XML document"
 msgstr "XML qillqa"
 
-#: src/berigna/ui/presentation.py:102
+#: src/berigna/ui/presentation.py:103
 #, python-brace-format
 msgid "PDF document, {n} page"
 msgid_plural "PDF document, {n} pages"
 msgstr[0] "PDF qillqa, {n} rapi"
 
-#: src/berigna/ui/presentation.py:104
+#: src/berigna/ui/presentation.py:105
 #, python-brace-format
 msgid "{document}, not signed"
 msgstr "{document}, mana firmayuq"
 
-#: src/berigna/ui/presentation.py:105
+#: src/berigna/ui/presentation.py:106
 #, python-brace-format
 msgid "{document}, {signatures}"
 msgstr "{document}, {signatures}"
 
-#: src/berigna/ui/presentation.py:109
+#: src/berigna/ui/presentation.py:110
 msgid "JavaScript"
 msgstr "JavaScript"
 
-#: src/berigna/ui/presentation.py:110
+#: src/berigna/ui/presentation.py:111
 msgid "actions that run when it is opened"
 msgstr "kichakuqtin kikillanmanta ruwakuq accionkuna"
 
-#: src/berigna/ui/presentation.py:111
+#: src/berigna/ui/presentation.py:112
 msgid "layers that a viewer may hide"
 msgstr "huk programakuna pakayta atinan capakuna"
 
-#: src/berigna/ui/presentation.py:112
+#: src/berigna/ui/presentation.py:113
 msgid "attached files"
 msgstr "k'askachisqa archivokuna"
 
-#: src/berigna/ui/presentation.py:113
+#: src/berigna/ui/presentation.py:114
 msgid "an XFA form"
 msgstr "huk XFA formulario"
 
-#: src/berigna/ui/presentation.py:122
+#: src/berigna/ui/presentation.py:123
 #, python-brace-format
 msgid ""
 "This PDF contains {items}. Other programs may show it differently from this "
@@ -1638,11 +1698,11 @@ msgstr ""
 "hukniraqta rikuchinkuman, otaq kichakuqtin kikillanmanta imatapas ruwanman. "
 "Firmaykiqa llapanta tapan: maymanta hamusqanta iñispaqa firmay."
 
-#: src/berigna/ui/presentation.py:130
+#: src/berigna/ui/presentation.py:131
 msgid ", "
 msgstr ", "
 
-#: src/berigna/ui/presentation.py:139
+#: src/berigna/ui/presentation.py:140
 #, python-brace-format
 msgid ""
 "{n} PDF, marked in the list, contains content that other programs may show "
@@ -1657,25 +1717,25 @@ msgstr[0] ""
 "otaq kichakuqtin kikillanmanta imatapas ruwanman. Firmaykiqa llapanta tapan: "
 "maymanta hamusqanta iñispaqa firmay."
 
-#: src/berigna/ui/presentation.py:152
+#: src/berigna/ui/presentation.py:153
 #, python-brace-format
 msgid "{n} byte"
 msgid_plural "{n} bytes"
 msgstr[0] "{n} byte"
 
-#: src/berigna/ui/presentation.py:172
+#: src/berigna/ui/presentation.py:173
 msgid "Name"
 msgstr "Suti"
 
-#: src/berigna/ui/presentation.py:173
+#: src/berigna/ui/presentation.py:174
 msgid "Size"
 msgstr "Sayaynin"
 
-#: src/berigna/ui/presentation.py:174
+#: src/berigna/ui/presentation.py:175
 msgid "Type"
 msgstr "Laya"
 
-#: src/berigna/ui/presentation.py:182
+#: src/berigna/ui/presentation.py:183
 msgid ""
 "The signature goes in a separate .p7s file and the original does not change. "
 "Whoever verifies it needs both files."
@@ -1683,20 +1743,20 @@ msgstr ""
 "Firmaqa huk sapaq .p7s archivopim rin, ñawpaq archivoqa manan tikrakunchu. "
 "Chiqaqchaqqa iskaynin archivotam munan."
 
-#: src/berigna/ui/presentation.py:185
+#: src/berigna/ui/presentation.py:186
 msgid "A .p7m file holds the signature and a copy of the file."
 msgstr "Huk .p7m archivopim firma, archivop iskaykayninpas kachkan."
 
-#: src/berigna/ui/presentation.py:187
+#: src/berigna/ui/presentation.py:188
 msgid ""
 "The signature goes inside a copy of the XML document. Recommended for XML."
 msgstr "Firmaqa XML qillqap iskaykayninpa ukhunpim rin. XMLpaq allinmi."
 
-#: src/berigna/ui/presentation.py:189
+#: src/berigna/ui/presentation.py:190
 msgid "The XML document goes inside the signature."
 msgstr "XML qillqaqa firma ukhupim rin."
 
-#: src/berigna/ui/presentation.py:191
+#: src/berigna/ui/presentation.py:192
 msgid ""
 "The signature goes in a separate .xsig file that names the document, which "
 "does not change. Whoever verifies it needs both files."
@@ -1704,7 +1764,7 @@ msgstr ""
 "Firmaqa huk sapaq .xsig archivopim rin, qillqap sutintam nin; qillqaqa manan "
 "tikrakunchu. Chiqaqchaqqa iskaynin archivotam munan."
 
-#: src/berigna/ui/presentation.py:201
+#: src/berigna/ui/presentation.py:202
 msgid ""
 "Firma Perú does not recognize the .p7m extension: to validate this signature "
 "there, change the extension to .p7s and upload the original file first "
@@ -1714,7 +1774,7 @@ msgstr ""
 "chiqaqchanapaq, extensionta .p7s nisqaman tikray, hinaspa ñawpaqta qallariq "
 "archivota churay (berigna .p7m nisqamanta waqaychanmanmi)."
 
-#: src/berigna/ui/presentation.py:206
+#: src/berigna/ui/presentation.py:207
 msgid ""
 "Firma Perú does not validate .xsig signatures; other validators, such as "
 "DSS, do."
@@ -1722,64 +1782,64 @@ msgstr ""
 "Firma Perú .xsig firmakunata mana chiqaqchanchu; huk chiqaqchaqkunam, DSS "
 "hina, chiqaqchanku."
 
-#: src/berigna/ui/presentation.py:293 src/berigna/ui/presentation.py:370
+#: src/berigna/ui/presentation.py:294 src/berigna/ui/presentation.py:371
 msgid "Signature field"
 msgstr "Firmaq campon"
 
-#: src/berigna/ui/presentation.py:351
+#: src/berigna/ui/presentation.py:352
 msgid "Unknown signer"
 msgstr "Mana riqsisqa firmaq"
 
-#: src/berigna/ui/presentation.py:368
+#: src/berigna/ui/presentation.py:369
 msgid "Time-stamping authority"
 msgstr "Pacha sello churaq"
 
-#: src/berigna/ui/presentation.py:374
+#: src/berigna/ui/presentation.py:375
 msgid "Unreadable time"
 msgstr "Pachaqa manan ñawinchakunchu"
 
-#: src/berigna/ui/presentation.py:389
+#: src/berigna/ui/presentation.py:390
 #, python-brace-format
 msgid "{n} valid signature"
 msgid_plural "{n} valid signatures"
 msgstr[0] "{n} firma chiqaq"
 
-#: src/berigna/ui/presentation.py:392
+#: src/berigna/ui/presentation.py:393
 #, python-brace-format
 msgid "{n} signature is not valid"
 msgid_plural "{n} signatures are not valid"
 msgstr[0] "{n} firma manan chiqaqchu"
 
-#: src/berigna/ui/presentation.py:397
+#: src/berigna/ui/presentation.py:398
 #, python-brace-format
 msgid "{n} signature could not be verified"
 msgid_plural "{n} signatures could not be verified"
 msgstr[0] "{n} firma manan chiqaqchakunmanchu"
 
-#: src/berigna/ui/presentation.py:404
+#: src/berigna/ui/presentation.py:405
 msgid "The document was not changed after the last signature."
 msgstr "Qillqaqa manan tikrasqachu qhipa firmamanta qhipaman."
 
-#: src/berigna/ui/presentation.py:406
+#: src/berigna/ui/presentation.py:407
 msgid "The document was changed after the last signature."
 msgstr "Qillqaqa tikrasqa karqan qhipa firmamanta qhipaman."
 
-#: src/berigna/ui/presentation.py:467
+#: src/berigna/ui/presentation.py:468
 msgid "Long-term validation"
 msgstr "Unay pachapaq chiqaqchay"
 
-#: src/berigna/ui/presentation.py:469
+#: src/berigna/ui/presentation.py:470
 msgid ""
 "Also includes the information needed to verify the signature years from now. "
 "Recommended."
 msgstr ""
 "Watakuna qhipamanpas firmata chiqaqchanapaq willakuytapas apan. Kaytam niyku."
 
-#: src/berigna/ui/presentation.py:474
+#: src/berigna/ui/presentation.py:475
 msgid "Long-term archival"
 msgstr "Unay pachapaq waqaychay"
 
-#: src/berigna/ui/presentation.py:476
+#: src/berigna/ui/presentation.py:477
 msgid ""
 "Protects the signature against cryptographic obsolescence. For documents "
 "that must be kept for many years."
@@ -1787,47 +1847,47 @@ msgstr ""
 "Firmata criptografía machuyasqanmanta amachan. Achka watakuna waqaychanapaq "
 "qillqakunapaq."
 
-#: src/berigna/ui/presentation.py:481
+#: src/berigna/ui/presentation.py:482
 msgid "With timestamp"
 msgstr "Pacha selloyuq"
 
-#: src/berigna/ui/presentation.py:482
+#: src/berigna/ui/presentation.py:483
 msgid "A timestamping authority certifies the date and time of the signature."
 msgstr "Huk pacha sello churaqmi firmaq p'unchawninta horantapas chiqaqchan."
 
-#: src/berigna/ui/presentation.py:485
+#: src/berigna/ui/presentation.py:486
 msgid "Basic"
 msgstr "Sapalla"
 
-#: src/berigna/ui/presentation.py:486
+#: src/berigna/ui/presentation.py:487
 msgid "Signature without a timestamp. The date is declared by your computer."
 msgstr "Mana pacha selloyuq firma. P'unchawtaqa computadorayki nin."
 
-#: src/berigna/ui/presentation.py:489
+#: src/berigna/ui/presentation.py:490
 msgid "Needs a timestamping authority, which is not configured yet."
 msgstr "Pacha sello churaqta necesitan, manaraq churasqachu."
 
-#: src/berigna/ui/presentation.py:519
+#: src/berigna/ui/presentation.py:520
 #, python-brace-format
 msgid "{n} document"
 msgid_plural "{n} documents"
 msgstr[0] "{n} qillqa"
 
-#: src/berigna/ui/presentation.py:526 src/berigna/ui/presentation.py:535
+#: src/berigna/ui/presentation.py:527 src/berigna/ui/presentation.py:536
 msgid "Document"
 msgstr "Qillqa"
 
-#: src/berigna/ui/presentation.py:527
+#: src/berigna/ui/presentation.py:528
 #, python-brace-format
 msgid "{name} ({n} page)"
 msgid_plural "{name} ({n} pages)"
 msgstr[0] "{name} ({n} rapi)"
 
-#: src/berigna/ui/presentation.py:545
+#: src/berigna/ui/presentation.py:546
 msgid "DNI"
 msgstr "DNI"
 
-#: src/berigna/ui/presentation.py:563
+#: src/berigna/ui/presentation.py:564
 #, python-brace-format
 msgid ""
 "The PIN was not correct. You have {n} try left before the PIN is blocked."
@@ -1837,7 +1897,7 @@ msgstr[0] ""
 "PINqa manan allinchu karqan. {n} kutillaraq kapusunki manaraq PIN "
 "wichqakushaqtin."
 
-#: src/berigna/ui/presentation.py:573
+#: src/berigna/ui/presentation.py:574
 msgid ""
 "Revocation of your certificate could not be checked online, so only a basic "
 "signature is possible."
@@ -1845,7 +1905,7 @@ msgstr ""
 "Manan atikurqanchu internetpi certificadoyki anulasqa kasqanta qhawariyta; "
 "chayrayku sapalla firmallam atikun."
 
-#: src/berigna/ui/presentation.py:581
+#: src/berigna/ui/presentation.py:582
 #, python-brace-format
 msgid ""
 "Your signing certificate expires on {date}, in {n} day. Renew it on RENIEC's "
@@ -1858,18 +1918,18 @@ msgstr[0] ""
 "p'unchawmanta. RENIECpa Ciudadano Digital plataformanpi musuqchay firmayta "
 "qatinaykipaq."
 
-#: src/berigna/ui/presentation.py:594
+#: src/berigna/ui/presentation.py:595
 #, python-brace-format
 msgid "You have {n} try left before the PIN is blocked."
 msgid_plural "You have {n} tries left before the PIN is blocked."
 msgstr[0] "{n} kutillaraq kapusunki manaraq PIN wichqakushaqtin."
 
-#: src/berigna/ui/presentation.py:603
+#: src/berigna/ui/presentation.py:604
 #, python-brace-format
 msgid "Saved as {name}, level {level}."
 msgstr "{name} sutiwan waqaychasqa, {level} pata."
 
-#: src/berigna/ui/presentation.py:610
+#: src/berigna/ui/presentation.py:611
 msgid ""
 "The validation data could not be added: the revocation status of a "
 "certificate could not be obtained. The technical log has the details."
@@ -1877,62 +1937,62 @@ msgstr ""
 "Manan atikurqanchu chiqaqchay willakuykunata yapayta: manan tarikurqanchu "
 "huk certificado anulasqa kasqanta. Registropi astawan willakuy kachkan."
 
-#: src/berigna/ui/presentation.py:614
+#: src/berigna/ui/presentation.py:615
 msgid "The document time-stamp could not be added."
 msgstr "Manan atikurqanchu qillqaq pacha sellonta yapayta."
 
-#: src/berigna/ui/presentation.py:624
+#: src/berigna/ui/presentation.py:625
 msgid "Checking the trusted list…"
 msgstr "Iñisqa listata qhawarishan…"
 
-#: src/berigna/ui/presentation.py:628
+#: src/berigna/ui/presentation.py:629
 msgid "Not available"
 msgstr "Manan kanchu"
 
-#: src/berigna/ui/presentation.py:629
+#: src/berigna/ui/presentation.py:630
 msgid "Only the root certificates included in berigna are used."
 msgstr "berignawan hamuq saphi certificadokunallam llamk'achikun."
 
-#: src/berigna/ui/presentation.py:633
+#: src/berigna/ui/presentation.py:634
 #, python-brace-format
 msgid "List {sequence}, issued on {date}"
 msgstr "Lista {sequence}, {date} p'unchawpi qusqa"
 
-#: src/berigna/ui/presentation.py:637
+#: src/berigna/ui/presentation.py:638
 #, python-brace-format
 msgid "Valid until {date}. {n} accredited certification authority."
 msgid_plural "Valid until {date}. {n} accredited certification authorities."
 msgstr[0] "{date} p'unchawkama allin. {n} chiqaqchasqa certificación entidad."
 
-#: src/berigna/ui/presentation.py:647
+#: src/berigna/ui/presentation.py:648
 msgid "Smart Card Service (pcscd)"
 msgstr "Tarjetakunaq servicion (pcscd)"
 
-#: src/berigna/ui/presentation.py:648
+#: src/berigna/ui/presentation.py:649
 msgid "Card Reader"
 msgstr "Tarjeta lector"
 
-#: src/berigna/ui/presentation.py:650
+#: src/berigna/ui/presentation.py:651
 msgid "Signing Certificate"
 msgstr "Firmanapaq certificado"
 
-#: src/berigna/ui/presentation.py:651
+#: src/berigna/ui/presentation.py:652
 msgid "Trust and Revocation"
 msgstr "Iñiy, anulasqa kaypas"
 
-#: src/berigna/ui/presentation.py:652
+#: src/berigna/ui/presentation.py:653
 msgid "Time-Stamping Authority"
 msgstr "Pacha sello churaq"
 
-#: src/berigna/ui/presentation.py:676
+#: src/berigna/ui/presentation.py:677
 msgid "Not checked: an earlier step failed."
 msgstr "Manan qhawarisqachu, ñawpaq kaq pantasqanrayku."
 
-#: src/berigna/ui/presentation.py:681
+#: src/berigna/ui/presentation.py:682
 msgid "The service is running."
 msgstr "Servicioqa llamk'ashanmi."
 
-#: src/berigna/ui/presentation.py:683
+#: src/berigna/ui/presentation.py:684
 msgid ""
 "The service is not running. Install it and start it: sudo apt install pcscd "
 "&& sudo systemctl enable --now pcscd.socket"
@@ -1940,12 +2000,12 @@ msgstr ""
 "Servicioqa manan llamk'ashanchu. Churay, kawsachiypas: sudo apt install "
 "pcscd && sudo systemctl enable --now pcscd.socket"
 
-#: src/berigna/ui/presentation.py:688
+#: src/berigna/ui/presentation.py:689
 #, python-brace-format
 msgid "Connected: {readers}."
 msgstr "Tinkusqa: {readers}."
 
-#: src/berigna/ui/presentation.py:691
+#: src/berigna/ui/presentation.py:692
 msgid ""
 "A card reader is plugged in, but the smart card service cannot open it. "
 "Unplug it and plug it in again."
@@ -1953,17 +2013,17 @@ msgstr ""
 "Huk lectorqa tinkusqam, ichaqa tarjetakunaq servicionqa manan kichayta "
 "atinchu. T'aqay, hinaspa wakmanta tinkuchiy."
 
-#: src/berigna/ui/presentation.py:694
+#: src/berigna/ui/presentation.py:695
 msgid "No card reader is connected. Connect a USB smart card reader."
 msgstr ""
 "Manan ni huk lectorpas tinkusqachu. Huk USB tarjeta lectorta tinkuchiy."
 
-#: src/berigna/ui/presentation.py:697
+#: src/berigna/ui/presentation.py:698
 #, python-brace-format
 msgid "A DNIe is in {reader}."
 msgstr "{reader} nisqapi huk DNIe kashan."
 
-#: src/berigna/ui/presentation.py:700
+#: src/berigna/ui/presentation.py:701
 #, python-brace-format
 msgid ""
 "The card in the reader is not a supported DNIe (ATR {atr}). Only the DNIe "
@@ -1972,11 +2032,11 @@ msgstr ""
 "Lectorpi kaq tarjetaqa manan llamk'aq DNIechu (ATR {atr}). Kunanqa 2 versión "
 "DNIe nisqallam chaskikun."
 
-#: src/berigna/ui/presentation.py:703
+#: src/berigna/ui/presentation.py:704
 msgid "There is no card in the reader. Insert your DNIe."
 msgstr "Lectorpiqa manan ni huk tarjetapas kanchu. DNIeykita satiy."
 
-#: src/berigna/ui/presentation.py:709
+#: src/berigna/ui/presentation.py:710
 #, python-brace-format
 msgid ""
 "{signer}: the certificate expired on {date}. Renew it on RENIEC's Ciudadano "
@@ -1985,7 +2045,7 @@ msgstr ""
 "{signer}: certificadoq pachan {date} p'unchawpi tukurqan. RENIECpa Ciudadano "
 "Digital plataformanpi musuqchay."
 
-#: src/berigna/ui/presentation.py:714
+#: src/berigna/ui/presentation.py:715
 #, python-brace-format
 msgid ""
 "{signer}: the certificate expires on {date}, in {n} day. Renew it on "
@@ -1997,21 +2057,21 @@ msgstr[0] ""
 "{signer}: certificadoq pachan {date} p'unchawpi tukukunqa, {n} "
 "p'unchawmanta. RENIECpa Ciudadano Digital plataformanpi musuqchay."
 
-#: src/berigna/ui/presentation.py:720
+#: src/berigna/ui/presentation.py:721
 #, python-brace-format
 msgid "{signer}, valid until {date}."
 msgstr "{signer}, {date} p'unchawkama allin."
 
-#: src/berigna/ui/presentation.py:723
+#: src/berigna/ui/presentation.py:724
 msgid "Your certificate is trusted and was not revoked (checked online)."
 msgstr "Certificadoykiqa iñisqam, manataq anulasqachu (internetpi qhawarisqa)."
 
-#: src/berigna/ui/presentation.py:725
+#: src/berigna/ui/presentation.py:726
 msgid "Revocation was not checked: berigna is working without network access."
 msgstr ""
 "Anulasqa kasqanqa manan qhawarisqachu: berignaqa mana llikayuq llamk'ashan."
 
-#: src/berigna/ui/presentation.py:727
+#: src/berigna/ui/presentation.py:728
 msgid ""
 "RENIEC could not be asked whether your certificate is revoked. Check the "
 "connection; meanwhile only basic signatures (B-B) are possible."
@@ -2019,11 +2079,11 @@ msgstr ""
 "Manan atikurqanchu RENIECta tapuyta certificadoyki anulasqa kasqanta. "
 "Tinkuyta qhawariy; chaykamaqa sapalla firmallam (B-B) atikun."
 
-#: src/berigna/ui/presentation.py:732
+#: src/berigna/ui/presentation.py:733
 msgid "The time-stamping authority answered and is trusted."
 msgstr "Pacha sello churaqqa kutichirqanmi, iñisqataqmi."
 
-#: src/berigna/ui/presentation.py:735
+#: src/berigna/ui/presentation.py:736
 msgid ""
 "No time-stamping authority is configured: only basic signatures (B-B) are "
 "possible. Configure one in Preferences → Network."
@@ -2031,47 +2091,47 @@ msgstr ""
 "Manan ni huk pacha sello churaqpas churasqachu: sapalla firmallam (B-B) "
 "atikun. Akllanakuna → Llika nisqapi churay."
 
-#: src/berigna/ui/presentation.py:738
+#: src/berigna/ui/presentation.py:739
 msgid "Not checked: berigna is working without network access."
 msgstr "Manan qhawarisqachu: berignaqa mana llikayuq llamk'ashan."
 
-#: src/berigna/ui/presentation.py:744
+#: src/berigna/ui/presentation.py:745
 #, python-brace-format
 msgid "berigna {version} diagnosis, {moment}"
 msgstr "berigna {version} t'aqwiy, {moment}"
 
-#: src/berigna/ui/presentation.py:760
+#: src/berigna/ui/presentation.py:761
 msgid ""
 "Official build of noggalito. To check it, compare the package with the "
 "SHA-256 sums published on the website."
-msgstr "noggalitoq oficial ruwasqan. Chiqaqchanapaq, paqueteta web kitipi willakusqa SHA-256 nisqakunawan tupachiy."
+msgstr ""
+"noggalitoq oficial ruwasqan. Chiqaqchanapaq, paqueteta web kitipi willakusqa "
+"SHA-256 nisqakunawan tupachiy."
 
-#: src/berigna/ui/presentation.py:765
+#: src/berigna/ui/presentation.py:766
 msgid ""
 "Unofficial build: noggalito did not build it. The official version is "
 "installed from noggalito's package repository."
-msgstr "Mana oficialchu: manan noggalitochu ruwarqan. Oficial versiontaqa noggalitoq paquetenkuna repositorionmanta churakun."
+msgstr ""
+"Mana oficialchu: manan noggalitochu ruwarqan. Oficial versiontaqa noggalitoq "
+"paquetenkuna repositorionmanta churakun."
 
-#: src/berigna/ui/presentation.py:768
+#: src/berigna/ui/presentation.py:769
 msgid "Development version, run from the source code."
 msgstr "Wiñachinapaq version, código fuentemanta purichisqa."
 
-#: src/berigna/ui/presentation.py:775
+#: src/berigna/ui/presentation.py:776
 #, python-brace-format
 msgid "berigna {version} failure report, {moment}"
 msgstr "berigna {version} pantay willakuy, {moment}"
 
-#: src/berigna/ui/presentation.py:788
+#: src/berigna/ui/presentation.py:789
 msgid "Included in berigna"
 msgstr "berignawan hamuqkuna"
 
-#: src/berigna/ui/presentation.py:789
+#: src/berigna/ui/presentation.py:790
 msgid "From the INDECOPI trusted list"
 msgstr "INDECOPIpa iñisqa listanmanta"
-
-#: src/berigna/ui/presentation.py:790
-msgid "Added by you"
-msgstr "Qampa yapasqaykikuna"
 
 #: src/berigna/ui/presentation.py:813
 msgid "Intermediate"
@@ -2081,7 +2141,7 @@ msgstr "Chawpi"
 msgid "Root"
 msgstr "Saphi"
 
-#: src/berigna/ui/presentation.py:818
+#: src/berigna/ui/presentation.py:816
 #, python-brace-format
 msgid "{role} · valid until {date}"
 msgstr "{role} · {date} p'unchawkama allin"

@@ -20,7 +20,11 @@
     <list>
       <item><p><gui>INDECOPIpa iñisqa listan</gui> nisqaqa llamk'achkaq listap yupayninta, hayk'aq lluqsisqanta, hayk'akama allin kasqanta, hayk'a acreditasqa entidadkunata apasqantapas rikuchin. <gui style="button">Kunan musuqchay</gui> nisqaqa chaypachalla uraqachin.</p></item>
       <item><p><gui>Iñisqa certificadokuna</gui> nisqaqa firmakunata qhawarinapaq saphi chawpi certificadokunatam listan, maymanta hamusqankuman hina t'aqasqa. Hukninmanta iskayrayaspaqa, SHA-256ninta oficial pukyuwan tupachikunmanmi.</p></item>
+      <item><p><gui style="button">Yapay…</gui> nisqaqa mana iskaynin pukyukunapi kaq saphi certificadotam yapan, ahinataq huk organizaciónpa certificación entidadninpa certificadonta. Certificadop archivonmi akllakun (<file>.pem</file>, <file>.crt</file>, <file>.cer</file> utaq <file>.der</file>), hukllam kanan, certificación entidadpataq kanan. berignaqa sutinta, hayk'akama allin kasqanta, SHA-256nintapas rikuchin, manaraq iñichkaspataq takyachiyta mañakun. Chay certificadokunaqa <gui>Qampa yapasqaykikuna</gui> nisqapim rikhurinku; sapankaq tachu botonninqa chay certificadoman iñiyta saqin.</p></item>
     </list>
+    <note style="warning">
+      <p>Yapasqa certificadomanta hamuq firmakunaqa chiqaq hina rikhurinku. Entidadpa oficial pukyunwan SHA-256ninta tupachispallam certificadotaqa yapana. Chiqaqchaypa lluqsiyninpas, JSON PDF willakuykunapas yapasqa certificado llamk'achisqa kaptinqa ninkum.</p>
+    </note>
     <p>Lista mana uraqachikuptin utaq firman mana chiqaq kaptinqa, berignaqa apasqan saphi certificadokunatam llamk'achishallan, chaytataq willan. Lista mana kunanpaq kaptinpas kikillantaq.</p>
   </section>
 </page>

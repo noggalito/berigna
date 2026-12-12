@@ -226,7 +226,7 @@ def test_trusted_list_extends_the_store(
     def script(app: BerignaApplication) -> Generator[None, None, None]:
         yield from wait_until(lambda: app.tsl is not None, 10)
         bundled = len(TrustStore.load_bundled().entries)
-        assert len(app._trust_store().entries) == bundled + 1  # the CA of the list
+        assert len(app.trust_store().entries) == bundled + 1  # the CA of the list
         dialog = yield from _open(app)
         dialog.toast = toasts.append  # type: ignore[method-assign]
         assert dialog.tsl_row.get_title().startswith("Lista 7, emitida el ")
@@ -260,7 +260,7 @@ def test_without_a_trusted_list(
         yield from wait_until(lambda: app.tsl is not None, 10)
         dialog = yield from _open(app)
         assert dialog.tsl_row.get_title() == "No disponible"
-        assert len(app._trust_store().entries) == len(TrustStore.load_bundled().entries)
+        assert len(app.trust_store().entries) == len(TrustStore.load_bundled().entries)
 
     drive(app, script)
 
@@ -334,3 +334,61 @@ def test_tsa_credentials(readers: FakeReaders, pki: Pki) -> None:
         "No se pueden guardar el usuario y la contraseña: el llavero de la sesión no está "
         "disponible.",
     ]
+
+
+def test_user_adds_and_removes_a_root_certificate(app: BerignaApplication, tmp_path: Path) -> None:
+    """RF-061: the user sees the certificate and its SHA-256 and confirms before berigna trusts
+    it; it is listed apart, flagged in the reports, and can be removed."""
+    from cryptography.hazmat.primitives import serialization
+
+    from support.pki import build_pki
+
+    other = build_pki().root
+    pem = tmp_path / "otra-ca.pem"
+    pem.write_bytes(other.public_bytes(serialization.Encoding.PEM))
+    der = tmp_path / "otra-ca.cer"
+    der.write_bytes(other.public_bytes(serialization.Encoding.DER))
+    known = tmp_path / "conocida.pem"
+    known.write_bytes(
+        app.trust_store().entries[0].certificate.public_bytes(serialization.Encoding.PEM)
+    )
+    toasts: list[str] = []
+
+    def script(app: BerignaApplication) -> Generator[None, None, None]:
+        dialog = yield from _open(app)
+        dialog.toast = toasts.append  # type: ignore[method-assign]
+        titles = [row.get_title() for row in dialog._store_rows]
+
+        dialog.offer_anchor(tmp_path / "no-existe.pem")
+        dialog.offer_anchor(known)  # the root of the test PKI: already trusted
+        assert dialog.anchor_dialog is None
+
+        dialog.offer_anchor(pem)
+        assert dialog.anchor_dialog is not None
+        body = dialog.anchor_dialog.get_body()
+        assert "TEST ECERNEP ROOT" in body
+        assert "SHA-256 " in body
+        dialog.anchor_dialog.emit("response", "cancel")
+        assert not app.trust_store().contains(other)
+
+        dialog.offer_anchor(der)
+        assert dialog.anchor_dialog is not None
+        dialog.anchor_dialog.emit("response", "trust")
+        store = app.trust_store()
+        assert store.is_user_anchor(other)
+        assert [row.get_title() for row in dialog._store_rows] == [*titles, "Añadidos por ti"]
+
+        sha256 = next(entry.sha256 for entry in store.entries if entry.user_added)
+        dialog.remove_anchor(sha256)
+        assert not app.trust_store().contains(other)
+        assert [row.get_title() for row in dialog._store_rows] == titles
+        yield
+
+    drive(app, script)
+    assert toasts == [
+        "no-existe.pem no es el certificado de una autoridad de certificación.",
+        "Ese certificado ya es de confianza.",
+        "Certificado añadido.",
+        "Ya no se confía en el certificado.",
+    ]
+    assert not list(app.anchors_dir().glob("*.pem"))

@@ -24,11 +24,18 @@ from berigna.core.appearance import (  # noqa: E402
     store_image,
     stored_image,
 )
-from berigna.core.errors import AppearanceError, BerignaError  # noqa: E402
+from berigna.core.errors import AppearanceError, BerignaError, InvalidAnchorError  # noqa: E402
 from berigna.core.net.proxy import ProxyMode, valid_proxy_url  # noqa: E402
 from berigna.core.net.tsa import sends_credentials_safely  # noqa: E402
-from berigna.core.report.explanations import explain_error  # noqa: E402
+from berigna.core.report.explanations import display_name, explain_error  # noqa: E402
+from berigna.core.trust import (  # noqa: E402
+    TrustedCertificate,
+    add_user_anchor,
+    read_anchor,
+    remove_user_anchor,
+)
 from berigna.core.trust.cache import TslRefresh  # noqa: E402
+from berigna.core.trust.store import MAX_ANCHOR_BYTES  # noqa: E402
 from berigna.core.validation.tsa import probe_trusted  # noqa: E402
 from berigna.ui import presentation  # noqa: E402
 from berigna.ui.credentials import Credentials, KeyringError  # noqa: E402
@@ -533,14 +540,24 @@ class PreferencesDialog(Adw.PreferencesDialog):
         self.show_tsl(self._app.tsl)
         page.add(tsl)
 
+        self.add_anchor = Gtk.Button(
+            label=_("_Add…"),
+            use_underline=True,
+            tooltip_text=_("Add a Root Certificate"),
+            valign=Gtk.Align.CENTER,
+        )
+        self.add_anchor.add_css_class("flat")
+        self.add_anchor.connect("clicked", lambda _b: self._choose_anchor())
         self.store_group = Adw.PreferencesGroup(
             title=_("Trusted Certificates"),
             description=_(
                 "The root and intermediate certificates against which signatures are checked. "
                 "Compare the SHA-256 with the official source if in doubt."
             ),
+            header_suffix=self.add_anchor,
         )
         self._store_rows: list[Adw.ExpanderRow] = []
+        self.anchor_dialog: Adw.AlertDialog | None = None
         self.show_store()
         page.add(self.store_group)
         return page
@@ -552,14 +569,110 @@ class PreferencesDialog(Adw.PreferencesDialog):
         self._store_rows = []
         for title, certificates in presentation.trust_store_view(self._app.trust_store()):
             expander = Adw.ExpanderRow(title=brand_markup(title), subtitle=str(len(certificates)))
-            for name, details in certificates:
+            for name, details, sha256 in certificates:
                 row = Adw.ActionRow(
                     title=name, subtitle=details, subtitle_lines=0, use_markup=False
                 )
                 row.set_subtitle_selectable(True)
+                if title == _("Added by you"):
+                    remove = named(
+                        Gtk.Button(
+                            icon_name="user-trash-symbolic",
+                            tooltip_text=_("Stop Trusting This Certificate"),
+                            valign=Gtk.Align.CENTER,
+                        )
+                    )
+                    remove.add_css_class("flat")
+                    remove.connect("clicked", lambda _b, h=sha256: self.remove_anchor(h))
+                    row.add_suffix(remove)
                 expander.add_row(row)
             self.store_group.add(expander)
             self._store_rows.append(expander)
+
+    def _choose_anchor(self) -> None:
+        certificates = Gtk.FileFilter()
+        certificates.set_name(_("Certificates"))
+        for pattern in ("*.pem", "*.crt", "*.cer", "*.der"):
+            certificates.add_suffix(pattern[2:])
+        for mime in ("application/x-x509-ca-cert", "application/pkix-cert"):
+            certificates.add_mime_type(mime)
+        filters = Gio.ListStore.new(Gtk.FileFilter)
+        filters.append(certificates)
+        dialog = Gtk.FileDialog(
+            title=_("Add a Root Certificate"), filters=filters, default_filter=certificates
+        )
+
+        def chosen(dialog: Gtk.FileDialog, result: Gio.AsyncResult) -> None:
+            try:
+                file = dialog.open_finish(result)
+            except GLib.Error:  # dismissed by the user
+                return
+            if file.get_path():
+                self.offer_anchor(Path(file.get_path()))
+
+        dialog.open(self.get_root(), None, chosen)
+
+    def offer_anchor(self, source: Path) -> None:
+        """Show the certificate in ``source`` and ask before trusting it (RF-061, AM-08): the
+        user sees what it is and its SHA-256, and that reports will say it was added."""
+        try:
+            with source.open("rb") as handle:
+                certificate = read_anchor(handle.read(MAX_ANCHOR_BYTES + 1))
+        except (InvalidAnchorError, OSError):
+            self.toast(
+                _("{name} is not the certificate of a certification authority.").format(
+                    name=source.name
+                )
+            )
+            return
+        if self._app.trust_store().contains(certificate):
+            self.toast(_("That certificate is already trusted."))
+            return
+        entry = TrustedCertificate(certificate, "root", "usuario", user_added=True)
+        dialog = Adw.AlertDialog(
+            heading=_("Trust This Certificate?"),
+            body=_(
+                "Signatures that depend on it will be shown as valid. Add it only if you "
+                "compared its SHA-256 with the official source of the authority. Verification "
+                "results and reports will say that a certificate you added was used."
+            )
+            + "\n\n"
+            + display_name(certificate.subject)
+            + "\n"
+            + presentation.certificate_details(entry),
+        )
+        dialog.add_response("cancel", _("_Cancel"))
+        dialog.add_response("trust", _("_Trust"))
+        dialog.set_response_appearance("trust", Adw.ResponseAppearance.DESTRUCTIVE)
+        dialog.set_default_response("cancel")
+        dialog.set_close_response("cancel")
+
+        def answered(_dialog: Adw.AlertDialog, response: str) -> None:
+            self.anchor_dialog = None
+            if response == "trust":
+                self.trust_anchor(entry)
+
+        dialog.connect("response", answered)
+        self.anchor_dialog = dialog
+        dialog.present(self)
+
+    def trust_anchor(self, entry: TrustedCertificate) -> None:
+        try:
+            add_user_anchor(self._app.anchors_dir(), entry.certificate)
+        except OSError:
+            self.toast(_("The certificate could not be saved."))
+            return
+        self.show_store()
+        self.toast(_("Certificate added."))
+
+    def remove_anchor(self, sha256: str) -> None:
+        try:
+            remove_user_anchor(self._app.anchors_dir(), sha256)
+        except OSError:
+            self.toast(_("The certificate could not be removed."))
+            return
+        self.show_store()
+        self.toast(_("The certificate is no longer trusted."))
 
     def show_tsl(self, result: TslRefresh | None) -> None:
         title, subtitle = presentation.tsl_status(result)

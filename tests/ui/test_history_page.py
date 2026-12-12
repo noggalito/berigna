@@ -138,9 +138,9 @@ def test_trusted_certificates(pki: Pki, tmp_path: Path) -> None:
     assert list(groups) == ["Incluidos en berigna", "Añadidos por ti"]
     bundled = groups["Incluidos en berigna"]
     assert len(bundled) == 7
-    names = [name for name, _details in bundled]
+    names = [row.name for row in bundled]
     assert names.count("ECEP-RENIEC CA Class 3") == 2
-    root_3 = dict(bundled)["ECERNEP PERU CA ROOT 3"]
+    root_3 = {row.name: row.details for row in bundled}["ECERNEP PERU CA ROOT 3"]
     assert root_3.startswith("Raíz · vigente hasta el 2042-08-1")
     assert root_3.endswith(
         "SHA-256 9650 8217 C36F 3BBC 556E 2E07 D7AB 50C4 0DA8 027C 3882 3581 3322 E41B 87A5 68BE"
@@ -153,7 +153,7 @@ def test_a_listed_intermediate_is_shown_as_what_it_is(pki: Pki) -> None:
     from berigna.core.trust import TrustedCertificate, TrustStore
 
     store = TrustStore([TrustedCertificate(pki.ca, "root", "TSL")])
-    [(title, [(name, details)])] = trust_store_view(store)
+    [(title, [(name, details, _sha256)])] = trust_store_view(store)
     assert title == "De la lista de confianza de INDECOPI"
     assert name == "TEST ECEP CA Class 2"
     assert details.startswith("Intermedio · vigente hasta el ")

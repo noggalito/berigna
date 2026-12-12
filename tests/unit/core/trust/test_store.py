@@ -15,7 +15,8 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.x509.oid import NameOID
 
 from berigna.core.errors import InvalidAnchorError, TrustStoreIntegrityError
-from berigna.core.trust import TrustStore
+from berigna.core.trust import TrustStore, add_user_anchor, read_anchor, remove_user_anchor
+from berigna.core.trust.store import MAX_ANCHOR_BYTES
 
 ROOT_3 = "96508217c36f3bbc556e2e07d7ab50c40da8027c388235813322e41b87a568be"
 CLASS_2_II = "ec94327a45c45a928104d389b352576918b8c072327204e15e1f88547d860a42"
@@ -174,3 +175,105 @@ def test_both_class_3_authorities_are_bundled() -> None:
     ]
     [root_3_class_3] = [c for c in class_3 if c.issuer == ecep.subject]
     root_3_class_3.verify_directly_issued_by(ecep)
+
+
+# -- Anchors added from Preferences (RF-061) -----------------------------------------------------
+
+
+def test_read_anchor_takes_pem_and_der(tmp_path: Path) -> None:
+    pem = _make_cert(tmp_path, "CA PROPIA", ca=True).read_bytes()
+    certificate = read_anchor(pem)
+    assert read_anchor(certificate.public_bytes(serialization.Encoding.DER)) == certificate
+
+
+@pytest.mark.parametrize(
+    "data",
+    [b"", b"no es un certificado", b"-----BEGIN CERTIFICATE-----\nAAAA\n-----END CERTIFICATE-----"],
+)
+def test_read_anchor_refuses_what_is_not_a_certificate(data: bytes) -> None:
+    with pytest.raises(InvalidAnchorError, match="not a certificate"):
+        read_anchor(data)
+
+
+def test_read_anchor_refuses_an_end_entity(tmp_path: Path) -> None:
+    with pytest.raises(InvalidAnchorError, match="not a CA"):
+        read_anchor(_make_cert(tmp_path, "NO ES CA", ca=False).read_bytes())
+
+
+def test_read_anchor_refuses_several_certificates(tmp_path: Path) -> None:
+    """A bundle would trust more than the one certificate the user saw and confirmed."""
+    one = _make_cert(tmp_path, "UNA", ca=True).read_bytes()
+    two = _make_cert(tmp_path, "OTRA", ca=True).read_bytes()
+    with pytest.raises(InvalidAnchorError, match="more than one"):
+        read_anchor(one + two)
+
+
+def test_read_anchor_refuses_a_large_file() -> None:
+    with pytest.raises(InvalidAnchorError, match="larger"):
+        read_anchor(b"0" * (MAX_ANCHOR_BYTES + 1))
+
+
+def test_added_anchor_is_trusted_and_can_be_removed(tmp_path: Path) -> None:
+    certificate = read_anchor(_make_cert(tmp_path, "CA PROPIA", ca=True).read_bytes())
+    user_dir = tmp_path / "trust"
+    path = add_user_anchor(user_dir, certificate)
+    sha256 = path.stem
+    assert path.name == f"{sha256}.pem"
+    assert user_dir.stat().st_mode & 0o777 == 0o700
+    store = TrustStore.load_bundled().with_user_anchors(user_dir)
+    assert store.is_user_anchor(certificate)
+    assert store.contains(certificate)
+    assert remove_user_anchor(user_dir, sha256.upper())
+    assert not remove_user_anchor(user_dir, sha256)
+    assert not TrustStore.load_bundled().with_user_anchors(user_dir).contains(certificate)
+
+
+def test_add_user_anchor_refuses_an_end_entity(tmp_path: Path) -> None:
+    pem = _make_cert(tmp_path, "NO ES CA", ca=False).read_bytes()
+    certificate = x509.load_pem_x509_certificate(pem)
+    with pytest.raises(InvalidAnchorError):
+        add_user_anchor(tmp_path / "trust", certificate)
+    assert not (tmp_path / "trust").exists()
+
+
+def test_remove_finds_an_anchor_copied_by_hand(tmp_path: Path) -> None:
+    user_dir = tmp_path / "trust"
+    user_dir.mkdir()
+    path = _make_cert(user_dir, "a mano", ca=True)
+    certificate = read_anchor(path.read_bytes())
+    (user_dir / "basura.pem").write_bytes(b"no")
+    store = TrustStore.load_bundled().with_user_anchors(user_dir, strict=False)
+    [sha256] = [entry.sha256 for entry in store.entries if entry.user_added]
+    assert remove_user_anchor(user_dir, sha256)
+    assert not path.exists()
+    assert (user_dir / "basura.pem").exists()
+    assert (
+        not TrustStore.load_bundled()
+        .with_user_anchors(user_dir, strict=False)
+        .contains(certificate)
+    )
+
+
+def test_lenient_store_leaves_out_what_is_not_an_anchor(tmp_path: Path) -> None:
+    """In the application one stray file must not stop every verification."""
+    user_dir = tmp_path / "usuario"
+    user_dir.mkdir()
+    _make_cert(user_dir, "CA PROPIA", ca=True)
+    _make_cert(user_dir, "NO ES CA", ca=False)
+    (user_dir / "basura.pem").write_bytes(b"no")
+    store = TrustStore.load_bundled().with_user_anchors(user_dir, strict=False)
+    assert _common_names([e.certificate for e in store.entries if e.user_added]) == {"CA PROPIA"}
+    with pytest.raises(InvalidAnchorError):
+        TrustStore.load_bundled().with_user_anchors(user_dir)
+
+
+def test_an_anchor_already_trusted_is_not_repeated(tmp_path: Path) -> None:
+    store = TrustStore.load_bundled()
+    root = next(entry for entry in store.entries if entry.sha256 == ROOT_3)
+    user_dir = tmp_path / "usuario"
+    user_dir.mkdir()
+    (user_dir / "root3.pem").write_bytes(root.certificate.public_bytes(serialization.Encoding.PEM))
+    (user_dir / "copia.pem").write_bytes(root.certificate.public_bytes(serialization.Encoding.PEM))
+    extended = store.with_user_anchors(user_dir)
+    assert len(extended.entries) == len(store.entries)
+    assert not extended.is_user_anchor(root.certificate)
