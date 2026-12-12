@@ -195,6 +195,7 @@ def _spec(
     context: Context,
     dss: tuple[list[Any], list[Any], list[Any]],
     adobe: tuple[list[Any], list[Any]],
+    signed_data: cms.SignedData | None = None,
 ) -> SignatureValidationSpec:
     """The validation settings of one file: the certificates of the store and the document as
     known, and the revocation data of the document (DSS and Adobe) plus the caller's."""
@@ -202,7 +203,8 @@ def _spec(
     dss_certs, dss_ocsps, dss_crls = dss
     ocsps = [*dss_ocsps, *adobe[0], *context.extra_ocsps]
     crls = [*dss_crls, *adobe[1], *context.extra_crls]
-    return _spec_of(context, [*store.intermediates, *dss_certs], ocsps, crls)
+    carried = [c.chosen for c in signed_data["certificates"]] if signed_data is not None else []
+    return _spec_of(context, [*store.intermediates, *dss_certs], ocsps, crls, carried)
 
 
 def _validate_timestamp(
@@ -234,7 +236,7 @@ def _validate_signature(
     """The ETSI validation proper: basic process, or the LTA one when the signature has a
     time-stamp."""
     timestamp: TimestampReport | None = None
-    spec = _spec(context, dss, _adobe_revinfo(sig.signed_data))
+    spec = _spec(context, dss, _adobe_revinfo(sig.signed_data), sig.signed_data)
     tst = signature_tst(sig.signer_info)
     tst_imprint = signature_tst_digest(sig.signer_info)
     if tst is None or tst_imprint is None:
