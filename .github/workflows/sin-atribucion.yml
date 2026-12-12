@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-FileCopyrightText: 2026 noggalito
+# Fails when the title or the description of a pull request carries an AI attribution line
+# (co-author trailer, "generated with/by" footer or robot emoji). The commit-msg hook covers
+# the commits; this covers the text that reaches GitHub without going through git. The text
+# goes through the environment, never into the script, so it cannot inject commands.
+name: sin-atribucion
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  sin-atribucion:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Título y descripción sin atribución de IA
+        env:
+          TITULO: ${{ github.event.pull_request.title }}
+          CUERPO: ${{ github.event.pull_request.body }}
+        run: |
+          ia='(claude|anthropic|openai|chatgpt|gpt-?[0-9]|copilot|gemini|antigravity|codex|opencode|cursor|aider|devin|deepseek|glm|qwen|kimi)'
+          patron="co-authored-by:.*$ia|generated (with|by) .*($ia|\\bai\\b)|🤖|claude\\.(ai|com)/(code|claude-code)"
+          if printf '%s\n%s\n' "$TITULO" "$CUERPO" | grep -Eiq -- "$patron"; then
+            echo "::error::El título o la descripción del PR llevan atribución de IA. Quitarla y editar el PR."
+            exit 1
+          fi
