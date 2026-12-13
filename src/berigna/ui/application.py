@@ -77,22 +77,25 @@ class BerignaApplication(Adw.Application):
         tsl_download: Download | None = None,
         appearance_dir: Path | None = None,
         history_path: Path | None = None,
+        anchors_dir: Path | None = None,
         online: bool = True,
         unique: bool = True,
     ) -> None:
         """Without ``trust_store``, the bundled store is extended with the INDECOPI trusted
-        list, refreshed in the background at startup (ADR-0014)."""
+        list, refreshed in the background at startup (ADR-0014). Either way, the anchors the
+        user added in Preferences (RF-061) are added on top."""
         flags = Gio.ApplicationFlags.HANDLES_OPEN
         if not unique:
             flags |= Gio.ApplicationFlags.NON_UNIQUE
         super().__init__(application_id=APPLICATION_ID, flags=flags)
         self._status_source = status_source
-        self._trust_store = trust_store or self._default_store
+        self._base_store = trust_store or self._default_store
         self._uses_tsl = trust_store is None
         self._tsl_cache = tsl_cache
         self._tsl_download = tsl_download
         self._appearance_dir = appearance_dir
         self._history_path = history_path
+        self._anchors_dir = anchors_dir
         self.tsl: TslRefresh | None = None
         self.preferences: PreferencesDialog | None = None
         self._open_token = open_token or _open_dnie
@@ -176,7 +179,7 @@ class BerignaApplication(Adw.Application):
         if self.main_window is None:
             services = SigningServices(
                 open_token=self._open_token,
-                trust_store=self._trust_store,
+                trust_store=self.trust_store,
                 timestamper=self.timestamper,
                 settings=self.settings,
                 online=self._online,
@@ -190,8 +193,15 @@ class BerignaApplication(Adw.Application):
     # -- Trust store and trusted list (RF-061, ADR-0014) ----------------------------------------
 
     def trust_store(self) -> TrustStore:
-        """The store in use now: bundled anchors, plus the trusted list once loaded."""
-        return self._trust_store()
+        """The store in use now: bundled anchors, plus the trusted list once loaded, plus the
+        anchors the user added (a file there that is not a CA certificate is left out)."""
+        return self._base_store().with_user_anchors(self.anchors_dir(), strict=False)
+
+    def anchors_dir(self) -> Path:
+        """Where the anchors added by the user are kept (RF-061, configuracion-y-datos §1)."""
+        if self._anchors_dir is None:
+            self._anchors_dir = data_directory() / "trust"
+        return self._anchors_dir
 
     @property
     def online(self) -> bool:
@@ -271,7 +281,7 @@ class BerignaApplication(Adw.Application):
     ) -> tuple[Verification, TrustStore]:
         """Verify a signed document now, online unless disabled (called from a worker
         thread); ``content`` is the file a detached signature signs."""
-        store = self._trust_store()
+        store = self.trust_store()
         timeout = float(self.settings.get_uint("network-timeout")) if self.settings else 10.0
         verification = verify_document(
             data, store, content=content, online=self._online, timeout=timeout, kind=kind

@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-UX-001 |
-| Versión | 0.8.3 |
+| Versión | 0.9.0 |
 | Estado | Borrador (bocetos de baja fidelidad) |
-| Fecha | 2026-12-11 |
+| Fecha | 2026-12-12 |
 | Responsable | noggalito |
 
 ## 1. Principios de UX
@@ -221,7 +221,7 @@ Implementado en la Fase 3, incremento 6 (CU-07, RF-007). Se abre desde el menú 
 
 ## 4.5 Historial y certificados de confianza
 
-Implementados en la Fase 3, incremento 6. Historial (RF-082; menú principal → Historial, Ctrl+H): las firmas, las firmas de lote y las verificaciones, la más reciente primero, con búsqueda por nombre, firmante o SHA-256, "Exportar a CSV" y "Borrar el historial" (con confirmación). Se activa o desactiva, y se elige guardar la ruta completa, en Preferencias → General → Historial. Certificados de confianza (RF-060): Preferencias → Confianza, agrupados por origen (incluidos en berigna, de la lista de INDECOPI, añadidos por el usuario), con el papel, la vigencia, la jerarquía y el SHA-256 seleccionable.
+Implementados en la Fase 3, incremento 6. Historial (RF-082; menú principal → Historial, Ctrl+H): las firmas, las firmas de lote y las verificaciones, la más reciente primero, con búsqueda por nombre, firmante o SHA-256, "Exportar a CSV" y "Borrar el historial" (con confirmación). Se activa o desactiva, y se elige guardar la ruta completa, en Preferencias → General → Historial. Certificados de confianza (RF-060): Preferencias → Confianza, agrupados por origen (incluidos en berigna, de la lista de INDECOPI, añadidos por el usuario), con el papel, la vigencia, la jerarquía y el SHA-256 seleccionable. "Añadir…" (RF-061, hecho el 2026-12-12) abre un certificado `.pem`, `.crt`, `.cer` o `.der`, que debe ser uno solo y de una CA; muestra su nombre, vigencia y SHA-256 y pide confirmar en un diálogo cuyo botón "Confiar" tiene la apariencia de acción peligrosa. Un certificado que ya es de confianza no se repite. Cada certificado añadido lleva un botón para dejar de confiar en él, sin confirmación, porque solo quita confianza.
 
 ## 5. Pendientes
 
