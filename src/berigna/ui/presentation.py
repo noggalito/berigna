@@ -6,6 +6,7 @@ import datetime as dt
 import gettext
 from collections import Counter
 from dataclasses import dataclass
+from typing import NamedTuple
 
 from berigna.core.active_content import ActiveContent
 from berigna.core.build import Build
@@ -797,28 +798,38 @@ def _trust_source(entry: TrustedCertificate) -> str:
     return "tsl" if entry.hierarchy == "TSL" else "bundled"
 
 
-def trust_store_view(store: TrustStore) -> list[tuple[str, list[tuple[str, str]]]]:
-    """The certificates berigna trusts, by where they come from: (group title, [(name,
-    details)]). The details give the role, the validity and the SHA-256 in groups of four, to
-    compare with an official source."""
-    groups: list[tuple[str, list[tuple[str, str]]]] = []
+class TrustRow(NamedTuple):
+    name: str
+    details: str
+    sha256: str  # lowercase hexadecimal, to remove a certificate the user added
+
+
+def certificate_details(entry: TrustedCertificate) -> str:
+    """The role, the validity and the SHA-256 in groups of four, to compare with an official
+    source: what Preferences shows of a certificate and what the user confirms on adding one."""
+    certificate = entry.certificate
+    # What the certificate is, not its role: a CA listed in the TSL is an anchor even when it
+    # is an intermediate (ADR-0022).
+    role = _("Root") if certificate.subject == certificate.issuer else _("Intermediate")
+    until = certificate.not_valid_after_utc.astimezone().strftime("%Y-%m-%d")
+    fingerprint = " ".join(entry.sha256.upper()[i : i + 4] for i in range(0, len(entry.sha256), 4))
+    details = _("{role} · valid until {date}").format(role=role, date=until)
+    if entry.hierarchy and _trust_source(entry) == "bundled":
+        details += f" · {entry.hierarchy}"
+    return f"{details}\nSHA-256 {fingerprint}"
+
+
+def trust_store_view(store: TrustStore) -> list[tuple[str, list[TrustRow]]]:
+    """The certificates berigna trusts, by where they come from: (group title, rows)."""
+    groups: list[tuple[str, list[TrustRow]]] = []
     for key, title in TRUST_SOURCES:
-        rows = []
-        for entry in store.entries:
-            if _trust_source(entry) != key:
-                continue
-            certificate = entry.certificate
-            # What the certificate is, not its role: a CA listed in the TSL is an anchor even
-            # when it is an intermediate (ADR-0022).
-            role = _("Root") if certificate.subject == certificate.issuer else _("Intermediate")
-            until = certificate.not_valid_after_utc.astimezone().strftime("%Y-%m-%d")
-            fingerprint = " ".join(
-                entry.sha256.upper()[i : i + 4] for i in range(0, len(entry.sha256), 4)
+        rows = [
+            TrustRow(
+                display_name(entry.certificate.subject), certificate_details(entry), entry.sha256
             )
-            details = _("{role} · valid until {date}").format(role=role, date=until)
-            if entry.hierarchy and key == "bundled":
-                details += f" · {entry.hierarchy}"
-            rows.append((display_name(certificate.subject), f"{details}\nSHA-256 {fingerprint}"))
+            for entry in store.entries
+            if _trust_source(entry) == key
+        ]
         if rows:
             groups.append((_(title), sorted(rows)))
     return groups

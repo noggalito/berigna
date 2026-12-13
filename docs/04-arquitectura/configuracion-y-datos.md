@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-ARQ-003 |
-| Versión | 0.4.1 |
+| Versión | 0.5.0 |
 | Estado | Borrador |
-| Fecha | 2026-11-18 |
+| Fecha | 2026-12-12 |
 | Responsable | noggalito |
 
 ## 1. Ubicaciones (XDG)
@@ -14,7 +14,7 @@
 | --- | --- | --- | --- |
 | Preferencias | GSettings, esquema `com.noggalito.Berigna` (en dconf) | GVariant | No |
 | Almacén de confianza (incluido en el paquete) | Recurso del paquete Python: `berigna/core/trust/anchors/` (en el código fuente, `src/berigna/core/trust/anchors/`) | PEM y `manifest.json` con huellas SHA-256; el paquete `.deb` firmado protege su integridad | No |
-| Anclas añadidas por el usuario | `$XDG_DATA_HOME/berigna/trust/` (prevista: `TrustStore.with_user_anchors` existe, la interfaz para añadirlas no) | PEM | No |
+| Anclas añadidas por el usuario | `$XDG_DATA_HOME/berigna/trust/` (carpeta 0700; un `<SHA-256>.pem` por certificado, añadido o quitado en Preferencias → Confianza; un archivo que no sea un certificado de CA se ignora y queda en el registro técnico) | PEM | No |
 | TSL de INDECOPI | `$XDG_DATA_HOME/berigna/tsl/` (`core.trust.cache`) | XML firmado y número de secuencia aceptado | No |
 | Imágenes de la firma visible | `$XDG_DATA_HOME/berigna/apariencia/` (carpeta 0700): `rubrica.png` y `logotipo.png` (ADR-0018 §6) | PNG sin metadatos, archivos 0600 | Sí (la rúbrica) |
 | Perfiles de apariencia con nombre | Previstos (RF-081), en la misma carpeta | JSON | No |
