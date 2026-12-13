@@ -74,6 +74,10 @@ _DEVICE: dict[DeviceState, tuple[str, str]] = {
         "dialog-warning-symbolic",
         N_("The smart card service (pcscd) is not running"),
     ),
+    DeviceState.PCSC_NO_ACCESS: (
+        "dialog-warning-symbolic",
+        N_("The smart card service does not allow access from this session"),
+    ),
     DeviceState.NO_READER: ("media-removable-symbolic", N_("Connect a card reader")),
     DeviceState.NO_CARD: ("auth-smartcard-symbolic", N_("Insert your DNIe in the reader")),
     DeviceState.UNSUPPORTED_CARD: ("dialog-warning-symbolic", N_("This card is not supported")),
@@ -680,10 +684,17 @@ def diagnosis_text(result: DiagnosisResult) -> str:
     if step is Step.PCSC:
         if status is DiagnosisStatus.OK:
             return _("The service is running.")
-        return _(
-            "The service is not running. Install it and start it: "
-            "sudo apt install pcscd && sudo systemctl enable --now pcscd.socket"
-        )
+        if facts.get("access") == "denied":
+            text = _(
+                "The service is running, but it does not allow access from this session. Open "
+                "berigna from the desktop, not from a remote session or an SSH terminal."
+            )
+        else:
+            text = _(
+                "The service is not running. Install it and start it: "
+                "sudo apt install pcscd && sudo systemctl enable --now pcscd.socket"
+            )
+        return f"{text} (PC/SC {facts['pcsc']})" if "pcsc" in facts else text
     if step is Step.READER:
         if status is DiagnosisStatus.OK:
             return _("Connected: {readers}.").format(readers=facts.get("readers", ""))
@@ -748,10 +759,13 @@ def diagnosis_report(results: list[DiagnosisResult], version: str, system: str) 
         system,
         "",
     ]
+    lines = [mask_numbers(line) for line in lines]
     for result in results:
         mark = DIAGNOSIS_MARKS[result.status]
-        lines.append(f"[{mark}] {_(DIAGNOSIS_TITLES[result.step])}: {diagnosis_text(result)}")
-    return mask_numbers("\n".join(lines)) + "\n"
+        line = f"[{mark}] {_(DIAGNOSIS_TITLES[result.step])}: {diagnosis_text(result)}"
+        # The pcscd line holds no DNI, only the PC/SC code that masking would spoil (#139)
+        lines.append(line if result.step is Step.PCSC else mask_numbers(line))
+    return "\n".join(lines) + "\n"
 
 
 def build_note(kind: Build) -> str:

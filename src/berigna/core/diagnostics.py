@@ -78,11 +78,10 @@ def diagnose(
     validate_at = moment
     moment = moment or dt.datetime.now(dt.UTC)
     state = status.state if status is not None else DeviceState.PCSC_UNAVAILABLE
-    results = [
-        Result(Step.PCSC, Status.ERROR if state is DeviceState.PCSC_UNAVAILABLE else Status.OK)
-    ]
+    pcsc_failed = state in (DeviceState.PCSC_UNAVAILABLE, DeviceState.PCSC_NO_ACCESS)
+    results = [_pcsc(status, state) if pcsc_failed else Result(Step.PCSC, Status.OK)]
     readers = ", ".join(status.readers) if status is not None else ""
-    if state is DeviceState.PCSC_UNAVAILABLE:
+    if pcsc_failed:
         results.append(Result(Step.READER, Status.SKIPPED))
     elif state is DeviceState.NO_READER:
         # Plugged in but unseen: pcscd cannot open it (#100, Ubuntu after installing libccid)
@@ -120,6 +119,14 @@ def diagnose(
                 result.facts,
             )
     return results
+
+
+def _pcsc(status: DeviceStatus | None, state: DeviceState) -> Result:
+    """pcscd failed: down, or running but refusing this session (#139), with the PC/SC code."""
+    facts = {"access": "denied"} if state is DeviceState.PCSC_NO_ACCESS else {}
+    if status is not None and status.pcsc_result is not None:
+        facts["pcsc"] = f"{status.pcsc_result:#x}"
+    return Result(Step.PCSC, Status.ERROR, facts=facts)
 
 
 def usb_reader_present(root: Path = SYSFS_USB) -> bool:

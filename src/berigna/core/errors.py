@@ -88,9 +88,19 @@ class CardInUseError(TokenError):
 
 
 class PcscUnavailableError(TokenError):
-    """The PC/SC service (pcscd) is not reachable (RF-001)."""
+    """The PC/SC service (pcscd) is not reachable (RF-001). ``result`` is the PC/SC return
+    code, when there is one, for the support report."""
 
     code = "ERR-107"
+
+    def __init__(self, message: str, result: int | None = None) -> None:
+        super().__init__(message)
+        self.result = result
+
+
+class PcscAccessDeniedError(PcscUnavailableError):
+    """pcscd is running but refuses this client: with polkit, it serves only the active desktop
+    session, not SSH or remote sessions (#139)."""
 
 
 class CertificateUsageError(TokenError):

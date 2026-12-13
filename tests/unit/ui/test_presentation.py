@@ -35,6 +35,11 @@ from support.signed import sign, signed_with_revinfo
             "El servicio de tarjetas inteligentes (pcscd) no está en funcionamiento",
             False,
         ),
+        (
+            DeviceState.PCSC_NO_ACCESS,
+            "El servicio de tarjetas inteligentes no permite el acceso desde esta sesión",
+            False,
+        ),
         (DeviceState.NO_READER, "Conecta un lector de tarjetas", False),
         (DeviceState.NO_CARD, "Inserta tu DNIe en el lector", False),
         (DeviceState.UNSUPPORTED_CARD, "Tarjeta no compatible", False),

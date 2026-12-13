@@ -13,11 +13,25 @@ EXPIRES = dt.datetime(2027, 1, 21, 17, 37, tzinfo=dt.UTC).isoformat()
 SIGNER = {"signer": "QUISPE MAMANI ROSA FIR ****4321 hard", "expires": EXPIRES}
 
 
+def test_pcsc_failures_carry_their_code() -> None:
+    """#139: the PC/SC code goes into the text, and so into the report for support."""
+    denied = Result(Step.PCSC, Status.ERROR, facts={"access": "denied", "pcsc": "0x8010006a"})
+    outage = Result(Step.PCSC, Status.ERROR, facts={"pcsc": "0x8010001d"})
+    assert diagnosis_text(denied).endswith("(PC/SC 0x8010006a)")
+    assert "sudo apt" not in diagnosis_text(denied)
+    assert diagnosis_text(outage).endswith("(PC/SC 0x8010001d)")
+    assert diagnosis_text(Result(Step.PCSC, Status.ERROR)).endswith("pcscd.socket")
+
+
 @pytest.mark.parametrize(
     ("result", "start"),
     [
         (Result(Step.PCSC, Status.OK), "El servicio está activo"),
         (Result(Step.PCSC, Status.ERROR), "El servicio no está activo. Instálalo"),
+        (
+            Result(Step.PCSC, Status.ERROR, facts={"access": "denied", "pcsc": "0x8010006a"}),
+            "El servicio está activo, pero no permite el acceso desde esta sesión",
+        ),
         (Result(Step.READER, Status.OK, facts={"readers": "innovatech"}), "Conectado: innovatech"),
         (Result(Step.READER, Status.ERROR), "No hay ningún lector"),
         (
@@ -79,3 +93,10 @@ def test_report_masks_numbers() -> None:
     assert lines[1] == "Debian GNU/Linux 13 (trixie)"
     assert lines[3] == "[✓] Servicio de tarjetas inteligentes (pcscd): El servicio está activo."
     assert "12345678" not in report
+
+
+def test_report_keeps_the_pcsc_code() -> None:
+    """#139: the PC/SC code is not a DNI; masking it would make it useless for support."""
+    denied = Result(Step.PCSC, Status.ERROR, facts={"access": "denied", "pcsc": "0x8010006a"})
+    report = diagnosis_report([denied], "1.0.0", "Ubuntu 26.04.1 LTS")
+    assert report.splitlines()[3].endswith("(PC/SC 0x8010006a)")

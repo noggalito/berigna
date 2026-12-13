@@ -27,6 +27,7 @@
       <item><title><gui>Huk tarjeta lectorta tinkuchiy</gui></title><p>Manan ni huk lectorpas tinkusqachu.</p></item>
       <item><title><gui>Mana llamk'aq tarjeta</gui></title><p>Lectorpi tarjetaqa manan DNIe 2 versionchu.</p></item>
       <item><title><gui>Tarjetakunaq servicion (pcscd) manan llamk'ashanchu</gui></title><p>Lectorkunawan rimaq sistemap servicion pisin. <link xref="diagnostico-del-lector"/> nisqapi imayna kichariy willakun.</p></item>
+      <item><title><gui>Tarjetakunaq servicionqa manan kay sesionmanta yaykuyta saqinchu</gui></title><p>Servicioqa llamk'ashanmi, ichaqa escritorio sesionllatan uyarin. berignata escritoriomanta kichay, ama karu sesionmanta nitaq SSH terminalmantapas.</p></item>
     </terms>
     <p>Firmakunata chiqaqchanapaqqa manan lectorpas DNIepas necesitakunchu.</p>
   </section>

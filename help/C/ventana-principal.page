@@ -26,6 +26,7 @@
       <item><title><gui>Conecta un lector de tarjetas</gui></title><p>No hay ningún lector conectado.</p></item>
       <item><title><gui>Tarjeta no compatible</gui></title><p>La tarjeta del lector no es un DNIe versión 2.</p></item>
       <item><title><gui>El servicio de tarjetas inteligentes (pcscd) no está en funcionamiento</gui></title><p>Falta el servicio del sistema que habla con los lectores. <link xref="diagnostico-del-lector"/> explica cómo activarlo.</p></item>
+      <item><title><gui>El servicio de tarjetas inteligentes no permite el acceso desde esta sesión</gui></title><p>El servicio está activo, pero solo atiende a la sesión del escritorio. Se abre berigna desde el escritorio, no desde una sesión remota ni desde una terminal SSH.</p></item>
     </terms>
     <p>Para verificar firmas no hacen falta ni el lector ni el DNIe.</p>
   </section>
