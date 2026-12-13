@@ -48,7 +48,7 @@ El criterio de salida de la Fase 5 queda cumplido en Debian 13, la plataforma ob
   - Tarjeta simulada: la suite de la etiqueta `v0.4.0` contra el paquete instalado, como `scripts/probar-paquete-instalado.sh` (berigna importado desde `/usr/lib/python3/dist-packages`, pyHanko 0.25.1, Xvfb): 830 pruebas pasan y 5 se omiten (HIL). Incluye la firma y la verificación con la tarjeta simulada, el arrastrar y soltar (RF-072) y la apertura como argumento (RF-073).
   - Instancia única (RF-073) en la sesión GNOME real (Wayland): con berigna abierto con un PDF, `berigna otro.pdf` terminó con salida 0 en 0,7 s, quedó un solo proceso y la ventana abierta pasó a mostrar el segundo PDF.
   - Diagnóstico abierto desde el escritorio: pcscd en verde y el lector en rojo, como corresponde sin lector. Abierto desde una sesión SSH, pcscd salía como «no activo» (§5.2).
-  - Pendiente: arrastrar un archivo desde Archivos a la ventana en la sesión real (en Xvfb pasa).
+  - Arrastrar y soltar (RF-072) en la sesión real: un PDF arrastrado desde Archivos a la ventana se abrió.
 
 ## 5. Hallazgos del entorno de VM (no son defectos de berigna)
 
@@ -80,4 +80,4 @@ Repetición del 2026-12-12 con la 0.4.0-1: dentro de la VM el informe se pega bi
 
 ## 6. Conclusión
 
-El incremento 6 queda cerrado con la Fase 5 (2026-11-09). El criterio de salida se cumple en Debian 13; Ubuntu 26.04 quedó con evidencia parcial y con el pendiente del lector en VM para la Fase 6, que se cumplió el 2026-12-09 con la redirección USB de SPICE (§4). La tarjeta simulada, el arrastrar y soltar en Xvfb y la instancia única se completaron el 2026-12-12 con la 0.4.0 (§4), y el pegado por SPICE resultó un límite del entorno (§5.6). Los hallazgos de §5 alimentan las mejoras de instalación y del Diagnóstico previstas para la v1.0.
+El incremento 6 queda cerrado con la Fase 5 (2026-11-09). El criterio de salida se cumple en Debian 13; Ubuntu 26.04 quedó con evidencia parcial y con el pendiente del lector en VM para la Fase 6, que se cumplió el 2026-12-09 con la redirección USB de SPICE (§4). La tarjeta simulada, el arrastrar y soltar y la instancia única se completaron el 2026-12-12 con la 0.4.0 (§4), y el pegado por SPICE resultó un límite del entorno (§5.6). Los hallazgos de §5 alimentan las mejoras de instalación y del Diagnóstico previstas para la v1.0.
