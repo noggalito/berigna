@@ -2,7 +2,7 @@
 <page xmlns="http://projectmallard.org/1.0/" type="topic" id="firma-visible" xml:lang="es-PE">
   <info>
     <link type="guide" xref="index#firmar"/>
-    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <revision pkgversion="0.4" date="2026-12-12" status="final"/>
     <credit type="author"><name>noggalito</name></credit>
     <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
     <desc>Un sello con texto, rúbrica, logotipo o código QR en una página del PDF.</desc>
