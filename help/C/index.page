@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <page xmlns="http://projectmallard.org/1.0/" type="guide" id="index" xml:lang="es-PE">
   <info>
-    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <revision pkgversion="0.4" date="2026-12-12" status="final"/>
     <credit type="author copyright">
       <name>noggalito</name>
       <years>2026</years>

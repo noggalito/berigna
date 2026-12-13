@@ -3,7 +3,7 @@
   <info>
     <link type="guide" xref="index#preferencias"/>
     <link type="seealso" xref="preferencias"/>
-    <revision pkgversion="0.4" date="2026-12-09" status="draft"/>
+    <revision pkgversion="0.4" date="2026-12-12" status="final"/>
     <credit type="author"><name>noggalito</name></credit>
     <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
     <desc>SHA-256, SHA-384 o SHA-512.</desc>
