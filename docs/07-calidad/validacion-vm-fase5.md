@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-CAL-007 |
-| Versión | 0.2.2 |
+| Versión | 0.3.0 |
 | Estado | Borrador |
-| Fecha | 2026-12-09 |
+| Fecha | 2026-12-12 |
 | Responsable | noggalito |
 
 ## 1. Propósito
@@ -43,6 +43,12 @@ El criterio de salida de la Fase 5 queda cumplido en Debian 13, la plataforma ob
   - Las acciones de Nautilus funcionaron.
   - Tras apagar y encender la VM, y volver a redirigir el lector, este quedó configurado y visible en PC/SC sin pasos manuales.
   - Una incidencia de instalación (§5.5) se resolvió reconectando el lector.
+- **Repetición del 2026-12-12, con la 0.4.0-1** (los puntos que quedaban frente a Debian 13: tarjeta simulada, arrastrar y soltar e instancia única):
+  - Se partió de la VM sin berigna y se instaló la 0.4.0-1 desde el repositorio con los comandos del README; la huella de la clave coincide (`A99859F6…`). Sin lector conectado.
+  - Tarjeta simulada: la suite de la etiqueta `v0.4.0` contra el paquete instalado, como `scripts/probar-paquete-instalado.sh` (berigna importado desde `/usr/lib/python3/dist-packages`, pyHanko 0.25.1, Xvfb): 830 pruebas pasan y 5 se omiten (HIL). Incluye la firma y la verificación con la tarjeta simulada, el arrastrar y soltar (RF-072) y la apertura como argumento (RF-073).
+  - Instancia única (RF-073) en la sesión GNOME real (Wayland): con berigna abierto con un PDF, `berigna otro.pdf` terminó con salida 0 en 0,7 s, quedó un solo proceso y la ventana abierta pasó a mostrar el segundo PDF.
+  - Diagnóstico abierto desde el escritorio: pcscd en verde y el lector en rojo, como corresponde sin lector. Abierto desde una sesión SSH, pcscd salía como «no activo» (§5.2).
+  - Arrastrar y soltar (RF-072) en la sesión real: un PDF arrastrado desde Archivos a la ventana se abrió.
 
 ## 5. Hallazgos del entorno de VM (no son defectos de berigna)
 
@@ -52,7 +58,7 @@ Al instalar, el `postinst` de `libccid` intenta arrancar `pcscd.socket` **antes*
 
 ### 5.2 pcscd según la distribución
 
-Ubuntu 26.04 trae pcscd 2.4.1 corriendo como usuario `pcscd`, con autorización polkit (`access_pcsc`) y una regla udev que da el grupo `pcscd` a los lectores CCID (`92-libccid.rules`); Debian 13 trae pcscd 2.3.3 como root, sin polkit ni regla de grupo. En sesiones gráficas ambas funcionan; la polkit de Ubuntu solo afecta a clientes fuera de la sesión activa. El Diagnóstico de berigna es el lugar natural para detectar el socket fallido y sugerir `systemctl reset-failed pcscd.socket`.
+Ubuntu 26.04 trae pcscd 2.4.1 corriendo como usuario `pcscd`, con autorización polkit (`access_pcsc`) y una regla udev que da el grupo `pcscd` a los lectores CCID (`92-libccid.rules`); Debian 13 trae pcscd 2.3.3 como root, sin polkit ni regla de grupo. En sesiones gráficas ambas funcionan; la polkit de Ubuntu solo afecta a clientes fuera de la sesión activa. El 2026-12-12, un berigna abierto desde una sesión SSH recibió `SCARD_E_NO_ACCESS` (el diario de pcscd dice `is NOT authorized for action: access_pcsc`), y el Diagnóstico lo mostró como «El servicio no está activo. Instálalo y actívalo», que es falso: el mismo berigna abierto desde el escritorio da pcscd en verde. El mensaje se corrige en [#139](https://github.com/noggalito/berigna/issues/139). El Diagnóstico de berigna es el lugar natural para detectar el socket fallido y sugerir `systemctl reset-failed pcscd.socket`.
 
 ### 5.3 Passthrough USB de QEMU
 
@@ -68,8 +74,10 @@ En Ubuntu 26.04, pcscd corre como el usuario `pcscd`, y el acceso al lector lo d
 
 ### 5.6 Portapapeles entre la VM y la estación
 
-El informe del Diagnóstico, copiado en la VM y pegado en la estación a través del portapapeles de SPICE, llegó convertido a Latin-1: las tildes como `�` y los símbolos ✓ y → como `\u2713` y `\u2192`. La VM usa `es_ES.UTF-8`. La conversión ocurre porque quien pega pide `text/plain` sin juego de caracteres, y GTK convierte el texto a Latin-1. Se corrigió ofreciendo el informe solo en UTF-8, como `text/plain;charset=utf-8` y como `text/plain` con los mismos bytes ([#101](https://github.com/noggalito/berigna/issues/101)); falta repetir el pegado a través de SPICE.
+El informe del Diagnóstico, copiado en la VM y pegado en la estación a través del portapapeles de SPICE, llegó convertido a Latin-1: las tildes como `�` y los símbolos ✓ y → como `\u2713` y `\u2192`. La VM usa `es_ES.UTF-8`. La conversión ocurre porque quien pega pide `text/plain` sin juego de caracteres, y GTK convierte el texto a Latin-1. Se corrigió ofreciendo el informe solo en UTF-8, como `text/plain;charset=utf-8` y como `text/plain` con los mismos bytes ([#101](https://github.com/noggalito/berigna/issues/101)).
+
+Repetición del 2026-12-12 con la 0.4.0-1: dentro de la VM el informe se pega bien (guardado desde el Editor de texto, es UTF-8 válido con las tildes, ✓, ✗ y →), pero al pegarlo en la estación llega igual de dañado que antes. La prueba de control lo explica: un texto escrito en el Editor de texto de la VM (`á ✓ →`) también llega dañado a la estación. El daño ocurre en el portapapeles de SPICE (`spice-vdagent` 0.23 en la VM, que corre como cliente X11 sobre XWayland, y `remote-viewer` en la estación), no en berigna; el arreglo del #101 hace lo que le toca y el issue sigue cerrado. Para enviar el informe desde una VM, conviene guardarlo en un archivo o pegarlo dentro de la propia VM.
 
 ## 6. Conclusión
 
-El incremento 6 queda cerrado con la Fase 5 (2026-11-09). El criterio de salida se cumple en Debian 13; Ubuntu 26.04 quedó con evidencia parcial y con el pendiente del lector en VM para la Fase 6, que se cumplió el 2026-12-09 con la redirección USB de SPICE (§4). Los hallazgos de §5 alimentan las mejoras de instalación y del Diagnóstico previstas para la v1.0.
+El incremento 6 queda cerrado con la Fase 5 (2026-11-09). El criterio de salida se cumple en Debian 13; Ubuntu 26.04 quedó con evidencia parcial y con el pendiente del lector en VM para la Fase 6, que se cumplió el 2026-12-09 con la redirección USB de SPICE (§4). La tarjeta simulada, el arrastrar y soltar y la instancia única se completaron el 2026-12-12 con la 0.4.0 (§4), y el pegado por SPICE resultó un límite del entorno (§5.6). Los hallazgos de §5 alimentan las mejoras de instalación y del Diagnóstico previstas para la v1.0.
