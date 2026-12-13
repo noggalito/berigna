@@ -179,11 +179,38 @@ def _as_asn1(certificates: Sequence[Any]) -> list[asn1_x509.Certificate]:
     ]
 
 
+def _with_present_poe(
+    knowledge: LocalKnowledge, timing: ValidationTimingInfo, carried: Sequence[Any] = ()
+) -> LocalKnowledge:
+    """``knowledge`` with a proof of existence, at the present, for everything it holds.
+
+    berigna holds these objects now, so they exist now (ETSI EN 319 102-1 §5.6.2.3). From
+    pyHanko 0.35 the past validation of a signature also runs when it passed at the current
+    time, and its time-sliding starts from the wall clock while the POE manager dates an object
+    it has not seen yet with the wall clock read later, when it first looks it up: the control
+    time ends up microseconds before every POE and a B-LT signature without document
+    time-stamps is INDETERMINATE/NO_POE. Dating them at the validation time, read before any
+    of that, closes the gap. Validating at a past moment dates them at the real present, as
+    pyHanko does, so that it proves nothing more than before. ``carried`` are certificates the
+    signature itself carries: pyHanko already knows them, so they get the proof only.
+    """
+    present = dt.datetime.now(dt.UTC) if timing.point_in_time_validation else timing.validation_time
+    carried_knowledge = LocalKnowledge(known_certs=_as_asn1(carried))
+    return dataclasses.replace(
+        knowledge,
+        known_poes=[
+            *knowledge.assert_existence_known_at(present),
+            *carried_knowledge.assert_existence_known_at(present),
+        ],
+    )
+
+
 def validation_spec(
     context: Context,
     known_certs: Sequence[Any],
     ocsps: Sequence[Any],
     crls: Sequence[Any],
+    carried: Sequence[Any] = (),
 ) -> SignatureValidationSpec:
     """The ETSI validation spec: the trust roots of the store, the certificates of the file
     (and of the caller, PDF only) as known rather than trusted, the revocation data of the
@@ -205,10 +232,16 @@ def validation_spec(
             ),
             fetcher_backend=RevocationFetcherBackend(context.timeout),
         ),
-        local_knowledge=LocalKnowledge(
-            known_certs=_as_asn1(known_certs),
-            known_ocsps=[c for o in ocsps for c in OCSPContainer.load_multi(o)],
-            known_crls=[CRLContainer(c) for c in crls],
+        local_knowledge=_with_present_poe(
+            LocalKnowledge(
+                # the roots too: pyHanko's past validation looks up the issuer of a CRL or an
+                # OCSP response among the known certificates only, not the trust anchors
+                known_certs=_as_asn1([*known_certs, *context.store.roots]),
+                known_ocsps=[c for o in ocsps for c in OCSPContainer.load_multi(o)],
+                known_crls=[CRLContainer(c) for c in crls],
+            ),
+            context.timing,
+            carried,
         ),
         key_usage_settings=KeyUsageConstraints(key_usage={"non_repudiation"}),
         signature_algorithm_policy=signature_algorithm_policy(),
