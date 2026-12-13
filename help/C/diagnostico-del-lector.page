@@ -11,7 +11,7 @@
 
   <p>El <gui>Diagnóstico</gui> del menú principal comprueba en orden todo lo que hace falta para firmar, y no pide el PIN:</p>
   <terms>
-    <item><title><gui>Servicio de tarjetas inteligentes (pcscd)</gui></title><p>El servicio del sistema que habla con los lectores. Si no está activo, se instala y se activa con <cmd>sudo apt install pcscd &amp;&amp; sudo systemctl enable --now pcscd.socket</cmd>.</p></item>
+    <item><title><gui>Servicio de tarjetas inteligentes (pcscd)</gui></title><p>El servicio del sistema que habla con los lectores. Si no está activo, se instala y se activa con <cmd>sudo apt install pcscd &amp;&amp; sudo systemctl enable --now pcscd.socket</cmd>. Si está activo pero no permite el acceso desde la sesión, berigna se abrió desde una sesión remota o una terminal SSH: se abre desde el escritorio. El informe incluye el código de PC/SC del error.</p></item>
     <item><title><gui>Lector de tarjetas</gui></title><p>Si hay un lector conectado y cuál es. Si el lector está conectado pero el servicio no puede abrirlo, hay que desconectarlo y volver a conectarlo.</p></item>
     <item><title><gui>DNIe</gui></title><p>Si hay un DNIe compatible en el lector.</p></item>
     <item><title><gui>Certificado de firma</gui></title><p>De quién es y hasta cuándo está vigente.</p></item>

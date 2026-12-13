@@ -124,6 +124,10 @@ def test_expired_certificate(pki: Pki) -> None:
             DeviceStatus(DeviceState.PCSC_UNAVAILABLE),
             [Status.ERROR, Status.SKIPPED, Status.SKIPPED],
         ),
+        (
+            DeviceStatus(DeviceState.PCSC_NO_ACCESS),
+            [Status.ERROR, Status.SKIPPED, Status.SKIPPED],
+        ),
         (DeviceStatus(DeviceState.NO_READER), [Status.OK, Status.ERROR, Status.SKIPPED]),
         (DeviceStatus(DeviceState.NO_CARD, ("lector",)), [Status.OK, Status.OK, Status.ERROR]),
         (
@@ -144,6 +148,33 @@ def test_earlier_failures_skip_the_card_steps(
     assert results[4].status is Status.SKIPPED
     if status is not None and status.atr:
         assert results[2].facts == {"atr": "3B 00"}
+
+
+@pytest.mark.parametrize(
+    ("status", "facts"),
+    [
+        (
+            DeviceStatus(DeviceState.PCSC_NO_ACCESS, pcsc_result=0x8010006A),
+            {
+                "access": "denied",
+                "pcsc": "0x8010006a",
+            },
+        ),
+        (
+            DeviceStatus(DeviceState.PCSC_UNAVAILABLE, pcsc_result=0x8010001D),
+            {"pcsc": "0x8010001d"},
+        ),
+        (DeviceStatus(DeviceState.PCSC_UNAVAILABLE), {}),
+    ],
+)
+def test_pcsc_failure_facts(pki: Pki, status: DeviceStatus, facts: dict[str, str]) -> None:
+    """#139: access denied is told apart from an outage, with the PC/SC code for support."""
+    results = diagnose(status, open_token=_no_token, store=pki.store, timestamper=None)
+    assert (results[0].status, results[0].facts) == (Status.ERROR, facts)
+
+
+def _no_token() -> DnieV2Token:
+    raise AssertionError("the card is not opened when pcscd failed")
 
 
 def test_card_that_cannot_be_read(pki: Pki) -> None:

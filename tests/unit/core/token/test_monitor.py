@@ -7,7 +7,7 @@ from typing import Any
 
 import pytest
 
-from berigna.core.errors import PcscUnavailableError
+from berigna.core.errors import PcscAccessDeniedError, PcscUnavailableError
 from berigna.core.token.dnie_v2 import DNIE_V2_ATR
 from berigna.core.token.monitor import (
     DeviceMonitor,
@@ -91,6 +91,15 @@ def test_pcsc_outage_and_recovery() -> None:
     monitor.poll()
     monitor.poll()
     assert [s.state for s in seen] == [DeviceState.PCSC_UNAVAILABLE, DeviceState.DNIE_READY]
+
+
+def test_pcsc_access_denied_is_not_an_outage() -> None:
+    """#139: pcscd is running but refuses this session (polkit); the status says so and keeps
+    the PC/SC code for the support report."""
+    seen: list[DeviceStatus] = []
+    denied = PcscAccessDeniedError("denied", 0x8010006A)
+    DeviceMonitor(ScriptedSource(denied), seen.append).poll()
+    assert seen == [DeviceStatus(DeviceState.PCSC_NO_ACCESS, pcsc_result=0x8010006A)]
 
 
 def test_background_thread_notifies_and_stops() -> None:
@@ -190,6 +199,19 @@ def test_pcsc_source_errors(fake_scard: FakeScard) -> None:
     fake_scard.status_result = (0x80100003, [])
     with pytest.raises(PcscUnavailableError, match="reader states"):
         source.readers()
+
+
+@pytest.mark.parametrize("code", [0x8010006A, 0x80100027])  # SECURITY_VIOLATION, NO_ACCESS
+def test_pcsc_source_tells_access_denied_apart(fake_scard: FakeScard, code: int) -> None:
+    fake_scard.establish_result = code
+    with pytest.raises(PcscAccessDeniedError) as denied:
+        PcscStatusSource().readers()
+    assert denied.value.result == code
+    fake_scard.establish_result = 0x8010001D  # SCARD_E_NO_SERVICE
+    with pytest.raises(PcscUnavailableError) as outage:
+        PcscStatusSource().readers()
+    assert not isinstance(outage.value, PcscAccessDeniedError)
+    assert outage.value.result == 0x8010001D
 
 
 def test_pcsc_source_reuses_its_context(fake_scard: FakeScard) -> None:

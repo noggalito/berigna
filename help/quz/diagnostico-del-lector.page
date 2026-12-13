@@ -12,7 +12,7 @@
 
   <p>Hatun menúpi <gui>T'aqwiy</gui> nisqaqa firmanapaq llapan necesitakuqkunata siqinpi qhawarin, manataqmi PINta mañakunchu:</p>
   <terms>
-    <item><title><gui>Tarjetakunaq servicion (pcscd)</gui></title><p>Lectorkunawan rimaq sistemap servicion. Mana llamk'ashaptinqa, <cmd>sudo apt install pcscd &amp;&amp; sudo systemctl enable --now pcscd.socket</cmd> nisqawan churakun, kicharikuntaq.</p></item>
+    <item><title><gui>Tarjetakunaq servicion (pcscd)</gui></title><p>Lectorkunawan rimaq sistemap servicion. Mana llamk'ashaptinqa, <cmd>sudo apt install pcscd &amp;&amp; sudo systemctl enable --now pcscd.socket</cmd> nisqawan churakun, kicharikuntaq. Llamk'ashaspa sesionmanta yaykuyta mana saqiptinqa, berignaqa karu sesionmanta utaq SSH terminalmanta kichasqa: escritoriomanta kichay. Willakuypiqa PC/SC pantaypa codigonmi kan.</p></item>
     <item><title><gui>Tarjeta lector</gui></title><p>Lector tinkusqa kasqanta, mayqin kasqantapas. Lector tinkusqa kaspa servicio mana kichayta atiptinqa, t'aqay, hinaspa wakmanta tinkuchiy.</p></item>
     <item><title><gui>DNIe</gui></title><p>Lectorpi llamk'aq DNIe kasqanta.</p></item>
     <item><title><gui>Firmanapaq certificado</gui></title><p>Pipa kasqanta, hayk'akama allin kasqantapas.</p></item>
