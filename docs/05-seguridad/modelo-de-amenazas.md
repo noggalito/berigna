@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-SEG-001 |
-| Versión | 0.4.8 |
+| Versión | 0.5.0 |
 | Estado | Borrador |
-| Fecha | 2026-12-11 |
+| Fecha | 2026-12-12 |
 | Responsable | noggalito |
 
 Metodología: STRIDE aplicado a los flujos de 04-arquitectura. Se revisa en cada fase y antes de cada versión. La revisión de la Fase 6 (2026-12-10) cotejó cada control con el código de `main`: los que todavía no existen se marcan como «Pendiente» y su riesgo residual se calcula sin ellos (§4).

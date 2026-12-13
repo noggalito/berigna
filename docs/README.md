@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-GEN-000 |
-| Versión | 0.23.4 |
+| Versión | 0.24.0 |
 | Estado | Borrador |
-| Fecha | 2026-12-10 |
+| Fecha | 2026-12-12 |
 | Responsable | noggalito |
 
 ## 1. Propósito

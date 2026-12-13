@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-UX-001 |
-| Versión | 0.8.3 |
+| Versión | 0.9.0 |
 | Estado | Borrador (bocetos de baja fidelidad) |
-| Fecha | 2026-12-11 |
+| Fecha | 2026-12-12 |
 | Responsable | noggalito |
 
 ## 1. Principios de UX

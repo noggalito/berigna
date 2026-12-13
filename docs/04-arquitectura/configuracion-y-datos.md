@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-ARQ-003 |
-| Versión | 0.4.1 |
+| Versión | 0.5.0 |
 | Estado | Borrador |
-| Fecha | 2026-11-18 |
+| Fecha | 2026-12-12 |
 | Responsable | noggalito |
 
 ## 1. Ubicaciones (XDG)
