@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-CAL-004 |
-| Versión | 0.1.1 |
+| Versión | 0.2.0 |
 | Estado | Vigente |
-| Fecha | 2026-11-18 |
+| Fecha | 2026-12-25 |
 | Responsable | noggalito |
 
 ## 1. Objetivo
@@ -50,4 +50,6 @@ En los documentos públicos 2 y 4, DSS comprueba primero la revocación y berign
 
 La indicación principal de berigna coincide con la de DSS 6.2 en los 8 casos, y DSS confirma los cuatro niveles producidos. Criterio de salida de la Fase 2 cumplido para PAdES.
 
-Pendiente, sin bloquear el cierre de la fase: B-T a B-LTA con el DNIe real y una TSA peruana acreditada (DP-02) validados en Firma Perú, que se añadirán a este documento cuando haya TSA contratada (PR-INT-01).
+B-T a B-LTA con el DNIe real y una TSA peruana acreditada, que quedaban pendientes al cerrar la fase, se probaron el 2026-12-10 con la TSA de GIRASOL (DP-02): las firmas son válidas en Firma Perú y en DSS 6.2. En B-LT, Firma Perú da la firma por válida, pero marca el documento como «indeterminado». La B-LTA sale como «Resultado válido» desde la 0.4.0 ([#112](https://github.com/noggalito/berigna/issues/112)). Los archivos llevan datos personales y no se publican.
+
+Pendiente: los mismos niveles en el validador web de ReFirma (PR-INT-01).
