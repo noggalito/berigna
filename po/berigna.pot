@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 20:47-0500\n"
+"POT-Creation-Date: 2026-12-25 17:38-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -430,13 +430,13 @@ msgid "Signature verification report"
 msgstr ""
 
 #: src/berigna/core/report/messages.py:152
-#: src/berigna/core/report/messages.py:292
-#: src/berigna/core/report/messages.py:311
+#: src/berigna/core/report/messages.py:296
+#: src/berigna/core/report/messages.py:315
 msgid "File"
 msgstr ""
 
 #: src/berigna/core/report/messages.py:153
-#: src/berigna/core/report/messages.py:312
+#: src/berigna/core/report/messages.py:316
 msgid "SHA-256 of the file"
 msgstr ""
 
@@ -481,14 +481,14 @@ msgid "Archive time-stamps"
 msgstr ""
 
 #: src/berigna/core/report/messages.py:163
-#: src/berigna/core/report/messages.py:295
-#: src/berigna/core/report/messages.py:313 src/berigna/ui/verification.py:315
+#: src/berigna/core/report/messages.py:299
+#: src/berigna/core/report/messages.py:317 src/berigna/ui/verification.py:315
 msgid "Signed file"
 msgstr ""
 
 #: src/berigna/core/report/messages.py:164
-#: src/berigna/core/report/messages.py:294
-#: src/berigna/core/report/messages.py:318
+#: src/berigna/core/report/messages.py:298
+#: src/berigna/core/report/messages.py:322
 msgid "Result"
 msgstr ""
 
@@ -497,7 +497,7 @@ msgid "ETSI EN 319 102-1 code"
 msgstr ""
 
 #: src/berigna/core/report/messages.py:166
-#: src/berigna/core/report/messages.py:316
+#: src/berigna/core/report/messages.py:320
 msgid "Signer"
 msgstr ""
 
@@ -607,118 +607,125 @@ msgstr ""
 
 #: src/berigna/core/report/messages.py:201
 msgid ""
+"The smart card service (pcscd) is running, but it does not allow access from "
+"this session. Open berigna from the desktop, not from a remote session or an "
+"SSH terminal."
+msgstr ""
+
+#: src/berigna/core/report/messages.py:205
+msgid ""
 "The PIN is incorrect. Check it carefully before trying again: after several "
 "failed attempts the DNIe is blocked."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:206
+#: src/berigna/core/report/messages.py:210
 msgid ""
 "The PIN is blocked. Unblock it on RENIEC's Ciudadano Digital platform or at "
 "a RENIEC office."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:209
+#: src/berigna/core/report/messages.py:213
 msgid "The DNIe did not accept the operation because the PIN was not verified."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:210
+#: src/berigna/core/report/messages.py:214
 msgid "berigna refused to send a command that is not allowed to the card."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:211
+#: src/berigna/core/report/messages.py:215
 msgid "Problem with the trusted root certificates."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:213
+#: src/berigna/core/report/messages.py:217
 msgid ""
 "The trusted root certificates installed with berigna have been altered. "
 "Reinstall berigna."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:215
+#: src/berigna/core/report/messages.py:219
 msgid "A root certificate you added is not valid as a root."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:217
+#: src/berigna/core/report/messages.py:221
 msgid ""
 "The INDECOPI trusted list could not be used: its signature or its content is "
 "not valid. The trusted root certificates installed with berigna are still "
 "used."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:221
+#: src/berigna/core/report/messages.py:225
 msgid ""
 "The INDECOPI trusted list is out of date. The trusted root certificates "
 "installed with berigna are still used."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:224
+#: src/berigna/core/report/messages.py:228
 msgid "Your certificate cannot be used to sign."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:226
+#: src/berigna/core/report/messages.py:230
 msgid ""
 "Your certificate has expired or is not yet valid. DNIe certificates last "
 "four years, even if the DNI is still valid; renew them on RENIEC's Ciudadano "
 "Digital platform."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:229
+#: src/berigna/core/report/messages.py:233
 msgid "Your certificate has been revoked. Go to RENIEC."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:230
+#: src/berigna/core/report/messages.py:234
 msgid "Your certificate does not lead to a trusted root certificate."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:231
+#: src/berigna/core/report/messages.py:235
 msgid "Your certificate could not be validated."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:232
+#: src/berigna/core/report/messages.py:236
 msgid "The document could not be signed."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:234
+#: src/berigna/core/report/messages.py:238
 msgid ""
 "The file changed after you opened it. Open it again and check it before "
 "signing."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:236
+#: src/berigna/core/report/messages.py:240
 msgid "A file with that name already exists. Choose another name."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:237
+#: src/berigna/core/report/messages.py:241
 msgid "Signing was cancelled. The PIN was not sent."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:238
+#: src/berigna/core/report/messages.py:242
 msgid "This PDF cannot be signed: it is damaged or protected."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:239
+#: src/berigna/core/report/messages.py:243
 msgid ""
 "The time-stamping authority did not answer. Check the connection or the TSA."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:240
+#: src/berigna/core/report/messages.py:244
 msgid "That signature level is not available now. Choose a lower level."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:242
+#: src/berigna/core/report/messages.py:246
 msgid ""
 "The time-stamping authority did not accept the user name and password. Check "
 "them in Preferences → Network, or sign without a time-stamp (B-B)."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:246
+#: src/berigna/core/report/messages.py:250
 msgid ""
 "The time-stamps you bought from the time-stamping authority are used up. Buy "
 "more from your provider, or sign without a time-stamp (B-B)."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:250
+#: src/berigna/core/report/messages.py:254
 msgid ""
 "The time-stamping authority has a user name and password, but its address "
 "does not start with https://, so they would travel unencrypted and berigna "
@@ -726,35 +733,35 @@ msgid ""
 "Network."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:255
+#: src/berigna/core/report/messages.py:259
 msgid ""
 "The visible signature cannot be drawn: the box is too small, the page is "
 "rotated or the image cannot be read. Make the box larger, use another page "
 "or choose another image in Preferences."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:259
+#: src/berigna/core/report/messages.py:263
 msgid "Not signed: the batch was cancelled before this file."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:260
+#: src/berigna/core/report/messages.py:264
 msgid "This file is not an XML document, or it is damaged."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:262
+#: src/berigna/core/report/messages.py:266
 msgid ""
 "This XML document declares a DTD (DOCTYPE). berigna does not sign it, "
 "because a DTD can hide attacks with entities. Save a copy without the "
 "DOCTYPE and sign that."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:266
+#: src/berigna/core/report/messages.py:270
 msgid ""
 "This XML document is already signed. An enveloped signature would break the "
 "signature it already has: use a detached or enveloping signature instead."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:270
+#: src/berigna/core/report/messages.py:274
 msgid ""
 "This XML document has processing instructions outside the root element (for "
 "example <?xml-stylesheet?>). The enveloped and detached forms would not "
@@ -762,7 +769,7 @@ msgid ""
 "instead."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:275
+#: src/berigna/core/report/messages.py:279
 msgid ""
 "The time-stamping authority is not trusted: its certificate does not come "
 "from an accredited authority (IOFE or the trusted list of INDECOPI), is not "
@@ -770,89 +777,89 @@ msgid ""
 "Preferences, or sign without a time-stamp (B-B)."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:280
+#: src/berigna/core/report/messages.py:284
 #, python-brace-format
 msgid ""
 "This file is too large for berigna (more than {limit}). Use a smaller file."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:282
+#: src/berigna/core/report/messages.py:286
 msgid ""
 "The author certified this document so that it cannot be changed: it does not "
 "accept more signatures."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:285
+#: src/berigna/core/report/messages.py:289
 msgid "The document could not be verified."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:286
+#: src/berigna/core/report/messages.py:290
 msgid "The file is not a document that berigna can read, or it is damaged."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:287
+#: src/berigna/core/report/messages.py:291
 msgid "The signature cannot be read, or it is not a CAdES or XAdES signature."
 msgstr ""
 
-#: src/berigna/core/report/messages.py:293
+#: src/berigna/core/report/messages.py:297
 msgid "Folder"
 msgstr ""
 
-#: src/berigna/core/report/messages.py:296
-#: src/berigna/core/report/messages.py:315 src/berigna/ui/presentation.py:551
+#: src/berigna/core/report/messages.py:300
+#: src/berigna/core/report/messages.py:319 src/berigna/ui/presentation.py:551
 msgid "Level"
 msgstr ""
 
-#: src/berigna/core/report/messages.py:297
-#: src/berigna/core/report/messages.py:314
+#: src/berigna/core/report/messages.py:301
+#: src/berigna/core/report/messages.py:318
 msgid "SHA-256 of the signed file"
 msgstr ""
 
-#: src/berigna/core/report/messages.py:298
+#: src/berigna/core/report/messages.py:302
 msgid "Code"
 msgstr ""
 
-#: src/berigna/core/report/messages.py:299
+#: src/berigna/core/report/messages.py:303
 msgid "Explanation"
 msgstr ""
 
-#: src/berigna/core/report/messages.py:302
+#: src/berigna/core/report/messages.py:306
 msgid "Signed"
 msgstr ""
 
-#: src/berigna/core/report/messages.py:303
+#: src/berigna/core/report/messages.py:307
 msgid "Not signed"
 msgstr ""
 
-#: src/berigna/core/report/messages.py:304
+#: src/berigna/core/report/messages.py:308
 msgid "Skipped"
 msgstr ""
 
-#: src/berigna/core/report/messages.py:309
+#: src/berigna/core/report/messages.py:313
 msgid "Date (UTC)"
 msgstr ""
 
-#: src/berigna/core/report/messages.py:310
+#: src/berigna/core/report/messages.py:314
 msgid "Operation"
 msgstr ""
 
-#: src/berigna/core/report/messages.py:317
+#: src/berigna/core/report/messages.py:321
 msgid "Certificate serial number"
 msgstr ""
 
-#: src/berigna/core/report/messages.py:319
+#: src/berigna/core/report/messages.py:323
 msgid "Detail"
 msgstr ""
 
-#: src/berigna/core/report/messages.py:322
+#: src/berigna/core/report/messages.py:326
 msgid "Signature"
 msgstr ""
 
-#: src/berigna/core/report/messages.py:323
+#: src/berigna/core/report/messages.py:327
 msgid "Signature in a batch"
 msgstr ""
 
-#: src/berigna/core/report/messages.py:324
+#: src/berigna/core/report/messages.py:328
 msgid "Verification"
 msgstr ""
 
@@ -1427,7 +1434,7 @@ msgid ""
 "Compare the SHA-256 with the official source if in doubt."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:577 src/berigna/ui/presentation.py:802
+#: src/berigna/ui/preferences.py:577 src/berigna/ui/presentation.py:805
 msgid "Added by you"
 msgstr ""
 
@@ -1955,44 +1962,44 @@ msgstr ""
 msgid "berigna {version} diagnosis, {moment}"
 msgstr ""
 
-#: src/berigna/ui/presentation.py:772
+#: src/berigna/ui/presentation.py:775
 msgid ""
 "Official build of noggalito. To check it, compare the package with the "
 "SHA-256 sums published on the website."
 msgstr ""
 
-#: src/berigna/ui/presentation.py:777
+#: src/berigna/ui/presentation.py:780
 msgid ""
 "Unofficial build: noggalito did not build it. The official version is "
 "installed from noggalito's package repository."
 msgstr ""
 
-#: src/berigna/ui/presentation.py:780
+#: src/berigna/ui/presentation.py:783
 msgid "Development version, run from the source code."
 msgstr ""
 
-#: src/berigna/ui/presentation.py:787
+#: src/berigna/ui/presentation.py:790
 #, python-brace-format
 msgid "berigna {version} failure report, {moment}"
 msgstr ""
 
-#: src/berigna/ui/presentation.py:800
+#: src/berigna/ui/presentation.py:803
 msgid "Included in berigna"
 msgstr ""
 
-#: src/berigna/ui/presentation.py:801
+#: src/berigna/ui/presentation.py:804
 msgid "From the INDECOPI trusted list"
 msgstr ""
 
-#: src/berigna/ui/presentation.py:824
+#: src/berigna/ui/presentation.py:827
 msgid "Intermediate"
 msgstr ""
 
-#: src/berigna/ui/presentation.py:824
+#: src/berigna/ui/presentation.py:827
 msgid "Root"
 msgstr ""
 
-#: src/berigna/ui/presentation.py:827
+#: src/berigna/ui/presentation.py:830
 #, python-brace-format
 msgid "{role} · valid until {date}"
 msgstr ""

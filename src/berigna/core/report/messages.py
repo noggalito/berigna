@@ -197,6 +197,10 @@ ERRORS: dict[str, str] = {
     "ERR-106": N_("Another program is using the DNIe. Close it and try again."),
     "ERR-107": N_("The smart card service (pcscd) is not running. Install it or start it."),
     "ERR-108": N_("Communication with the card failed for a moment. Try again."),
+    "ERR-109": N_(
+        "The smart card service (pcscd) is running, but it does not allow access from this "
+        "session. Open berigna from the desktop, not from a remote session or an SSH terminal."
+    ),
     "ERR-110": N_(
         "The PIN is incorrect. Check it carefully before trying again: after several failed "
         "attempts the DNIe is blocked."

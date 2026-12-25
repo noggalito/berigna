@@ -100,7 +100,10 @@ class PcscUnavailableError(TokenError):
 
 class PcscAccessDeniedError(PcscUnavailableError):
     """pcscd is running but refuses this client: with polkit, it serves only the active desktop
-    session, not SSH or remote sessions (#139)."""
+    session, not SSH or remote sessions (#139). Its own code, so that nobody is told to install
+    a service that is running (#144)."""
+
+    code = "ERR-109"
 
 
 class CertificateUsageError(TokenError):

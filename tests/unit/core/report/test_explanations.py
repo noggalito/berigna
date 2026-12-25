@@ -173,3 +173,12 @@ def test_times_use_iso_dates_si_hours_and_the_offset() -> None:
     assert format_time(moment, zone=india) == "2026-10-29 at 05h17 UTC+5:30"
     # Without a zone, the local one, with its offset: the moment stays unambiguous.
     assert format_time(moment).endswith(utc_offset(moment.astimezone()))
+
+
+def test_denied_access_is_not_explained_as_a_stopped_service() -> None:
+    """#144: installing or starting pcscd would not help; opening berigna on the desktop does."""
+    text = explain_error("ERR-109", SPANISH)
+    assert text is not None
+    assert "está activo" in text
+    assert "desde el escritorio" in text
+    assert "Instálalo" not in text

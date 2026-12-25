@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: berigna\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 20:47-0500\n"
+"POT-Creation-Date: 2026-12-25 17:38-0500\n"
 "PO-Revision-Date: 2026-10-27 23:38-0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -475,13 +475,13 @@ msgid "Signature verification report"
 msgstr "Informe de verificación de firmas"
 
 #: src/berigna/core/report/messages.py:152
-#: src/berigna/core/report/messages.py:292
-#: src/berigna/core/report/messages.py:311
+#: src/berigna/core/report/messages.py:296
+#: src/berigna/core/report/messages.py:315
 msgid "File"
 msgstr "Archivo"
 
 #: src/berigna/core/report/messages.py:153
-#: src/berigna/core/report/messages.py:312
+#: src/berigna/core/report/messages.py:316
 msgid "SHA-256 of the file"
 msgstr "SHA-256 del archivo"
 
@@ -526,14 +526,14 @@ msgid "Archive time-stamps"
 msgstr "Sellos de archivo"
 
 #: src/berigna/core/report/messages.py:163
-#: src/berigna/core/report/messages.py:295
-#: src/berigna/core/report/messages.py:313 src/berigna/ui/verification.py:315
+#: src/berigna/core/report/messages.py:299
+#: src/berigna/core/report/messages.py:317 src/berigna/ui/verification.py:315
 msgid "Signed file"
 msgstr "Archivo firmado"
 
 #: src/berigna/core/report/messages.py:164
-#: src/berigna/core/report/messages.py:294
-#: src/berigna/core/report/messages.py:318
+#: src/berigna/core/report/messages.py:298
+#: src/berigna/core/report/messages.py:322
 msgid "Result"
 msgstr "Resultado"
 
@@ -542,7 +542,7 @@ msgid "ETSI EN 319 102-1 code"
 msgstr "Código ETSI EN 319 102-1"
 
 #: src/berigna/core/report/messages.py:166
-#: src/berigna/core/report/messages.py:316
+#: src/berigna/core/report/messages.py:320
 msgid "Signer"
 msgstr "Firmante"
 
@@ -658,13 +658,23 @@ msgstr "La comunicación con la tarjeta falló un momento. Vuelve a intentarlo."
 
 #: src/berigna/core/report/messages.py:201
 msgid ""
+"The smart card service (pcscd) is running, but it does not allow access from "
+"this session. Open berigna from the desktop, not from a remote session or an "
+"SSH terminal."
+msgstr ""
+"El servicio de tarjetas inteligentes (pcscd) está activo, pero no permite el "
+"acceso desde esta sesión. Abre berigna desde el escritorio, no desde una "
+"sesión remota ni desde una terminal SSH."
+
+#: src/berigna/core/report/messages.py:205
+msgid ""
 "The PIN is incorrect. Check it carefully before trying again: after several "
 "failed attempts the DNIe is blocked."
 msgstr ""
 "El PIN es incorrecto. Revísalo con cuidado antes de volver a intentarlo: "
 "tras varios intentos fallidos el DNIe se bloquea."
 
-#: src/berigna/core/report/messages.py:206
+#: src/berigna/core/report/messages.py:210
 msgid ""
 "The PIN is blocked. Unblock it on RENIEC's Ciudadano Digital platform or at "
 "a RENIEC office."
@@ -672,19 +682,19 @@ msgstr ""
 "El PIN está bloqueado. Desbloquéalo en la plataforma Ciudadano Digital de "
 "RENIEC o en una agencia de RENIEC."
 
-#: src/berigna/core/report/messages.py:209
+#: src/berigna/core/report/messages.py:213
 msgid "The DNIe did not accept the operation because the PIN was not verified."
 msgstr "El DNIe no aceptó la operación porque el PIN no se verificó."
 
-#: src/berigna/core/report/messages.py:210
+#: src/berigna/core/report/messages.py:214
 msgid "berigna refused to send a command that is not allowed to the card."
 msgstr "berigna se negó a enviar a la tarjeta un comando no permitido."
 
-#: src/berigna/core/report/messages.py:211
+#: src/berigna/core/report/messages.py:215
 msgid "Problem with the trusted root certificates."
 msgstr "Problema con los certificados raíz de confianza."
 
-#: src/berigna/core/report/messages.py:213
+#: src/berigna/core/report/messages.py:217
 msgid ""
 "The trusted root certificates installed with berigna have been altered. "
 "Reinstall berigna."
@@ -692,11 +702,11 @@ msgstr ""
 "Los certificados raíz de confianza instalados con berigna han sido "
 "alterados. Reinstala berigna."
 
-#: src/berigna/core/report/messages.py:215
+#: src/berigna/core/report/messages.py:219
 msgid "A root certificate you added is not valid as a root."
 msgstr "Un certificado raíz que añadiste no es válido como raíz."
 
-#: src/berigna/core/report/messages.py:217
+#: src/berigna/core/report/messages.py:221
 msgid ""
 "The INDECOPI trusted list could not be used: its signature or its content is "
 "not valid. The trusted root certificates installed with berigna are still "
@@ -706,7 +716,7 @@ msgstr ""
 "no son válidos. Se siguen usando los certificados raíz de confianza "
 "instalados con berigna."
 
-#: src/berigna/core/report/messages.py:221
+#: src/berigna/core/report/messages.py:225
 msgid ""
 "The INDECOPI trusted list is out of date. The trusted root certificates "
 "installed with berigna are still used."
@@ -714,11 +724,11 @@ msgstr ""
 "La lista de confianza de INDECOPI está desactualizada. Se siguen usando los "
 "certificados raíz de confianza instalados con berigna."
 
-#: src/berigna/core/report/messages.py:224
+#: src/berigna/core/report/messages.py:228
 msgid "Your certificate cannot be used to sign."
 msgstr "Tu certificado no se puede usar para firmar."
 
-#: src/berigna/core/report/messages.py:226
+#: src/berigna/core/report/messages.py:230
 msgid ""
 "Your certificate has expired or is not yet valid. DNIe certificates last "
 "four years, even if the DNI is still valid; renew them on RENIEC's Ciudadano "
@@ -728,23 +738,23 @@ msgstr ""
 "duran cuatro años, aunque el DNI siga vigente; se renuevan en la plataforma "
 "Ciudadano Digital de RENIEC."
 
-#: src/berigna/core/report/messages.py:229
+#: src/berigna/core/report/messages.py:233
 msgid "Your certificate has been revoked. Go to RENIEC."
 msgstr "Tu certificado fue revocado. Acude a RENIEC."
 
-#: src/berigna/core/report/messages.py:230
+#: src/berigna/core/report/messages.py:234
 msgid "Your certificate does not lead to a trusted root certificate."
 msgstr "Tu certificado no lleva a un certificado raíz de confianza."
 
-#: src/berigna/core/report/messages.py:231
+#: src/berigna/core/report/messages.py:235
 msgid "Your certificate could not be validated."
 msgstr "No se pudo validar tu certificado."
 
-#: src/berigna/core/report/messages.py:232
+#: src/berigna/core/report/messages.py:236
 msgid "The document could not be signed."
 msgstr "No se pudo firmar el documento."
 
-#: src/berigna/core/report/messages.py:234
+#: src/berigna/core/report/messages.py:238
 msgid ""
 "The file changed after you opened it. Open it again and check it before "
 "signing."
@@ -752,29 +762,29 @@ msgstr ""
 "El archivo cambió después de que lo abriste. Vuelve a abrirlo y revísalo "
 "antes de firmar."
 
-#: src/berigna/core/report/messages.py:236
+#: src/berigna/core/report/messages.py:240
 msgid "A file with that name already exists. Choose another name."
 msgstr "Ya existe un archivo con ese nombre. Elige otro nombre."
 
-#: src/berigna/core/report/messages.py:237
+#: src/berigna/core/report/messages.py:241
 msgid "Signing was cancelled. The PIN was not sent."
 msgstr "Se canceló la firma. El PIN no se envió."
 
-#: src/berigna/core/report/messages.py:238
+#: src/berigna/core/report/messages.py:242
 msgid "This PDF cannot be signed: it is damaged or protected."
 msgstr "Este PDF no se puede firmar: está dañado o protegido."
 
-#: src/berigna/core/report/messages.py:239
+#: src/berigna/core/report/messages.py:243
 msgid ""
 "The time-stamping authority did not answer. Check the connection or the TSA."
 msgstr ""
 "La autoridad de sellado de tiempo no respondió. Revisa la conexión o la TSA."
 
-#: src/berigna/core/report/messages.py:240
+#: src/berigna/core/report/messages.py:244
 msgid "That signature level is not available now. Choose a lower level."
 msgstr "Ese nivel de firma no está disponible ahora. Elige un nivel inferior."
 
-#: src/berigna/core/report/messages.py:242
+#: src/berigna/core/report/messages.py:246
 msgid ""
 "The time-stamping authority did not accept the user name and password. Check "
 "them in Preferences → Network, or sign without a time-stamp (B-B)."
@@ -782,7 +792,7 @@ msgstr ""
 "La autoridad de sellado de tiempo no aceptó el usuario y la contraseña. "
 "Revísalos en Preferencias → Red, o firma sin sello de tiempo (B-B)."
 
-#: src/berigna/core/report/messages.py:246
+#: src/berigna/core/report/messages.py:250
 msgid ""
 "The time-stamps you bought from the time-stamping authority are used up. Buy "
 "more from your provider, or sign without a time-stamp (B-B)."
@@ -790,7 +800,7 @@ msgstr ""
 "Se acabaron los sellos de tiempo que compraste a la autoridad de sellado. "
 "Compra más a tu proveedor, o firma sin sello de tiempo (B-B)."
 
-#: src/berigna/core/report/messages.py:250
+#: src/berigna/core/report/messages.py:254
 msgid ""
 "The time-stamping authority has a user name and password, but its address "
 "does not start with https://, so they would travel unencrypted and berigna "
@@ -801,7 +811,7 @@ msgstr ""
 "dirección no empieza con https://, así que viajarían sin cifrar y berigna no "
 "los envía. Usa la dirección https:// de tu TSA en Preferencias → Red."
 
-#: src/berigna/core/report/messages.py:255
+#: src/berigna/core/report/messages.py:259
 msgid ""
 "The visible signature cannot be drawn: the box is too small, the page is "
 "rotated or the image cannot be read. Make the box larger, use another page "
@@ -811,15 +821,15 @@ msgstr ""
 "página está girada o la imagen no se puede leer. Agranda el recuadro, usa "
 "otra página o elige otra imagen en Preferencias."
 
-#: src/berigna/core/report/messages.py:259
+#: src/berigna/core/report/messages.py:263
 msgid "Not signed: the batch was cancelled before this file."
 msgstr "No se firmó: el lote se canceló antes de llegar a este archivo."
 
-#: src/berigna/core/report/messages.py:260
+#: src/berigna/core/report/messages.py:264
 msgid "This file is not an XML document, or it is damaged."
 msgstr "Este archivo no es un documento XML, o está dañado."
 
-#: src/berigna/core/report/messages.py:262
+#: src/berigna/core/report/messages.py:266
 msgid ""
 "This XML document declares a DTD (DOCTYPE). berigna does not sign it, "
 "because a DTD can hide attacks with entities. Save a copy without the "
@@ -829,7 +839,7 @@ msgstr ""
 "DTD puede ocultar ataques con entidades. Guarda una copia sin el DOCTYPE y "
 "firma esa."
 
-#: src/berigna/core/report/messages.py:266
+#: src/berigna/core/report/messages.py:270
 msgid ""
 "This XML document is already signed. An enveloped signature would break the "
 "signature it already has: use a detached or enveloping signature instead."
@@ -837,7 +847,7 @@ msgstr ""
 "Este documento XML ya está firmado. Una firma envuelta rompería la firma que "
 "ya tiene: usa una firma separada o envolvente."
 
-#: src/berigna/core/report/messages.py:270
+#: src/berigna/core/report/messages.py:274
 msgid ""
 "This XML document has processing instructions outside the root element (for "
 "example <?xml-stylesheet?>). The enveloped and detached forms would not "
@@ -848,7 +858,7 @@ msgstr ""
 "raíz (por ejemplo <?xml-stylesheet?>). Las formas envuelta y separada no las "
 "cubrirían y la firma no saldría bien: usa la forma envolvente."
 
-#: src/berigna/core/report/messages.py:275
+#: src/berigna/core/report/messages.py:279
 msgid ""
 "The time-stamping authority is not trusted: its certificate does not come "
 "from an accredited authority (IOFE or the trusted list of INDECOPI), is not "
@@ -860,7 +870,7 @@ msgstr ""
 "es para sellos de tiempo, venció o fue revocado. Revisa la TSA en "
 "Preferencias o firma sin sello de tiempo (B-B)."
 
-#: src/berigna/core/report/messages.py:280
+#: src/berigna/core/report/messages.py:284
 #, python-brace-format
 msgid ""
 "This file is too large for berigna (more than {limit}). Use a smaller file."
@@ -868,7 +878,7 @@ msgstr ""
 "Este archivo es demasiado grande para berigna (más de {limit}). Abre uno más "
 "pequeño."
 
-#: src/berigna/core/report/messages.py:282
+#: src/berigna/core/report/messages.py:286
 msgid ""
 "The author certified this document so that it cannot be changed: it does not "
 "accept more signatures."
@@ -876,77 +886,77 @@ msgstr ""
 "El autor certificó este documento para que no se pueda modificar: no admite "
 "más firmas."
 
-#: src/berigna/core/report/messages.py:285
+#: src/berigna/core/report/messages.py:289
 msgid "The document could not be verified."
 msgstr "No se pudo verificar el documento."
 
-#: src/berigna/core/report/messages.py:286
+#: src/berigna/core/report/messages.py:290
 msgid "The file is not a document that berigna can read, or it is damaged."
 msgstr "El archivo no es un documento que berigna pueda leer, o está dañado."
 
-#: src/berigna/core/report/messages.py:287
+#: src/berigna/core/report/messages.py:291
 msgid "The signature cannot be read, or it is not a CAdES or XAdES signature."
 msgstr "La firma no se puede leer, o no es una firma CAdES ni XAdES."
 
-#: src/berigna/core/report/messages.py:293
+#: src/berigna/core/report/messages.py:297
 msgid "Folder"
 msgstr "Carpeta"
 
-#: src/berigna/core/report/messages.py:296
-#: src/berigna/core/report/messages.py:315 src/berigna/ui/presentation.py:551
+#: src/berigna/core/report/messages.py:300
+#: src/berigna/core/report/messages.py:319 src/berigna/ui/presentation.py:551
 msgid "Level"
 msgstr "Nivel"
 
-#: src/berigna/core/report/messages.py:297
-#: src/berigna/core/report/messages.py:314
+#: src/berigna/core/report/messages.py:301
+#: src/berigna/core/report/messages.py:318
 msgid "SHA-256 of the signed file"
 msgstr "SHA-256 del archivo firmado"
 
-#: src/berigna/core/report/messages.py:298
+#: src/berigna/core/report/messages.py:302
 msgid "Code"
 msgstr "Código"
 
-#: src/berigna/core/report/messages.py:299
+#: src/berigna/core/report/messages.py:303
 msgid "Explanation"
 msgstr "Explicación"
 
-#: src/berigna/core/report/messages.py:302
+#: src/berigna/core/report/messages.py:306
 msgid "Signed"
 msgstr "Firmado"
 
-#: src/berigna/core/report/messages.py:303
+#: src/berigna/core/report/messages.py:307
 msgid "Not signed"
 msgstr "No firmado"
 
-#: src/berigna/core/report/messages.py:304
+#: src/berigna/core/report/messages.py:308
 msgid "Skipped"
 msgstr "Omitido"
 
-#: src/berigna/core/report/messages.py:309
+#: src/berigna/core/report/messages.py:313
 msgid "Date (UTC)"
 msgstr "Fecha (UTC)"
 
-#: src/berigna/core/report/messages.py:310
+#: src/berigna/core/report/messages.py:314
 msgid "Operation"
 msgstr "Operación"
 
-#: src/berigna/core/report/messages.py:317
+#: src/berigna/core/report/messages.py:321
 msgid "Certificate serial number"
 msgstr "Número de serie del certificado"
 
-#: src/berigna/core/report/messages.py:319
+#: src/berigna/core/report/messages.py:323
 msgid "Detail"
 msgstr "Detalle"
 
-#: src/berigna/core/report/messages.py:322
+#: src/berigna/core/report/messages.py:326
 msgid "Signature"
 msgstr "Firma"
 
-#: src/berigna/core/report/messages.py:323
+#: src/berigna/core/report/messages.py:327
 msgid "Signature in a batch"
 msgstr "Firma en un lote"
 
-#: src/berigna/core/report/messages.py:324
+#: src/berigna/core/report/messages.py:328
 msgid "Verification"
 msgstr "Verificación"
 
@@ -1546,7 +1556,7 @@ msgstr ""
 "Los certificados raíz e intermedios con los que se comprueban las firmas. Si "
 "tienes dudas, compara el SHA-256 con la fuente oficial."
 
-#: src/berigna/ui/preferences.py:577 src/berigna/ui/presentation.py:802
+#: src/berigna/ui/preferences.py:577 src/berigna/ui/presentation.py:805
 msgid "Added by you"
 msgstr "Añadidos por ti"
 
@@ -1615,7 +1625,8 @@ msgstr "El servicio de tarjetas inteligentes (pcscd) no está en funcionamiento"
 
 #: src/berigna/ui/presentation.py:79
 msgid "The smart card service does not allow access from this session"
-msgstr "El servicio de tarjetas inteligentes no permite el acceso desde esta sesión"
+msgstr ""
+"El servicio de tarjetas inteligentes no permite el acceso desde esta sesión"
 
 #: src/berigna/ui/presentation.py:81
 msgid "Connect a card reader"
@@ -2018,8 +2029,8 @@ msgid ""
 "berigna from the desktop, not from a remote session or an SSH terminal."
 msgstr ""
 "El servicio está activo, pero no permite el acceso desde esta sesión. Abre "
-"berigna desde el escritorio, no desde una sesión remota ni desde una terminal "
-"SSH."
+"berigna desde el escritorio, no desde una sesión remota ni desde una "
+"terminal SSH."
 
 #: src/berigna/ui/presentation.py:694
 msgid ""
@@ -2134,7 +2145,7 @@ msgstr "No se comprobó: berigna está funcionando sin acceso a la red."
 msgid "berigna {version} diagnosis, {moment}"
 msgstr "Diagnóstico de berigna {version}, {moment}"
 
-#: src/berigna/ui/presentation.py:772
+#: src/berigna/ui/presentation.py:775
 msgid ""
 "Official build of noggalito. To check it, compare the package with the "
 "SHA-256 sums published on the website."
@@ -2142,7 +2153,7 @@ msgstr ""
 "Compilación oficial de noggalito. Para comprobarla, compara el paquete con "
 "las sumas SHA-256 publicadas en el sitio web."
 
-#: src/berigna/ui/presentation.py:777
+#: src/berigna/ui/presentation.py:780
 msgid ""
 "Unofficial build: noggalito did not build it. The official version is "
 "installed from noggalito's package repository."
@@ -2150,32 +2161,32 @@ msgstr ""
 "Compilación no oficial: no la hizo noggalito. La versión oficial se instala "
 "desde el repositorio de paquetes de noggalito."
 
-#: src/berigna/ui/presentation.py:780
+#: src/berigna/ui/presentation.py:783
 msgid "Development version, run from the source code."
 msgstr "Versión de desarrollo, ejecutada desde el código fuente."
 
-#: src/berigna/ui/presentation.py:787
+#: src/berigna/ui/presentation.py:790
 #, python-brace-format
 msgid "berigna {version} failure report, {moment}"
 msgstr "Informe de fallo de berigna {version}, {moment}"
 
-#: src/berigna/ui/presentation.py:800
+#: src/berigna/ui/presentation.py:803
 msgid "Included in berigna"
 msgstr "Incluidos en berigna"
 
-#: src/berigna/ui/presentation.py:801
+#: src/berigna/ui/presentation.py:804
 msgid "From the INDECOPI trusted list"
 msgstr "De la lista de confianza de INDECOPI"
 
-#: src/berigna/ui/presentation.py:824
+#: src/berigna/ui/presentation.py:827
 msgid "Intermediate"
 msgstr "Intermedio"
 
-#: src/berigna/ui/presentation.py:824
+#: src/berigna/ui/presentation.py:827
 msgid "Root"
 msgstr "Raíz"
 
-#: src/berigna/ui/presentation.py:827
+#: src/berigna/ui/presentation.py:830
 #, python-brace-format
 msgid "{role} · valid until {date}"
 msgstr "{role} · vigente hasta el {date}"

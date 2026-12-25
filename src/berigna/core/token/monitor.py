@@ -17,17 +17,13 @@ from typing import Any, Protocol
 
 from berigna.core.errors import PcscAccessDeniedError, PcscUnavailableError
 from berigna.core.token.dnie_v2 import is_dnie_v2
+from berigna.core.token.transport import ACCESS_DENIED
 
 
 @dataclass(frozen=True)
 class ReaderState:
     name: str
     atr: bytes | None  # None when the reader is empty
-
-
-# What pcscd answers when it is running but refuses this client (polkit outside the active
-# session, #139): pcsc-lite returns SCARD_W_SECURITY_VIOLATION; SCARD_E_NO_ACCESS, just in case.
-ACCESS_DENIED = frozenset({0x8010006A, 0x80100027})
 
 
 class StatusSource(Protocol):
