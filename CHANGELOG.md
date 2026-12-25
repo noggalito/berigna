@@ -29,6 +29,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 - Una firma CAdES o PDF con un certificado cuya clave usa un algoritmo que asn1crypto no conoce daba un error inesperado (ERR-000) en lugar de un resultado de verificación (AM-14).
 - Después de escribir un archivo firmado, un informe o el historial, berigna sincroniza también la carpeta: antes, un corte de luz justo después de firmar podía dejar el archivo escrito pero sin su nombre en la carpeta ([#118](https://github.com/noggalito/berigna/issues/118), RNF-FIA-01).
 - Cuando pcscd está activo pero no permite el acceso desde la sesión, como pasa al abrir berigna desde una sesión SSH o remota en un sistema con polkit (Ubuntu 26.04), el Diagnóstico y la barra de estado decían que el servicio no estaba activo y pedían instalarlo. Ahora lo distinguen y dicen que se abra berigna desde el escritorio; el informe del Diagnóstico incluye el código de PC/SC del error ([#139](https://github.com/noggalito/berigna/issues/139)).
+- Si pcscd dejaba de estar disponible o negaba el acceso justo antes de firmar o de leer el certificado, berigna daba un error inesperado (ERR-000). Ahora dice que el servicio no está en funcionamiento (ERR-107) o, si está activo pero no permite el acceso desde la sesión, que se abra berigna desde el escritorio (ERR-109, nuevo). Con el acceso negado solo a la tarjeta, tampoco pide ya insertar el DNIe ([#144](https://github.com/noggalito/berigna/issues/144)).
 
 ### Seguridad
 

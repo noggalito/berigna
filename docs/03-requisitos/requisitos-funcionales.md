@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-REQ-001 |
-| Versión | 0.6.4 |
+| Versión | 0.6.5 |
 | Estado | Borrador |
-| Fecha | 2026-12-11 |
+| Fecha | 2026-12-25 |
 | Responsable | noggalito |
 
 Prioridades según MoSCoW (ver convenciones). Cada requisito tiene criterios de aceptación verificables. La columna CU indica los casos de uso relacionados.
@@ -19,7 +19,7 @@ Prioridades según MoSCoW (ver convenciones). Cada requisito tiene criterios de 
 - Aceptación:
   1. Al conectar un lector, la interfaz lo refleja en menos de 2 s.
   2. Si no hay lector, se muestra el estado "Conecta un lector de tarjetas" con un enlace al diagnóstico.
-  3. Si el servicio `pcscd` no está disponible, se muestra un mensaje específico con su solución. Si está activo pero rechaza la sesión (polkit fuera de la sesión activa del escritorio), el mensaje lo dice, sin pedir que se reinstale (#139).
+  3. Si el servicio `pcscd` no está disponible, se muestra un mensaje específico con su solución. Si está activo pero rechaza la sesión (polkit fuera de la sesión activa del escritorio), el mensaje lo dice, sin pedir que se reinstale (#139), también al firmar (ERR-109, #144).
   4. No se guarda el lector por su nombre PC/SC, que cambia con cada modelo (SPK-01 §8.5). Se usa el lector que tenga una tarjeta con un ATR soportado y, si hay varios, se pregunta al usuario.
 
 ### RF-002: Detección del DNIe

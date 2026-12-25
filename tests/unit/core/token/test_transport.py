@@ -165,15 +165,60 @@ def test_card_held_by_another_program(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_pcsc_service_unavailable(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Both exceptions pyscard raises: the context fails first, and is not a SmartcardException."""
     from smartcard.Exceptions import ListReadersException
+    from smartcard.pcsc.PCSCExceptions import EstablishContextException
 
     from berigna.core.errors import PcscUnavailableError
 
-    def no_service() -> list[Any]:
-        raise ListReadersException(0x8010001D)
+    for failure in (ListReadersException, EstablishContextException):
 
-    monkeypatch.setattr("smartcard.System.readers", no_service)
-    with pytest.raises(PcscUnavailableError):
+        def no_service(failure: Any = failure) -> list[Any]:
+            raise failure(0x8010001D)
+
+        monkeypatch.setattr("smartcard.System.readers", no_service)
+        with pytest.raises(PcscUnavailableError) as error:
+            PcscTransport.open_first(lambda atr: True)
+        assert error.value.code == "ERR-107"
+
+
+@pytest.mark.parametrize("code", [0x8010006A, 0x80100027, 0x8010006A - 2**32])
+def test_pcsc_service_that_denies_access_is_not_an_outage(
+    monkeypatch: pytest.MonkeyPatch, code: int
+) -> None:
+    """#144: pcscd is running, but polkit does not let this session in."""
+    from smartcard.pcsc.PCSCExceptions import EstablishContextException
+
+    from berigna.core.errors import PcscAccessDeniedError
+
+    def denied() -> list[Any]:
+        raise EstablishContextException(code)
+
+    monkeypatch.setattr("smartcard.System.readers", denied)
+    with pytest.raises(PcscAccessDeniedError) as error:
+        PcscTransport.open_first(lambda atr: True)
+    assert error.value.code == "ERR-109"
+    assert error.value.result == code & 0xFFFFFFFF
+
+
+def test_card_that_the_session_may_not_open_is_not_a_missing_card(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """#144: polkit authorizes the card (access_card) apart from the service (access_pcsc)."""
+    from smartcard.Exceptions import CardConnectionException
+
+    from berigna.core.errors import PcscAccessDeniedError
+
+    class DeniedConnection(FakeReaderConnection):
+        def connect(self, **kwargs: Any) -> None:
+            raise CardConnectionException("denied", hresult=0x8010006A)
+
+    class DeniedReader(FakeReader):
+        def createConnection(self) -> FakeReaderConnection:
+            return DeniedConnection([0x3B, 0x02])
+
+    monkeypatch.setattr("smartcard.System.readers", lambda: [DeniedReader("negado", None)])
+    with pytest.raises(PcscAccessDeniedError):
         PcscTransport.open_first(lambda atr: True)
 
 
