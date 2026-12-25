@@ -31,8 +31,10 @@ event loop: call it from a worker thread.
 """
 
 import asyncio
+import dataclasses
 import datetime as dt
 import enum
+import logging
 from collections.abc import Sequence
 from dataclasses import dataclass
 from functools import partial
@@ -45,6 +47,7 @@ from asn1crypto import x509 as asn1_x509
 from cryptography import x509
 from pyhanko.pdf_utils.misc import PdfError
 from pyhanko.pdf_utils.reader import PdfFileReader
+from pyhanko.sign.ades.report import AdESIndeterminate, AdESPassed
 from pyhanko.sign.diff_analysis import ModificationLevel, SuspiciousModification
 from pyhanko.sign.general import (
     MultivaluedAttributeError,
@@ -58,6 +61,7 @@ from pyhanko.sign.validation.policy_decl import (
     SignatureValidationSpec,
 )
 from pyhanko.sign.validation.status import SignatureCoverageLevel
+from pyhanko_certvalidator.errors import CRLValidationError, OCSPValidationError
 from pyhanko_certvalidator.ltv.types import ValidationTimingInfo
 
 from berigna.core.certs import to_cryptography
@@ -87,6 +91,7 @@ GENERIC_CHAIN_FAILURE = GENERIC_CHAIN_FAILURE
 _MALFORMED: tuple[type[Exception], ...] = (PdfError, *MALFORMED)
 _UNREADABLE_PDF: tuple[type[Exception], ...] = (*_MALFORMED, AssertionError)
 _indication = indication
+log = logging.getLogger(__name__)
 
 
 __all__ = [
@@ -227,6 +232,27 @@ def _diagnose_chain(
     return _diagnose_cms_chain(sig.signed_data, sig.signer_cert, spec, context.timing)
 
 
+def _without_past_validation(
+    sig: EmbeddedPdfSignature, digest: bytes, spec: SignatureValidationSpec, context: Context
+) -> ades.AdESBasicValidationResult[Any]:
+    """The result at the current time (§5.5), when the validation in the past cannot be done.
+
+    pyhanko-certvalidator cannot slide the time over a path whose trust anchor is a listed
+    intermediate CA (ADR-0022) that also signs the OCSP response: it raises past its own
+    validation errors. A certificate that is expired or revoked keeps its own subindication.
+    A signature that passes now gets here only from pyHanko 0.35, which validates it in the
+    past too: that step is missing, so it is INDETERMINATE, never TOTAL-PASSED (SPK-09 §4.5).
+    """
+    result: ades.AdESBasicValidationResult[Any] = asyncio.run(
+        ades.ades_with_time_validation(
+            sig.signed_data, spec, timing_info=context.timing, raw_digest=digest
+        )
+    )
+    if isinstance(result.ades_subindic, AdESPassed):
+        return dataclasses.replace(result, ades_subindic=AdESIndeterminate.NO_POE)
+    return result
+
+
 def _validate_signature(
     sig: EmbeddedPdfSignature,
     digest: bytes,
@@ -246,16 +272,22 @@ def _validate_signature(
             )
         )
     else:
-        lta = asyncio.run(
-            ades.ades_lta_validation(
-                sig, PdfSignatureValidationSpec(spec), timing_info=context.timing
+        ts_status = None
+        try:
+            lta = asyncio.run(
+                ades.ades_lta_validation(
+                    sig, PdfSignatureValidationSpec(spec), timing_info=context.timing
+                )
             )
-        )
+            result, ts_status = lta, lta.signature_timestamp_status
+        except (LookupError, OCSPValidationError, CRLValidationError) as exc:
+            if isinstance(exc, KeyError | IndexError):  # a damaged signature: _MALFORMED
+                raise
+            log.warning("no validation in the past: %s: %s", type(exc).__name__, exc)
+            result = _without_past_validation(sig, digest, spec, context)
         # pyHanko leaves the time-stamp status out when it stops early; validate it alone then.
-        ts_result = lta.signature_timestamp_status or _validate_timestamp(
-            tst, tst_imprint, spec, context
-        )
-        result, timestamp = lta, _timestamp_report(ts_result)
+        ts_result = ts_status or _validate_timestamp(tst, tst_imprint, spec, context)
+        timestamp = _timestamp_report(ts_result)
     return result, timestamp, spec
 
 
