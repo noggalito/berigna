@@ -6,6 +6,7 @@ import base64
 import datetime as dt
 import hashlib
 import warnings
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -18,6 +19,7 @@ from cryptography.x509.oid import NameOID
 from hypothesis import example, given, settings
 from hypothesis import strategies as st
 from lxml import etree
+from pyhanko_certvalidator.errors import CRLNoMatchesError, OCSPNoMatchesError
 
 from berigna.core.errors import TrustStoreIntegrityError, TslError, TslExpiredError
 from berigna.core.trust import TrustedCertificate, TrustStore
@@ -180,17 +182,23 @@ def test_signature_from_a_trusted_list_root_verifies_a_document(pki: Pki, tsl_pk
     )
 
 
-def test_a_listed_intermediate_anchors_a_hierarchy_whose_root_is_not_published(
-    pki: Pki, tsl_pki: TslPki
-) -> None:
+@dataclass(frozen=True)
+class _Camerfirma:
+    signed: bytes
+    store: TrustStore
+    leaf: x509.Certificate
+    tsa: x509.Certificate
+
+
+def _signed_under_a_listed_intermediate(pki: Pki, tsl_pki: TslPki) -> _Camerfirma:
     """ADR-0022, the real case of 2026-10-30: the TSA of Soft & Net is issued by "Camerfirma TSA
     II - 2014", listed in the TSL, whose root "Chambers of Commerce Root - 2008" is published
     neither in the TSL nor in berigna. Here the CA issues both the signer and the TSA, and only
-    the CA (not its root) is listed: signature and time-stamp must be TOTAL-PASSED."""
+    the CA (not its root) is listed."""
     from berigna.core.formats.pades import SignatureLevel, sign_pdf_pades
     from berigna.core.token.dnie_v2 import DnieV2Token
     from berigna.core.token.pin import Pin
-    from berigna.core.validation import Indication, signing_validation_context, verify_pdf
+    from berigna.core.validation import signing_validation_context
     from support.cards import make_card
     from support.pki import minimal_pdf
     from support.tsa import make_timestamper
@@ -215,12 +223,87 @@ def test_a_listed_intermediate_anchors_a_hierarchy_whose_root_is_not_published(
     )
     store = extend_store(TrustStore([]), trusted)
     assert store.roots == [pki.ca]  # the listed intermediate, not its unpublished root
+    return _Camerfirma(signed, store, leaf, tsa)
+
+
+def test_a_listed_intermediate_anchors_a_hierarchy_whose_root_is_not_published(
+    pki: Pki, tsl_pki: TslPki
+) -> None:
+    """ADR-0022: signature and time-stamp must be TOTAL-PASSED. From pyHanko 0.35 the signature
+    is also validated in the past, which pyhanko-certvalidator cannot do with this anchor:
+    INDETERMINATE there (SPK-09 §4.5)."""
+    from berigna.core.validation import Indication, spec, verify_pdf
+
+    case = _signed_under_a_listed_intermediate(pki, tsl_pki)
     [report] = verify_pdf(
-        signed, store, online=False, ocsp_responses=[pki.ocsp(leaf), pki.ocsp(tsa)]
+        case.signed,
+        case.store,
+        online=False,
+        ocsp_responses=[pki.ocsp(case.leaf), pki.ocsp(case.tsa)],
     ).signatures
-    assert report.indication is Indication.TOTAL_PASSED
+    past_is_optional = spec._IMPRINT_AS_BYTES  # pyHanko up to 0.34
+    assert report.indication is (
+        Indication.TOTAL_PASSED if past_is_optional else Indication.INDETERMINATE
+    )
     assert report.timestamp is not None
     assert report.timestamp.indication is Indication.TOTAL_PASSED
+
+
+@pytest.mark.parametrize(
+    ("revoked", "days", "subindication"),
+    [(False, 400, "OUT_OF_BOUNDS_NO_POE"), (True, 0, "REVOKED_NO_POE")],
+    ids=["vencido", "revocado"],
+)
+def test_past_validation_under_a_listed_intermediate_does_not_break_the_verification(
+    pki: Pki, tsl_pki: TslPki, revoked: bool, days: int, subindication: str
+) -> None:
+    """With the signer expired or revoked, pyHanko validates in the past in every version, and
+    pyhanko-certvalidator raised OCSPNoMatchesError: the whole file failed with ERR-000."""
+    from berigna.core.validation import Indication, verify_pdf
+
+    case = _signed_under_a_listed_intermediate(pki, tsl_pki)
+    [report] = verify_pdf(
+        case.signed,
+        case.store,
+        online=False,
+        moment=dt.datetime.now(dt.UTC) + dt.timedelta(days=days) if days else None,
+        ocsp_responses=[pki.ocsp(case.leaf, revoked=revoked), pki.ocsp(case.tsa)],
+    ).signatures
+    assert (report.indication, report.subindication) == (Indication.INDETERMINATE, subindication)
+
+
+@pytest.mark.parametrize(
+    ("failure", "expected"),
+    [
+        (LookupError("no issuer"), ("INDETERMINATE", "NO_POE")),
+        (OCSPNoMatchesError("no issuer"), ("INDETERMINATE", "NO_POE")),
+        (CRLNoMatchesError("no issuer"), ("INDETERMINATE", "NO_POE")),
+        (KeyError("damaged"), ("TOTAL-FAILED", "FORMAT_FAILURE")),
+    ],
+    ids=lambda value: type(value).__name__ if isinstance(value, Exception) else "",
+)
+def test_a_signature_whose_past_cannot_be_validated_never_passes(
+    pki: Pki,
+    tsl_pki: TslPki,
+    monkeypatch: pytest.MonkeyPatch,
+    failure: Exception,
+    expected: tuple[str, str],
+) -> None:
+    """SPK-09 §4.5, what pyHanko 0.35 and later do with a signature that passes now."""
+    from berigna.core.validation import pdf, verify_pdf
+
+    async def broken(*args: Any, **kwargs: Any) -> None:
+        raise failure
+
+    case = _signed_under_a_listed_intermediate(pki, tsl_pki)
+    monkeypatch.setattr(pdf.ades, "ades_lta_validation", broken)
+    [report] = verify_pdf(
+        case.signed,
+        case.store,
+        online=False,
+        ocsp_responses=[pki.ocsp(case.leaf), pki.ocsp(case.tsa)],
+    ).signatures
+    assert (report.indication.value, report.subindication) == expected
 
 
 # -- synthetic lists: what is refused ---------------------------------------------------------
