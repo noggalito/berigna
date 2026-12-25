@@ -2,7 +2,7 @@
 <page xmlns="http://projectmallard.org/1.0/" type="topic" id="firmar-un-pdf" xml:lang="es-PE">
   <info>
     <link type="guide" xref="index#firmar"/>
-    <revision pkgversion="0.4" date="2026-12-12" status="final"/>
+    <revision pkgversion="0.5" date="2026-12-12" status="final"/>
     <credit type="author"><name>noggalito</name></credit>
     <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
     <desc>Los pasos para firmar un PDF con el DNIe.</desc>
