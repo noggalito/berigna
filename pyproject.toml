@@ -65,8 +65,16 @@ mypy_path = "src"
 packages = ["berigna", "berigna_nautilus"]
 
 [[tool.mypy.overrides]]
-module = ["smartcard.*", "asn1crypto.*", "requests.*", "lxml.*", "signxml.*", "reportlab.*"]
+module = ["smartcard.*", "asn1crypto.*", "requests.*", "lxml.*", "signxml.*"]
 ignore_missing_imports = true
+
+# Debian's python3-typeshed ships stubs for reportlab that the CI does not install; the .venv sees
+# them if some other package pulls them in. Skipped, so that mypy gives the same result everywhere.
+[[tool.mypy.overrides]]
+module = ["reportlab.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+follow_imports_for_stubs = true
 
 # PyGObject has no type information in Debian: GTK classes are Any for mypy, so the interface
 # may subclass them (ADR-0002, entorno y convenciones §3: "en ui, modo normal").
