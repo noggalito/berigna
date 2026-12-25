@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-ARQ-003 |
-| Versión | 0.5.0 |
+| Versión | 0.5.1 |
 | Estado | Borrador |
-| Fecha | 2026-12-12 |
+| Fecha | 2026-12-25 |
 | Responsable | noggalito |
 
 ## 1. Ubicaciones (XDG)
@@ -89,7 +89,7 @@ Despliegue en organizaciones: un administrador puede definir valores por defecto
 
 - Implementación (`berigna.core.trust`): las anclas van como recurso del paquete en `src/berigna/core/trust/anchors/`, con `manifest.json` (huella, rol, jerarquía, origen y forma de verificación). Al cargar el almacén se comprueba cada huella contra el manifiesto. Una diferencia, un archivo que sobra o falta, o un rol que no corresponde al certificado invalidan el almacén entero (ERR-201).
 
-- Fuente preferente: la TSL de INDECOPI (ETSI TS 102 231, firmada por INDECOPI; guía v4.0 §3.3 y ACR-24). URL pendiente (Q8).
+- Fuente preferente: la TSL de INDECOPI (ETSI TS 102 231, firmada por INDECOPI; guía v4.0 §3.3 y ACR-24), en `https://iofe.indecopi.gob.pe/TSL/tsl-pe.xml` (ADR-0014). Falta que INDECOPI confirme la URL (Q8).
 - Manifiesto: `trust/manifest.json`, con la huella SHA-256, el origen (URL oficial), la fecha de obtención y el propósito (firma o TSA) de cada certificado.
 - Integridad: el manifiesto se publica dentro del paquete `.deb` firmado. La aplicación comprueba al arrancar que las huellas coinciden con el manifiesto.
 - Actualización: el almacén base, con nuevas versiones del paquete (RF-061). Las CA de la TSL de INDECOPI se añaden en tiempo de ejecución: la lista se comprueba al arrancar si la guardada tiene más de un día, y desde Preferencias → Confianza → "Actualizar ahora" (ADR-0014).

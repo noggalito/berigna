@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-CAL-007 |
-| Versión | 0.4.0 |
+| Versión | 0.4.1 |
 | Estado | Borrador |
-| Fecha | 2026-12-12 |
+| Fecha | 2026-12-25 |
 | Responsable | noggalito |
 
 ## 1. Propósito
@@ -17,7 +17,7 @@ Criterio de salida de la Fase 5 (hoja de ruta, BRG-VIS): instalar berigna **desd
 - VMs en KVM (qemu) sobre la estación de trabajo: Debian 13 "trixie" netinst con GNOME (usuario sin `sudo`, con contraseña de root) y Ubuntu 26.04.1 con GNOME.
 - Lector Alcor Micro AU9540 (058f:9540), velocidad completa (12 M). Debian 13 y la primera pasada de Ubuntu lo recibieron por passthrough USB del hipervisor; la repetición de Ubuntu del 2026-12-09, por redirección USB de SPICE (§4).
 - DNIe v2 real; los envíos de PIN siguen BRG-CAL-002.
-- Versión probada: 0.3.1-1, publicada en el repositorio el 2026-11-09 (DP-24).
+- Versiones probadas, desde el repositorio (DP-24): 0.3.1-1, publicada el 2026-11-09, en Debian 13 y Ubuntu; y 0.4.0-1, el 2026-12-12, en Ubuntu (§4 y §5.2).
 
 ## 3. Debian 13 (criterio cumplido, 2026-11-09)
 
@@ -60,7 +60,7 @@ Al instalar, el `postinst` de `libccid` intenta arrancar `pcscd.socket` **antes*
 
 Ubuntu 26.04 trae pcscd 2.4.1 corriendo como usuario `pcscd`, con autorización polkit (`access_pcsc`) y una regla udev que da el grupo `pcscd` a los lectores CCID (`92-libccid.rules`); Debian 13 trae pcscd 2.3.3 como root, sin polkit ni regla de grupo. En sesiones gráficas ambas funcionan; la polkit de Ubuntu solo afecta a clientes fuera de la sesión activa. El 2026-12-12, un berigna abierto desde una sesión SSH recibió `SCARD_W_SECURITY_VIOLATION` (0x8010006A; el diario de pcscd dice `is NOT authorized for action: access_pcsc`), y el Diagnóstico lo mostró como «El servicio no está activo. Instálalo y actívalo», que es falso: el mismo berigna abierto desde el escritorio da pcscd en verde. El mensaje se corrigió en [#139](https://github.com/noggalito/berigna/issues/139): el Diagnóstico y la barra de estado distinguen el acceso denegado del servicio inactivo, y el informe incluye el código de PC/SC. El Diagnóstico de berigna es el lugar natural para detectar el socket fallido y sugerir `systemctl reset-failed pcscd.socket`.
 
-Comprobación del arreglo, el 2026-12-12, en la misma VM vuelta a un snapshot sin berigna: berigna 0.4.0-1 instalado desde el repositorio (pcscd 2.4.1-1, python3-pyhanko 0.25.1-1) y encima los `.deb` de `main` compilados por la CI tras el #142 (`a9e774f`).
+Comprobación del arreglo, el 2026-12-12, en la misma VM vuelta a un snapshot sin berigna: berigna 0.4.0-1 instalado desde el repositorio (pcscd 2.4.1-1, python3-pyhanko 0.25.1-1) y encima los `.deb` de `main` compilados por la CI tras el #142 (`a9e774f`). No se registraron la versión que mostraba `dpkg -l berigna` ni el comando de instalación; los textos nuevos de la interfaz, que solo existen desde el #142, confirman que se probó el código de `main`.
 
 - Abierto desde una sesión SSH, sobre la pantalla del escritorio: la barra de estado dice «El servicio de tarjetas inteligentes no permite el acceso desde esta sesión», y el paso del Diagnóstico, «El servicio está activo, pero no permite el acceso desde esta sesión. Abre berigna desde el escritorio, no desde una sesión remota ni desde una terminal SSH. (PC/SC 0x8010006a)». El código llega completo al informe copiable. El diario de pcscd registra el rechazo (`is NOT authorized for action: access_pcsc`).
 - Cerrado y abierto desde el menú de aplicaciones del escritorio: la barra de estado dice «Conecta un lector de tarjetas», el estado que corresponde a una VM sin lector, de modo que pcscd sí atiende a berigna.

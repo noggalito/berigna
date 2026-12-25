@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-GEN-000 |
-| Versión | 0.24.0 |
+| Versión | 0.24.1 |
 | Estado | Borrador |
-| Fecha | 2026-12-12 |
+| Fecha | 2026-12-25 |
 | Responsable | noggalito |
 
 ## 1. Propósito
@@ -46,13 +46,14 @@ docs/
 │   ├── protocolo-pruebas-con-pin.md   ← obligatorio antes de usar un PIN real
 │   ├── validacion-externa-fase2.md    ← matriz PAdES contrastada con DSS 6.2
 │   ├── validacion-externa-fase4.md    ← matriz CAdES y XAdES contrastada con DSS 6.2
+│   ├── validacion-vm-fase5.md         ← instalación y firma en VM de Debian 13 y Ubuntu 26.04
 │   └── prueba-de-usabilidad.md        ← protocolo de la prueba con al menos 5 personas
 ├── 08-desarrollo/
 │   ├── entorno-y-convenciones.md
 │   └── recomendaciones-a-futuro.md    ← mejoras de la práctica de desarrollo, por fase
 ├── 09-despliegue/
 │   └── empaquetado-debian.md
-├── 10-investigacion/                  ← spikes SPK-01, SPK-03, SPK-05, SPK-06 y SPK-07
+├── 10-investigacion/                  ← spikes SPK-01, SPK-03 y SPK-05 a SPK-08
 └── 11-mantenimiento/
     └── plan-de-mantenimiento.md       ← versiones, vigilancia, seguridad y continuidad tras la v1.0
 ```
@@ -79,13 +80,13 @@ Algunos documentos públicos citan identificadores cuyo detalle está en la docu
 | 00-gestion | Borrador | — |
 | 02-marco-normativo | Borrador | — |
 | 03-requisitos | Borrador | Línea base para la v1.0 |
-| 04-arquitectura | Borrador | ADR-0001 a ADR-0021 aceptados |
+| 04-arquitectura | Borrador | ADR-0001 a ADR-0023 aceptados |
 | 05-seguridad | Borrador | — |
 | 06-ux | Borrador | Interfaz implementada (Fase 3); glosario del quechua (BRG-UX-003) y guía para su revisión por hablantes (BRG-UX-004) |
 | 07-calidad | Borrador | El protocolo de PIN está Vigente; prueba de usabilidad (BRG-CAL-005) aplicada, con un SUS medio de 90 |
 | 08-desarrollo | Borrador | Recomendaciones a futuro (BRG-DES-002) |
 | 09-despliegue | Borrador | — |
-| 10-investigacion | En curso | SPK-01, SPK-03 y SPK-05 cerrados; SPK-06 (DNIe 1.0 y 3.0) y SPK-07 (NFC y teléfono) pendientes |
+| 10-investigacion | En curso | SPK-01, SPK-03 y SPK-05 cerrados; SPK-06 (DNIe 1.0 y 3.0), SPK-07 (NFC y teléfono) y SPK-08 (firma desde la web) pendientes |
 | 11-mantenimiento | Borrador | Se aplica desde la v1.0 |
 
 ## 6. Decisiones técnicas principales
@@ -139,9 +140,9 @@ La cofirma CAdES (RF-023, "Podría") queda para la versión 1.1 (decisión del t
 | `core.trust` (almacén) | Implementado; anclas del usuario añadidas y quitadas desde Preferencias desde el 2026-12-12 (`read_anchor`, `add_user_anchor`, `remove_user_anchor`) | RF-060, RF-061 | ROOT 3 y ROOT 5 verificadas; manifiesto de huellas; anclas del usuario con pruebas del núcleo y de la interfaz con Xvfb |
 | `core.trust.tsl` (TSL de INDECOPI) | Implementado: firma verificada con la raíz de INDECOPI fijada, vigencia, secuencia y CRL del firmante; las CA acreditadas amplían el almacén | RF-061, ADR-0014 | TSL real del 2026-08-10 (secuencia 25, 68 CA, ROOT 6) |
 | `core.validation.preflight` | Implementado; rechaza también claves RSA de menos de 2048 bits (ACR-18) | RF-006 | PKI de pruebas; HIL en línea contra el OCSP y las ARL de RENIEC |
-| `core.formats.pades` | Implementado: B-B, B-T, B-LT y B-LTA | RF-010, RF-013, RF-014 | B-B válido en Firma Perú y TOTAL_PASSED en DSS 6.2 con el DNIe real; B-T a B-LTA con tarjeta simulada y TSA de pruebas, validados con DSS 6.2; falta la prueba con PIN y una TSA acreditada |
+| `core.formats.pades` | Implementado: B-B, B-T, B-LT y B-LTA | RF-010, RF-013, RF-014 | B-B válido en Firma Perú y TOTAL_PASSED en DSS 6.2 con el DNIe real; B-T a B-LTA con tarjeta simulada y TSA de pruebas, validados con DSS 6.2, y con el DNIe real y la TSA de GIRASOL el 2026-12-10 (BRG-CAL-004 §4) |
 | `core.signing` | Implementado (PDF, B-B a B-LTA) | RF-006, RF-018, RF-045 | Pruebas del orden de seguridad (TOCTOU, cancelación, no sobrescritura, nivel y TSA comprobados antes del PIN) |
-| `core.net` (`fetchers`, `tsa`) | Implementado: cliente RFC 3161 con comprobación previa y plazo total; OCSP y CRL con reintento, espejos escalonados y sin CRL de certificados finales | RF-062 (sin interfaz), RF-063 | TSA HTTP local en las pruebas; DigiCert real; RENIEC real |
+| `core.net` (`fetchers`, `tsa`) | Implementado: cliente RFC 3161 con comprobación previa y plazo total; OCSP y CRL con reintento, espejos escalonados y sin CRL de certificados finales | RF-062, RF-063 | TSA HTTP local en las pruebas; DigiCert real; RENIEC real |
 | `core.validation.pdf` (verificador PAdES) | Implementado: procesos de ETSI EN 319 102-1 básico (§5.3) y de validación a largo plazo (§5.6.3), sellos de firma y de documento (§5.4), validación en el pasado, datos de revocación embebidos (DSS y `revocationInfoArchival` de Adobe), cobertura y modificaciones posteriores | RF-050, RF-053, RF-055, RF-056 | Matriz B-B a B-LTA y documentos reales contrastados con DSS 6.2 (`07-calidad/validacion-externa-fase2.md`) |
 | `core.validation.cades` (verificador CAdES, `verify_cades`) | Implementado (Fase 4, incremento 3): mismos procesos ETSI sobre el CMS (básico §5.3 y con sello §5.5), sello de firma y sellos de archivo `archive-time-stamp-v3` con su integridad contra el `ats-hash-index-v3` (§5.4), contenido encapsulado o dado por el llamador, datos de revocación embebidos (RFC 5940) o por el llamador | RF-051, RF-053, RF-056 | Las 8 combinaciones de la matriz contrastadas con DSS 6.2: indicación idéntica y subindicación más precisa (BRG-CAL-006 §3.3) |
 | `core.validation.xades` (verificador XAdES, `verify_xades`) y `core.validation.xmldsig` (su capa XMLDSig, separada el 2026-11-07, R-DES-19) | Implementado (Fase 4, incremento 5): procesos ETSI propios sobre XMLDSig (formato, certificado firmante por `SigningCertificate(V2)`, referencias con una lista permitida de transformadas —firma envuelta, XPath Filter 2.0 `subtract`, base64 y las C14N—, valor de la firma, validación X.509 y proceso con sello §5.5), sello de firma y sellos de archivo `xades141:ArchiveTimeStamp` recalculados sobre la firma; identificadores duplicados rechazados y alcance de lo firmado en el informe (AM-06) | RF-052, RF-053, RF-056 | Las 36 firmas de la matriz y las 12 de DSS concuerdan con DSS 6.2 (BRG-CAL-006 §3.5 y §3.6); Firma Perú real: TOTAL-PASSED, como DSS (§3.7) |
