@@ -5,7 +5,7 @@
 | Documento | BRG-ARQ-ADR |
 | Versión | 0.3.1 |
 | Estado | Vivo |
-| Fecha | 2026-11-18 |
+| Fecha | 2026-12-26 |
 | Responsable | noggalito |
 
 Formato: Contexto → Decisión → Alternativas consideradas → Consecuencias. Estados posibles: Propuesto, Aceptado, Reemplazado por ADR-XXXX, Rechazado.
