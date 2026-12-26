@@ -36,7 +36,7 @@ gh auth status >/dev/null 2>&1 || { echo "gh no está autenticado: gh auth login
 [ -n "${SERVIDOR:-}" ] || {
   echo "falta SERVIDOR, el alias ssh del servidor del repositorio (BRG-DSP-001 §4);" >&2
   echo "el alias está en la documentación interna. Por ejemplo:" >&2
-  echo "  SERVIDOR=maracuya $0 $VERSION" >&2
+  echo "  SERVIDOR=papaya $0 $VERSION" >&2
   exit 1
 }
 
