@@ -55,7 +55,7 @@ El criterio de salida de la Fase 5 queda cumplido en Debian 13, la plataforma ob
 El titular hizo las dos pruebas manuales previas a etiquetar la 0.5.0, con esa versión, e informó que ambas salieron bien. No quedaron capturas ni registros.
 
 - Acceso denegado por pcscd (ERR-109, [#144](https://github.com/noggalito/berigna/issues/144)), con berigna abierto desde una sesión SSH en la VM de Ubuntu 26.04.
-- «Añadidos por ti» (RF-061), en Preferencias → Confianza, con un archivo `.cer` real en GNOME. Falta registrar en qué sistema se hizo.
+- «Añadidos por ti» (RF-061), en Preferencias → Confianza, con un archivo `.cer` real en GNOME, en Debian 13 y en Ubuntu 26.04.
 
 ## 5. Hallazgos del entorno de VM (no son defectos de berigna)
 
