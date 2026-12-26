@@ -4,8 +4,8 @@
 """Capturas para la metainfo de AppStream (inventario visual §10): 1280x800, datos
 ficticios y estilo claro. Genera ``build/capturas/berigna-firma.png`` (vista de firma de
 un PDF) y ``build/capturas/berigna-verificacion.png`` (resultado de una verificación). Las
-PNG se suben a https://berigna.noggalito.com/screenshots/, las URL que referencia la
-metainfo.
+PNG se sirven desde el módulo del sitio (``website_berigna/static/src/img/``), en las URL
+que referencia la metainfo.
 
 Se ejecuta con ``scripts/capturas-metainfo.sh``, que prepara el árbol de Meson, los
 catálogos y el display X. La firma y la verificación se hacen sin red y con la tarjeta
@@ -42,6 +42,9 @@ os.environ.setdefault("BERIGNA_RESOURCES", str(BUILD / "berigna.gresource"))
 os.environ["GSETTINGS_SCHEMA_DIR"] = str(BUILD)
 os.environ["GSETTINGS_BACKEND"] = "memory"
 os.environ["GDK_BACKEND"] = "x11"
+# Without the settings portal, libadwaita keeps its defaults: light, with the standard accent,
+# whatever the desktop of who runs this uses.
+os.environ["ADW_DISABLE_PORTAL"] = "1"
 os.environ["BERIGNA_LOCALEDIR"] = str(REPO / "build" / "locale")
 
 from berigna.core.i18n import Language  # noqa: E402
