@@ -273,3 +273,18 @@ def test_pending_quechua_stamp_falls_back_to_spanish(pending_quechua: None) -> N
     """Strings still waiting for the translators come out in Spanish (RF-092, ADR-0015),
     never in English."""
     assert stamp_lines(DATA, Language.QUZ_PE)[0][1] == "Firmado digitalmente por"
+
+
+@pytest.mark.parametrize("kind", ["TIFF", "GIF", "BMP"])
+def test_only_png_and_jpeg_images_are_decoded(tmp_path: Path, kind: str) -> None:
+    from PIL import Image
+
+    from berigna.core.appearance import store_image
+
+    disguised = tmp_path / "rubrica.png"  # the name does not decide which decoder runs
+    Image.new("RGB", (4, 4)).save(disguised, format=kind)
+    with pytest.raises(AppearanceError, match="cannot read"):
+        store_image(tmp_path / "apariencia", AppearanceKind.RUBRIC, disguised)
+    photo = tmp_path / "rubrica.jpg"
+    Image.new("RGB", (4, 4)).save(photo, format="JPEG")
+    assert store_image(tmp_path / "apariencia", AppearanceKind.RUBRIC, photo).is_file()

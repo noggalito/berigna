@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-DES-003 |
-| Versión | 0.2.0 |
+| Versión | 0.3.0 |
 | Estado | Borrador |
-| Fecha | 2026-12-25 |
+| Fecha | 2026-12-26 |
 | Responsable | noggalito |
 
 ## 1. Propósito
@@ -31,7 +31,7 @@ ssh <alias> 'ls -d /srv/paquetes/deb'
 Los tres primeros pasos son los de BRG-DES-001 §6; el cuarto los encadena el guion:
 
 1. `scripts/version.py preparar <versión>`: escribe la versión en `pyproject.toml`, `meson.build`, `src/berigna/__init__.py`, `debian/changelog`, la metainfo de AppStream y el CHANGELOG, con la fecha. El cambio llega a `main` en un PR y se fusiona tras la revisión y la CI en verde.
-2. Con `main` limpio e igual a `origin/main`: `scripts/version.py etiquetar <versión>`. Comprueba los seis sitios, pasa `scripts/verificar.sh`, construye `berigna` y `berigna-nautilus` con `scripts/empaquetar-berigna.sh` y `python3-pyhanko` con `scripts/empaquetar-pyhanko.sh` (todos con `lintian --pedantic`), deja los `.deb`, `SHA256SUMS` y `notas.md` en `build/version/v<versión>/` y pone la etiqueta firmada.
+2. Con `main` limpio e igual a `origin/main`: `scripts/version.py etiquetar <versión>`. Comprueba los seis sitios, pasa `scripts/verificar.sh`, construye `berigna` y `berigna-nautilus` con `scripts/empaquetar-berigna.sh` y `python3-pyhanko` con `scripts/empaquetar-pyhanko.sh` (todos con `lintian --pedantic`), deja los `.deb`, `SHA256SUMS`, la lista de componentes (`sbom.cdx.json`) y `notas.md` en `build/version/v<versión>/` y pone la etiqueta firmada.
 3. `piuparts` con los tres `.deb` en la VM de Debian 13 (necesita root), antes de publicar. Es el criterio de cierre del empaquetado y no puede correr en la estación normal.
 4. Publicación, con el guion que encadena los tres comandos que antes se hacían a mano:
 
@@ -48,8 +48,10 @@ El guion comprueba primero los requisitos (rama, árbol, `gh`, `SERVIDOR`, pregu
 
 Después de publicar los paquetes:
 
-1. Se actualiza el sitio: la versión, las sumas SHA-256 y la versión de `/ayuda`. La ayuda de una versión `mayor.menor` nueva se despliega antes de publicar los paquetes (ADR-0017 §5).
-2. Se anuncia la versión, en español y en quechua, con un correo a los suscriptores del boletín y una entrada en el blog con el mismo texto: un resumen breve de los cambios y enlaces a las notas de la versión, la ayuda y la instalación. Primero se preparan los borradores y el titular los revisa; se publican y se envían solo con su aprobación, porque un correo enviado no se puede retirar. El procedimiento está en el README del módulo del sitio (documentación interna).
+1. Se adjunta al release la lista de componentes, que el guion todavía no sube: `gh release upload v<versión> build/version/v<versión>/sbom.cdx.json`. La copia de la CI se borra a los 90 días.
+2. Si la versión corrige una vulnerabilidad de una versión publicada, se publica su aviso de seguridad (BRG-MAN-001 §7).
+3. Se actualiza el sitio: la versión, las sumas SHA-256 y la versión de `/ayuda`. La ayuda de una versión `mayor.menor` nueva se despliega antes de publicar los paquetes (ADR-0017 §5).
+4. Se anuncia la versión, en español y en quechua, con un correo a los suscriptores del boletín y una entrada en el blog con el mismo texto: un resumen breve de los cambios y enlaces a las notas de la versión, la ayuda y la instalación. Primero se preparan los borradores y el titular los revisa; se publican y se envían solo con su aprobación, porque un correo enviado no se puede retirar. El procedimiento está en el README del módulo del sitio (documentación interna).
 
 La vigilancia semanal confirma el lunes siguiente que el repositorio publicado sigue sano (clave, firma, instalación y versión al día; BRG-MAN-001 §5).
 
@@ -80,7 +82,8 @@ La primera vez en una VM nueva se usa `-s /var/cache/piuparts/base.tar.xz` para 
 ## 6. Checklist de cierre
 
 - [ ] `git tag -v v<versión>` verifica la firma de la etiqueta
-- [ ] El release de GitHub existe con los tres `.deb`, el `SHA256SUMS` y las notas
+- [ ] El release de GitHub existe con los tres `.deb`, el `SHA256SUMS`, el `sbom.cdx.json` y las notas
+- [ ] Cada vulnerabilidad corregida tiene su aviso de seguridad publicado
 - [ ] El final de `scripts/publicar-repositorio.sh` confirma que el `InRelease` que sirve la CDN es el firmado (lo comprueba antes de terminar)
 - [ ] `scripts/vigilar-repositorio.sh` (en un contenedor, con root) termina sin errores, o la vigilancia semanal lo confirma el lunes siguiente
 - [ ] El sitio muestra la versión nueva, con sus sumas SHA-256, y `/ayuda` lleva a su ayuda

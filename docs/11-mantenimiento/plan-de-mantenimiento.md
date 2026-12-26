@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-MAN-001 |
-| Versión | 0.6.0 |
+| Versión | 0.7.0 |
 | Estado | Borrador |
-| Fecha | 2026-12-10 |
+| Fecha | 2026-12-26 |
 | Responsable | noggalito |
 
 ## 1. Propósito y alcance
@@ -71,6 +71,7 @@ Quién vigila cada origen se asigna en la documentación interna.
 | El mismo `.deb` de Debian 13 instalado en Ubuntu 26.04 LTS con sus actualizaciones (*resolute-updates* y *resolute-security*), con la suite contra el paquete instalado (ADR-0023) | Semanal y en cada PR | Roturas y avisos de obsolescencia por actualizaciones de Ubuntu; la CI de cada PR comprueba además que `apt` rechaza el paquete en Ubuntu 24.04 |
 | Descarga y verificación de la TSL real de INDECOPI | Semanal | Rotación del firmante, cambio de formato, lista caducada o a menos de 7 días de su NextUpdate |
 | Respuesta del OCSP de RENIEC y de cada espejo de las ARL de las CA del almacén | Semanal | Direcciones cambiadas, listas vencidas o servicios caídos (R-17) |
+| `security.txt` del sitio | Semanal | Que falte o que venza en menos de 30 días |
 | OSV para lo que no viene de Debian (hoy solo pyHanko) y `debsecan` sobre los paquetes de Debian del SBOM | Semanal | Vulnerabilidades conocidas en las dependencias; `debsecan`, solo informativo |
 | Instalación desde el repositorio APT publicado (`https://noggalito.com/apps/deb/`), como un usuario nuevo y a través de la CDN, en Debian 13 y Ubuntu 26.04 (`scripts/vigilar-repositorio.sh`) | Semanal | Firma rechazada o vencida, desafíos de la CDN a `apt`, servidor caído, una versión de GitHub sin publicar en el repositorio, o la subclave de firma a menos de 90 días de caducar |
 | Suite completa con la última pyHanko de PyPI | Semanal | Cuánto costará salir de pyHanko 0.25.1 (R-15); nunca abre una incidencia |
@@ -102,7 +103,7 @@ Al publicar: etiqueta firmada, paquetes firmados en el repositorio APT, anuncio 
 
 ## 7. Seguridad
 
-- `SECURITY.md` en la raíz del repositorio con el canal privado de aviso: los avisos de seguridad privados de GitHub y `berigna@noggalito.com`. El sitio publica `https://berigna.noggalito.com/.well-known/security.txt` (RFC 9116) con los mismos datos.
+- `SECURITY.md` en la raíz del repositorio con el canal privado de aviso: los avisos de seguridad privados de GitHub y `berigna@noggalito.com`. El sitio publica `https://berigna.noggalito.com/.well-known/security.txt` (RFC 9116) con los mismos datos; se renueva antes de que venza, y la vigilancia semanal avisa 30 días antes.
 - Acuse de recibo en 5 días hábiles.
 - Plazos de corrección:
 
@@ -112,7 +113,7 @@ Al publicar: etiqueta firmada, paquetes firmados en el repositorio APT, anuncio 
   | Alta | Denegación de servicio con un archivo; datos personales en registros | 30 días |
   | Media y baja | Endurecimiento, mensajes engañosos | Siguiente versión menor |
 
-- Cada corrección de seguridad lleva un aviso publicado y, si procede, un CVE solicitado a través de GitHub.
+- Cada vulnerabilidad corregida que afecte a una versión publicada lleva un aviso de seguridad en GitHub, la haya encontrado alguien de fuera o el propio proyecto, y, si procede, un CVE solicitado por la misma vía. Un endurecimiento que no corrige una forma de ataque conocida va solo en el CHANGELOG.
 - Las vulnerabilidades de pyHanko u otras dependencias se avisan a su proyecto antes de publicarlas.
 
 ## 8. Incidencias y soporte
@@ -150,6 +151,4 @@ Se revisan en cada versión menor:
 
 ## 12. Pendiente para aplicar este plan
 
-- Plantillas de incidencia y `security.txt` en el sitio.
-- Activar los avisos de seguridad privados en GitHub (Settings → Code security).
 - Inventario de credenciales (documentación interna) y una segunda persona con permiso para fusionar y publicar; hoy la segunda persona mantenedora tiene rol de triaje.

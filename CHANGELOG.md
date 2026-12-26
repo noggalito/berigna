@@ -8,9 +8,17 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 - Manual de administración (RF-091), en español del Perú, dentro de «Ayuda»: instalación y actualización en varios equipos, valores por defecto y bloqueos con dconf, referencia de todas las claves de configuración, almacén de confianza, destinos de red y proxy, y datos, registros y copias de respaldo.
 
+### Cambiado
+
+- Práctica de desarrollo: la lista de componentes (SBOM) indica quién provee cada uno y su licencia, y se guarda con cada versión. La vigilancia semanal comprueba también el `security.txt` del sitio.
+
 ### Corregido
 
 - Las opciones que una organización bloquea con dconf se muestran en Preferencias con un candado y no se pueden cambiar. Antes, casi todas parecían editables, pero el cambio no se guardaba.
+
+### Seguridad
+
+- La imagen de la rúbrica o del logotipo se abre solo como PNG o JPEG, los formatos que ofrece Preferencias. Antes, un archivo de otro tipo con la extensión cambiada llegaba a los demás lectores de Pillow, donde está la mayoría de sus vulnerabilidades conocidas.
 
 ## [0.5.0] - 2026-12-25
 

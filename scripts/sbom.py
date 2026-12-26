@@ -44,9 +44,11 @@ SYSTEM = (
 )
 # Fonts in berigna.core.fonts, with their licence file (the visible signature and reports).
 FONTS = {
-    "Arvo": ("OFL-1.1", "OFL-Arvo.txt"),
-    "Source Sans 3": ("OFL-1.1", "OFL-SourceSans3.md"),
+    "Arvo": ("OFL-1.1", "OFL-Arvo.txt", "Anton Koovit"),
+    "Source Sans 3": ("OFL-1.1", "OFL-SourceSans3.md", "Adobe"),
 }
+# Read by a person in their copyright file, which is not machine-readable (DEP-5).
+LICENCES = {"python3": "PSF-2.0", "libccid": "LGPL-2.1-or-later"}
 _DEBIAN_PYTHON = Path("/usr/lib/python3/dist-packages")
 
 
@@ -73,6 +75,8 @@ def _deb_version(package: str) -> str | None:
 
 def _deb_licence(package: str) -> str | None:
     """The licence of ``Files: *`` in the package's machine-readable copyright (DEP-5)."""
+    if package in LICENCES:
+        return LICENCES[package]
     try:
         text = Path(f"/usr/share/doc/{package}/copyright").read_text(encoding="utf-8")
     except (OSError, UnicodeDecodeError):
@@ -94,6 +98,14 @@ def _python_licence(dist: metadata.Distribution) -> str | None:
         c.split(" :: ")[-1] for c in dist.metadata.get_all("Classifier") or [] if "License" in c
     ]
     return " / ".join(classifiers) or None
+
+
+def _python_supplier(dist: metadata.Distribution) -> str | None:
+    """Who publishes ``dist``: the name alone, without the address."""
+    for field in ("Author", "Maintainer", "Author-email", "Maintainer-email"):
+        if name := (dist.metadata.get(field) or "").split("<")[0].strip(' "'):
+            return name
+    return None
 
 
 def _licences(name: str | None) -> list[dict[str, Any]]:
@@ -120,6 +132,7 @@ def _deb_component(package: str, codename: str | None) -> dict[str, Any] | None:
         "bom-ref": purl,
         "name": package,
         "version": version,
+        "supplier": {"name": "Debian"},
         "purl": purl,
         "licenses": _licences(_deb_licence(package)),
     }
@@ -166,6 +179,8 @@ def bom() -> dict[str, Any]:
             purl = f"pkg:pypi/{name}@{dist.version}"
             component = {"type": "library", "bom-ref": purl, "name": name, "purl": purl}
             component["version"] = dist.version
+            if supplier := _python_supplier(dist):
+                component["supplier"] = {"name": supplier}
         component["licenses"] = component.get("licenses") or _licences(_python_licence(dist))
         component["properties"] = [{"name": "berigna:python-distribution", "value": name}]
         refs[name] = component["bom-ref"]
@@ -173,12 +188,13 @@ def bom() -> dict[str, Any]:
     for package in SYSTEM:
         if (system := _deb_component(package, codename)) is not None:
             components.append(system)
-    for font, (licence, notice) in FONTS.items():
+    for font, (licence, notice, foundry) in FONTS.items():
         components.append(
             {
                 "type": "file",
                 "bom-ref": f"font:{font}",
                 "name": font,
+                "supplier": {"name": foundry},
                 "licenses": [{"license": {"id": licence}}],
                 "properties": [{"name": "berigna:licence-file", "value": notice}],
             }

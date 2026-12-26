@@ -11,6 +11,7 @@
   well-formed OCSP response.
 - Published vulnerabilities of the components that do not come from Debian (today only
   pyHanko, R-DES-02), in OSV, from the SBOM.
+- The ``security.txt`` of the site (RFC 9116): published, and not about to expire.
 
 Exits with 1 when something fails, so that the weekly workflow opens an issue; the table
 goes to the job summary on GitHub Actions. Never uses a DNIe or a PIN.
@@ -42,6 +43,8 @@ from berigna.core.trust.tsl import describe, fetch_tsl  # noqa: E402
 TIMEOUT = 60.0  # crl2.reniec.gob.pe takes ~15 s on the first request (core.net.fetchers)
 RENIEC_OCSP = "http://ocsp.reniec.gob.pe"  # authorityInfoAccess of the DNIe v2 certificates
 OSV = "https://api.osv.dev/v1/query"
+SECURITY_TXT = "https://berigna.noggalito.com/.well-known/security.txt"
+SECURITY_TXT_MARGIN = dt.timedelta(days=30)
 TSL_MARGIN = dt.timedelta(days=7)  # warn when the list is about to expire
 
 RETRY_AFTER = 30.0  # one more try: a single timeout is not a service down (R-17, run 41571496609)
@@ -163,6 +166,27 @@ def _osv(sbom: Path | None) -> list[Check]:
     return checks
 
 
+def security_txt(text: str, now: dt.datetime) -> tuple[bool, str]:
+    """Whether a ``security.txt`` has its two required fields and is not about to expire."""
+    fields = dict(
+        (name.strip().lower(), value.strip())
+        for name, _, value in (line.partition(":") for line in text.splitlines())
+    )
+    if not fields.get("contact"):
+        return False, "sin Contact"
+    try:
+        expires = dt.datetime.fromisoformat(fields.get("expires", ""))
+        current = expires - now > SECURITY_TXT_MARGIN
+    except (ValueError, TypeError):  # not a date, or one without its time zone
+        return False, "sin Expires válido"
+    return current, f"vence el {expires:%Y-%m-%d}"
+
+
+def _security_txt() -> list[Check]:
+    answer = _request("GET", SECURITY_TXT)
+    return [("security.txt", *security_txt(answer.text, dt.datetime.now(dt.UTC)))]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--sbom", type=Path, help="SBOM de scripts/sbom.py, para OSV")
@@ -173,6 +197,7 @@ def main() -> int:
         ("CRL de las CA", lambda: _crls(store)),
         ("OCSP de RENIEC", lambda: _ocsp(store)),
         ("Vulnerabilidades (OSV)", lambda: _osv(args.sbom)),
+        ("security.txt", _security_txt),
     ]
     checks: list[Check] = []
     for name, group in groups:

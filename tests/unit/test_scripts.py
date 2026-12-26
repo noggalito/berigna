@@ -45,8 +45,23 @@ def test_the_sbom_lists_what_berigna_needs_at_run_time() -> None:
     pyhanko = next(c for c in bom["components"] if c["name"] == "pyhanko")
     assert pyhanko["version"] == "0.25.1"
     assert pyhanko["licenses"]  # every Python component says its licence
+    # who supplies each component (NTIA minimum elements, ISO/IEC 18974) and its licence
+    assert [c["name"] for c in bom["components"] if not c.get("supplier", {}).get("name")] == []
+    assert [c["name"] for c in bom["components"] if not c["licenses"]] == []
+    assert "@" not in pyhanko["supplier"]["name"]
     fonts = [c for c in bom["components"] if c["type"] == "file"]
     assert {c["name"] for c in fonts} == {"Arvo", "Source Sans 3"}
+
+
+def test_a_security_txt_about_to_expire_is_reported() -> None:
+    check = _script("vigilar-servicios.py").security_txt
+    now = dt.datetime(2027, 1, 1, tzinfo=dt.UTC)
+    contact = "Contact: mailto:berigna@noggalito.com\n"
+    assert check(contact + "Expires: 2027-12-01T00:00:00Z\n", now) == (True, "vence el 2027-12-01")
+    assert not check(contact + "Expires: 2027-01-15T00:00:00Z\n", now)[0]
+    assert not check(contact, now)[0]
+    assert not check(contact + "Expires: 2027-12-01\n", now)[0]
+    assert not check("<html>", now)[0]
 
 
 def test_extras_and_other_platforms_are_left_out() -> None:
