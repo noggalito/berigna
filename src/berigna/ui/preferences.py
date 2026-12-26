@@ -370,7 +370,7 @@ class PreferencesDialog(Adw.PreferencesDialog):
     def _choose_image(self, kind: AppearanceKind) -> None:
         images = Gtk.FileFilter()
         images.set_name(_("Images"))
-        for mime in ("image/png", "image/jpeg"):
+        for mime in ("image/png", "image/jpeg", "image/svg+xml"):
             images.add_mime_type(mime)
         filters = Gio.ListStore.new(Gtk.FileFilter)
         filters.append(images)

@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-SEG-001 |
-| Versión | 0.5.1 |
+| Versión | 0.6.0 |
 | Estado | Borrador |
-| Fecha | 2026-12-25 |
+| Fecha | 2026-12-26 |
 | Responsable | noggalito |
 
 Metodología: STRIDE aplicado a los flujos de 04-arquitectura. Se revisa en cada fase y antes de cada versión. La revisión de la Fase 6 (2026-12-10) cotejó cada control con el código de `main`: los que todavía no existen se marcan como «Pendiente» y su riesgo residual se calcula sin ellos (§4).
@@ -72,7 +72,7 @@ La distribución tiene su propio límite: el paquete se arma y se firma en la es
 | AM-11 | Information disclosure | Fuga de documentos o metadatos a la red | Alto | Baja | CS-10: solo salen *hash* e identificadores (RNF-SEG-03); sin telemetría | Bajo |
 | AM-12 | Information disclosure | El historial revela qué documentos firmó el usuario | Medio | Media | CS-11: permisos 0600, se puede desactivar y borrar, y por defecto no guarda la ruta completa | Bajo |
 | AM-13 | Denial of service | Bloqueo del PIN por intentos fallidos inducidos (por ejemplo, reintentos automáticos) | Alto | Baja | CS-12: nunca se reintenta un login de forma automática; se muestran los intentos que quedan antes de pedir el PIN, consultados sin gastar uno, y se avisa cuando son pocos ([#114](https://github.com/noggalito/berigna/issues/114), con la forma exacta de la consulta en la lista blanca de AM-19) | Bajo |
-| AM-14 | Denial of service | Un PDF o XML malicioso agota la CPU o la memoria | Medio | Media | CS-13: límites de tamaño y de tiempo, parser XML sin entidades, *fuzzing*. Hecho: parser XML sin entidades, sin DTD ni red; tope de 10 MiB y 1200 px para la imagen de la firma visible; tope de tamaño para la TSL y para las descargas de revocación (AM-22); límite de 1 GiB por documento (#117). *Fuzzing* con atheris desde el 2026-12-10 (BRG-CAL-001 §7): encontró un PDF que deja a pyHanko 0.25 leyendo en un bucle sin fin, y desde entonces todo PDF se lee con un tope de lecturas (`core.pdf_reading`). Las 24 h acumuladas se cumplieron el 2026-12-11 (26,3 h) | Bajo |
+| AM-14 | Denial of service | Un PDF o XML malicioso agota la CPU o la memoria | Medio | Media | CS-13: límites de tamaño y de tiempo, parser XML sin entidades, *fuzzing*. Hecho: parser XML sin entidades, sin DTD ni red; tope de 10 MiB y 1200 px para la imagen de la firma visible y, si es un SVG, de 1 MiB y 5 s de dibujo, sin acceso a otros archivos ni a la red (ADR-0024); tope de tamaño para la TSL y para las descargas de revocación (AM-22); límite de 1 GiB por documento (#117). *Fuzzing* con atheris desde el 2026-12-10 (BRG-CAL-001 §7): encontró un PDF que deja a pyHanko 0.25 leyendo en un bucle sin fin, y desde entonces todo PDF se lee con un tope de lecturas (`core.pdf_reading`). Las 24 h acumuladas se cumplieron el 2026-12-11 (26,3 h) | Bajo |
 | AM-15 | Elevation of privilege | Una vulnerabilidad en el análisis de archivos permite ejecutar código | Alto | Baja | CS-14: Python (memoria segura) más bibliotecas nativas actualizadas por Debian; *fuzzing*; sin `eval` ni deserialización insegura (reglas `S` de ruff en la CI); vigilancia semanal de avisos (`debsecan`, OSV). El código nativo que lee archivos ajenos es Poppler, que dibuja la previsualización de todo PDF abierto, libxml2 (vía lxml) y la decodificación de imágenes. *Fuzzing* con atheris desde el 2026-12-10: los hallazgos fueron excepciones no previstas, no fallos de memoria. Las 24 h acumuladas se cumplieron el 2026-12-11 (26,3 h); el *fuzzing* cubre el código Python y sus bibliotecas, no Poppler ni libxml2, que dependen de los avisos de Debian | Medio |
 | AM-16 | Tampering | Un argumento manipulado desde Nautilus o D-Bus (rutas con inyección de comandos o enlaces simbólicos) | Medio | Baja | CS-15: la extensión no ejecuta shell; las rutas se pasan como URIs de GIO y se resuelven y validan en la aplicación | Bajo |
 | AM-17 | Tampering | Cadena de suministro: dependencia o paquete comprometido | Alto | Baja | CS-16: versiones fijadas, compilación reproducible, repositorio firmado, revisión de cambios en las dependencias (RNF-SEG-06, RNF-SEG-08) | Medio |

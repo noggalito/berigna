@@ -60,7 +60,7 @@ case "$VERSION" in
   *-*) PRERELEASE="--prerelease" ;;
   *) PRERELEASE="" ;;
 esac
-gh release create "v$VERSION" "$DIRECTORIO"/*.deb "$DIRECTORIO/SHA256SUMS" \
+gh release create "v$VERSION" "$DIRECTORIO"/*.deb "$DIRECTORIO/SHA256SUMS" "$DIRECTORIO/sbom.cdx.json" \
   --notes-file "$DIRECTORIO/notas.md" $PRERELEASE
 
 scripts/publicar-repositorio.sh "$DIRECTORIO"
