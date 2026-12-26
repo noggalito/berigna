@@ -276,7 +276,7 @@ def test_pending_quechua_stamp_falls_back_to_spanish(pending_quechua: None) -> N
 
 
 @pytest.mark.parametrize("kind", ["TIFF", "GIF", "BMP"])
-def test_only_png_and_jpeg_images_are_decoded(tmp_path: Path, kind: str) -> None:
+def test_other_image_formats_are_not_decoded(tmp_path: Path, kind: str) -> None:
     from PIL import Image
 
     from berigna.core.appearance import store_image
@@ -288,3 +288,100 @@ def test_only_png_and_jpeg_images_are_decoded(tmp_path: Path, kind: str) -> None
     photo = tmp_path / "rubrica.jpg"
     Image.new("RGB", (4, 4)).save(photo, format="JPEG")
     assert store_image(tmp_path / "apariencia", AppearanceKind.RUBRIC, photo).is_file()
+
+
+SVG = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" {}</svg>'
+STROKE = '<path d="M10 50 Q100 0 190 50" stroke="#123" fill="none" stroke-width="4"/>'
+
+
+@pytest.mark.parametrize(
+    ("body", "size"),
+    [
+        (f'viewBox="0 0 200 100">{STROKE}', (1200, 600)),  # no size: the one of its viewBox
+        (f'width="50" height="100">{STROKE}', (600, 1200)),
+        (f'width="100%" height="100%" viewBox="0 0 200 100">{STROKE}', (1200, 600)),
+        (f'viewBox="0 0 200 100"><script>while(1);</script>{STROKE}', (1200, 600)),
+    ],
+)
+def test_svg_images_are_drawn_as_png(tmp_path: Path, body: str, size: tuple[int, int]) -> None:
+    from PIL import Image
+
+    from berigna.core.appearance import store_image
+
+    source = tmp_path / "rubrica.svg"
+    source.write_text('\ufeff<?xml version="1.0"?>\n' + SVG.format(body), encoding="utf-8")
+    kept = store_image(tmp_path / "apariencia", AppearanceKind.RUBRIC, source)
+    assert kept.stat().st_mode & 0o777 == 0o600
+    with Image.open(kept) as image:
+        assert (image.format, image.size) == ("PNG", size)
+        assert image.getchannel("A").getextrema()[0] == 0  # the background stays transparent
+        assert image.getbbox() is not None
+
+
+def test_svg_images_reach_nothing_outside_the_file(tmp_path: Path) -> None:
+    """A linked image is not loaded, and an external entity is not read: neither files nor
+    addresses. With nothing else to draw, the file is refused."""
+    from PIL import Image
+
+    from berigna.core.appearance import store_image
+
+    foreign = tmp_path / "ajena.png"
+    Image.new("RGB", (4, 4)).save(foreign)
+    linked = tmp_path / "enlace.svg"
+    for link in (foreign.as_uri(), "ajena.png", "http://localhost:9/ajena.png"):
+        linked.write_text(
+            SVG.format(f'width="9" height="9"><image width="9" height="9" xlink:href="{link}"/>')
+        )
+        with pytest.raises(AppearanceError, match="draws nothing"):
+            store_image(tmp_path / "apariencia", AppearanceKind.LOGO, linked)
+    secret = tmp_path / "secreto.txt"
+    secret.write_text("secreto")
+    linked.write_text(
+        f'<!DOCTYPE svg [<!ENTITY x SYSTEM "{secret.as_uri()}">]>'
+        + SVG.format('width="99" height="99"><text y="50">&x;</text>')
+    )
+    with pytest.raises(AppearanceError):
+        store_image(tmp_path / "apariencia", AppearanceKind.LOGO, linked)
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        b"<svg",
+        b"<html></html>",
+        SVG.format(f">{STROKE}").encode(),  # neither size nor viewBox
+        SVG.format(f'viewBox="0 0 0 0">{STROKE}').encode(),
+        SVG.format('viewBox="0 0 9 9">').encode(),  # blank
+    ],
+)
+def test_unusable_svg_images_are_refused(tmp_path: Path, content: bytes) -> None:
+    from berigna.core.appearance import store_image
+
+    source = tmp_path / "rubrica.svg"
+    source.write_bytes(content)
+    with pytest.raises(AppearanceError):
+        store_image(tmp_path / "apariencia", AppearanceKind.RUBRIC, source)
+    assert not (tmp_path / "apariencia").exists()
+
+
+def test_svg_images_have_limits(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import gzip
+
+    from berigna.core import svg
+    from berigna.core.appearance import store_image
+
+    source = tmp_path / "rubrica.svg"
+    drawing = SVG.format(f'viewBox="0 0 200 100">{STROKE}').encode()
+    source.write_bytes(gzip.compress(drawing))  # .svgz: its real size is not known beforehand
+    with pytest.raises(AppearanceError, match="cannot read"):
+        store_image(tmp_path, AppearanceKind.LOGO, source)
+    # Blurs over the whole drawing, one after another: minutes of work in a small file.
+    blur = '<filter id="f"><feGaussianBlur stdDeviation="90"/></filter>'
+    blurred = f'<g filter="url(#f)">{STROKE}</g>' * 5000
+    source.write_text(SVG.format(f'viewBox="0 0 200 200">{blur}{blurred}'))
+    monkeypatch.setattr(svg, "TIME_LIMIT", 0.05)
+    with pytest.raises(AppearanceError, match="too long"):
+        store_image(tmp_path, AppearanceKind.LOGO, source)
+    monkeypatch.setattr(svg, "MAX_SVG_BYTES", 10)
+    with pytest.raises(AppearanceError, match="larger than"):
+        store_image(tmp_path, AppearanceKind.LOGO, source)

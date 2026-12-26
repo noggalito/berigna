@@ -82,7 +82,7 @@ Algunos documentos públicos citan identificadores cuyo detalle está en la docu
 | 00-gestion | Borrador | — |
 | 02-marco-normativo | Borrador | — |
 | 03-requisitos | Borrador | Línea base para la v1.0 |
-| 04-arquitectura | Borrador | ADR-0001 a ADR-0023 aceptados |
+| 04-arquitectura | Borrador | ADR-0001 a ADR-0024 aceptados |
 | 05-seguridad | Borrador | Procedimiento de vulnerabilidades (BRG-SEG-004), pendiente de contrastar con ISO/IEC 29147 y 30111 |
 | 06-ux | Borrador | Interfaz implementada (Fase 3); glosario del quechua (BRG-UX-003) y guía para su revisión por hablantes (BRG-UX-004) |
 | 07-calidad | Borrador | El protocolo de PIN está Vigente; prueba de usabilidad (BRG-CAL-005) aplicada, con un SUS medio de 90 |

@@ -3,7 +3,7 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-DES-003 |
-| Versión | 0.3.0 |
+| Versión | 0.4.0 |
 | Estado | Borrador |
 | Fecha | 2026-12-26 |
 | Responsable | noggalito |
@@ -43,15 +43,14 @@ El guion comprueba primero los requisitos (rama, árbol, `gh`, `SERVIDOR`, pregu
 
 1. `scripts/version.py etiquetar <versión>` (con los argumentos extra que reciba, por ejemplo `--constructor debuild`);
 2. `git push origin v<versión>` — el gancho pre-push vuelve a pasar `verificar.sh`, como en cualquier push;
-3. `gh release create` con los `.deb`, el `SHA256SUMS` y las `notas.md` de `build/version/v<versión>/` (añade `--prerelease` si la versión lleva guion, por ejemplo `1.0.0-rc.1`);
+3. `gh release create` con los `.deb`, el `SHA256SUMS`, la lista de componentes (`sbom.cdx.json`) y las `notas.md` de `build/version/v<versión>/` (añade `--prerelease` si la versión lleva guion, por ejemplo `1.0.0-rc.1`);
 4. `scripts/publicar-repositorio.sh build/version/v<versión>`, que comprueba las sumas, trae el `pool/` publicado, arma el repositorio sin estado, lo firma (aquí `gpg` pide la frase de paso), lo comprueba con `sqv` y lo sube en el orden que nunca muestra un índice que apunte a un archivo que falta.
 
 Después de publicar los paquetes:
 
-1. Se adjunta al release la lista de componentes, que el guion todavía no sube: `gh release upload v<versión> build/version/v<versión>/sbom.cdx.json`. La copia de la CI se borra a los 90 días.
-2. Si la versión corrige una vulnerabilidad de una versión publicada, se publica su aviso de seguridad (BRG-MAN-001 §7).
-3. Se actualiza el sitio: la versión, las sumas SHA-256 y la versión de `/ayuda`. La ayuda de una versión `mayor.menor` nueva se despliega antes de publicar los paquetes (ADR-0017 §5).
-4. Se anuncia la versión, en español y en quechua, con un correo a los suscriptores del boletín y una entrada en el blog con el mismo texto: un resumen breve de los cambios y enlaces a las notas de la versión, la ayuda y la instalación. Primero se preparan los borradores y el titular los revisa; se publican y se envían solo con su aprobación, porque un correo enviado no se puede retirar. El procedimiento está en el README del módulo del sitio (documentación interna).
+1. Si la versión corrige una vulnerabilidad de una versión publicada, se publica su aviso de seguridad (BRG-MAN-001 §7).
+2. Se actualiza el sitio: la versión, las sumas SHA-256 y la versión de `/ayuda`. La ayuda de una versión `mayor.menor` nueva se despliega antes de publicar los paquetes (ADR-0017 §5).
+3. Se anuncia la versión, en español y en quechua, con un correo a los suscriptores del boletín y una entrada en el blog con el mismo texto: un resumen breve de los cambios y enlaces a las notas de la versión, la ayuda y la instalación. Primero se preparan los borradores y el titular los revisa; se publican y se envían solo con su aprobación, porque un correo enviado no se puede retirar. El procedimiento está en el README del módulo del sitio (documentación interna).
 
 La vigilancia semanal confirma el lunes siguiente que el repositorio publicado sigue sano (clave, firma, instalación y versión al día; BRG-MAN-001 §5).
 

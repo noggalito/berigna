@@ -36,7 +36,7 @@
       <item><p>Firmakuna ñawpaqmanta rikukunankuta utaq manachu, ima rikch'aywantaq.</p></item>
       <item><p><gui>Firmaq siminqa</gui>: mana t'ikrakuq qillqakunap, p'unchawpa, listap imaraykunkunap siminqa, kastilla simipi utaq qhichwa simipi.</p></item>
       <item><p><gui>Firmapi DNI</gui>: qhipa tawa yupaykuna (****5678), llapan DNI, utaq ama imapas. Sellopi qillqasqallatam t'ikran: firmasqa PDFpa certificadonqa sapa kutim llapan DNIta apan.</p></item>
-      <item><p><gui>Siq'ikuna</gui>: <gui>Rúbrica</gui>, <gui>Logotipo</gui> ima. Huk kutillam <gui style="button">Siq'ita akllay</gui> nisqawan churakun, berignataq ñawpaq archivop metadatonkunata mana apaspa huk copiata waqaychan.</p></item>
+      <item><p><gui>Siq'ikuna</gui>: <gui>Rúbrica</gui>, <gui>Logotipo</gui> ima. Huk kutillam <gui style="button">Siq'ita akllay</gui> nisqawan churakun (PNG, JPEG utaq SVG), berignataq ñawpaq archivop metadatonkunata mana apaspa huk copiata waqaychan.</p></item>
     </list>
   </section>
 </page>
