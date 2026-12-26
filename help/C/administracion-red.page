@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="administracion-red" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="administracion"/>
+    <link type="seealso" xref="proxy"/>
+    <link type="seealso" xref="tiempo-de-espera"/>
+    <revision pkgversion="0.5" date="2026-12-26" status="review"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Los servicios a los que se conecta berigna y cómo permitirlos.</desc>
+  </info>
+  <title>Red, cortafuegos y proxy</title>
+
+  <p>berigna solo abre conexiones de salida. No escucha en ningún puerto y no tiene telemetría. Nunca envía los documentos.</p>
+
+  <section id="destinos">
+    <title>Destinos que hay que permitir</title>
+    <table frame="top bottom" rules="rowgroups" shade="rows">
+      <thead>
+        <tr><td><p>Destino</p></td><td><p>Puerto</p></td><td><p>Para qué</p></td></tr>
+      </thead>
+      <tbody>
+        <tr><td><p><code>ocsp.reniec.gob.pe</code></p></td><td><p>80</p></td><td><p>Revocación del certificado del DNIe (OCSP).</p></td></tr>
+        <tr><td><p><code>crl.reniec.gob.pe</code>, <code>crl2.reniec.gob.pe</code></p></td><td><p>80</p></td><td><p>Revocación de las entidades de certificación de RENIEC (CRL).</p></td></tr>
+        <tr><td><p><code>www.reniec.gob.pe</code>, <code>crt.reniec.gob.pe</code>, <code>crt2.reniec.gob.pe</code>, <code>cdn.www.gob.pe</code></p></td><td><p>80</p></td><td><p>Certificados intermedios y CRL de las jerarquías de RENIEC y ECERNEP.</p></td></tr>
+        <tr><td><p><code>iofe.indecopi.gob.pe</code>, <code>recursos.indecopi.gob.pe</code></p></td><td><p>443</p></td><td><p>Lista de confianza de INDECOPI y la CRL de quien la firma.</p></td></tr>
+        <tr><td><p>La autoridad de sellado de tiempo contratada</p></td><td><p>443</p></td><td><p>Sellos de tiempo (B-T, B-LT y B-LTA).</p></td></tr>
+        <tr><td><p><code>noggalito.com</code></p></td><td><p>443</p></td><td><p>Repositorio APT: lo usa <cmd>apt</cmd>, no berigna.</p></td></tr>
+        <tr><td><p><code>berigna.noggalito.com</code></p></td><td><p>443</p></td><td><p>Ayuda en línea: la abre el navegador.</p></td></tr>
+      </tbody>
+    </table>
+    <p>Las direcciones de OCSP y CRL vienen escritas en cada certificado. Por eso, al verificar firmas de otras entidades acreditadas, y al usar una autoridad de sellado de tiempo, berigna se conecta también a los servidores de esas entidades, normalmente por el puerto 80. Que usen <code>http://</code> es lo habitual: esas respuestas van firmadas, y berigna comprueba la firma.</p>
+    <p>Las reglas conviene hacerlas por nombre y no por dirección IP, que puede cambiar.</p>
+  </section>
+
+  <section id="proxy">
+    <title>Proxy</title>
+    <list>
+      <item><p>Con <code>proxy-mode</code> en <code>'system'</code>, berigna usa el proxy del escritorio (<code>org.gnome.system.proxy</code>) y, si no hay ninguno, las variables <code>http_proxy</code>, <code>https_proxy</code> y <code>no_proxy</code> de la sesión. Con una configuración automática (PAC), pregunta una sola vez, por <code>iofe.indecopi.gob.pe</code>, y usa la respuesta para todos los destinos.</p></item>
+      <item><p>Con <code>'manual'</code>, todas las conexiones pasan por <code>proxy-url</code>, sin excepciones. Si la dirección no es válida, se usa el proxy del sistema.</p></item>
+      <item><p>Solo se admiten proxys HTTP o HTTPS, no SOCKS.</p></item>
+    </list>
+    <p>No conviene escribir un usuario y una contraseña en <code>proxy-url</code>: quedarían sin cifrar en dconf. Si el proxy exige autenticación, es preferible permitir estos destinos sin ella.</p>
+  </section>
+
+  <section id="inspeccion">
+    <title>Inspección de HTTPS</title>
+    <p>Para las conexiones HTTPS, berigna confía en los certificados del sistema. Si la red inspecciona ese tráfico, el certificado raíz del equipo que inspecciona se instala como <file>/usr/local/share/ca-certificates/nombre.crt</file> y se ejecuta <cmd>sudo update-ca-certificates</cmd>. Eso afecta solo a las conexiones, no a la comprobación de firmas. Es preferible excluir de la inspección a la autoridad de sellado de tiempo, porque recibe un usuario y una contraseña.</p>
+  </section>
+
+  <section id="comprobar">
+    <title>Comprobar la salida</title>
+    <p>El <link xref="diagnostico-del-lector">Diagnóstico</link>, con un DNIe en el lector, comprueba la revocación y la autoridad de sellado de tiempo. En <guiseq><gui>Preferencias</gui><gui>Red</gui></guiseq>, <gui style="button">Probar</gui> pide un sello de prueba, y en <guiseq><gui>Preferencias</gui><gui>Confianza</gui></guiseq>, <gui style="button">Actualizar ahora</gui> descarga la lista de INDECOPI. Los servicios de RENIEC a veces tardan más de 15 segundos en aceptar la conexión; berigna espera al menos 20.</p>
+  </section>
+</page>

@@ -4,6 +4,10 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ## [Sin publicar]
 
+### Añadido
+
+- Manual de administración (RF-091), en español del Perú, dentro de «Ayuda»: instalación y actualización en varios equipos, valores por defecto y bloqueos con dconf, referencia de todas las claves de configuración, almacén de confianza, destinos de red y proxy, y datos, registros y copias de respaldo.
+
 ## [0.5.0] - 2026-12-25
 
 ### Añadido

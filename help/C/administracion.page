@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="guide" id="administracion" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="index#administracion"/>
+    <revision pkgversion="0.5" date="2026-12-26" status="review"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Instalar, configurar y mantener berigna en los equipos de una organización.</desc>
+  </info>
+  <title>Manual de administración de berigna</title>
+
+  <p>Este manual es para quien instala y mantiene berigna en uno o varios equipos. El uso diario del programa está en el <link xref="index">manual de usuario</link>.</p>
+  <p>berigna es una aplicación de escritorio: no tiene servidor ni servicios propios, no crea cuentas del sistema y no guarda nada fuera de la carpeta personal de cada persona. Administrarla consiste en instalar sus paquetes, fijar valores por defecto con dconf, permitir su salida a internet y, si hace falta, añadir certificados raíz.</p>
+  <note style="important">
+    <p>berigna todavía no está acreditado ante INDECOPI. Mientras no lo esté, no se debe presentar como software de firma digital acreditado.</p>
+  </note>
+</page>
