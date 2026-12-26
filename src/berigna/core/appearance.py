@@ -294,6 +294,9 @@ def render_appearance(visible: VisibleSignature, data: StampData) -> bytes:
 
 IMAGE_FILES = {AppearanceKind.RUBRIC: "rubrica.png", AppearanceKind.LOGO: "logotipo.png"}
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
+# Only what Preferences offers: Pillow's other decoders (TIFF, EPS, PSD…), where most of its
+# vulnerabilities are, never see the file, whatever its name says.
+IMAGE_FORMATS = ("PNG", "JPEG")
 MAX_IMAGE_SIDE = 1200  # pixels; enough for a box printed at 300 dpi
 
 
@@ -315,7 +318,7 @@ def store_image(directory: Path, kind: AppearanceKind, source: Path) -> Path:
     try:
         if source.stat().st_size > MAX_IMAGE_BYTES:
             raise AppearanceError(f"{source.name} is larger than {MAX_IMAGE_BYTES} bytes")
-        with Image.open(source) as image:
+        with Image.open(source, formats=IMAGE_FORMATS) as image:
             image.load()
             picture = image.convert("RGBA")
     except (OSError, UnidentifiedImageError, Image.DecompressionBombError) as exc:
