@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-DES-003 |
-| Versión | 0.1.1 |
+| Versión | 0.2.0 |
 | Estado | Borrador |
-| Fecha | 2026-11-18 |
+| Fecha | 2026-12-25 |
 | Responsable | noggalito |
 
 ## 1. Propósito
@@ -46,6 +46,11 @@ El guion comprueba primero los requisitos (rama, árbol, `gh`, `SERVIDOR`, pregu
 3. `gh release create` con los `.deb`, el `SHA256SUMS` y las `notas.md` de `build/version/v<versión>/` (añade `--prerelease` si la versión lleva guion, por ejemplo `1.0.0-rc.1`);
 4. `scripts/publicar-repositorio.sh build/version/v<versión>`, que comprueba las sumas, trae el `pool/` publicado, arma el repositorio sin estado, lo firma (aquí `gpg` pide la frase de paso), lo comprueba con `sqv` y lo sube en el orden que nunca muestra un índice que apunte a un archivo que falta.
 
+Después de publicar los paquetes:
+
+1. Se actualiza el sitio: la versión, las sumas SHA-256 y la versión de `/ayuda`. La ayuda de una versión `mayor.menor` nueva se despliega antes de publicar los paquetes (ADR-0017 §5).
+2. Se anuncia la versión, en español y en quechua, con un correo a los suscriptores del boletín y una entrada en el blog con el mismo texto: un resumen breve de los cambios y enlaces a las notas de la versión, la ayuda y la instalación. Primero se preparan los borradores y el titular los revisa; se publican y se envían solo con su aprobación, porque un correo enviado no se puede retirar. El procedimiento está en el README del módulo del sitio (documentación interna).
+
 La vigilancia semanal confirma el lunes siguiente que el repositorio publicado sigue sano (clave, firma, instalación y versión al día; BRG-MAN-001 §5).
 
 ## 4. Situaciones habituales
@@ -78,3 +83,6 @@ La primera vez en una VM nueva se usa `-s /var/cache/piuparts/base.tar.xz` para 
 - [ ] El release de GitHub existe con los tres `.deb`, el `SHA256SUMS` y las notas
 - [ ] El final de `scripts/publicar-repositorio.sh` confirma que el `InRelease` que sirve la CDN es el firmado (lo comprueba antes de terminar)
 - [ ] `scripts/vigilar-repositorio.sh` (en un contenedor, con root) termina sin errores, o la vigilancia semanal lo confirma el lunes siguiente
+- [ ] El sitio muestra la versión nueva, con sus sumas SHA-256, y `/ayuda` lleva a su ayuda
+- [ ] La entrada del blog está publicada en español y en quechua
+- [ ] El correo del boletín se envió a los suscriptores de cada idioma
