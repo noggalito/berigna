@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 17:38-0500\n"
+"POT-Creation-Date: 2026-12-26 12:57-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -100,11 +100,11 @@ msgstr ""
 msgid "RENIEC"
 msgstr ""
 
-#: data/com.noggalito.Berigna.metainfo.xml.in:44
+#: data/com.noggalito.Berigna.metainfo.xml.in:45
 msgid "Firma un PDF con el DNIe"
 msgstr ""
 
-#: data/com.noggalito.Berigna.metainfo.xml.in:48
+#: data/com.noggalito.Berigna.metainfo.xml.in:49
 msgid "Verifica un documento firmado"
 msgstr ""
 
@@ -526,7 +526,7 @@ msgstr ""
 msgid "First {length} bytes of the file"
 msgstr ""
 
-#: src/berigna/core/report/messages.py:173 src/berigna/ui/preferences.py:368
+#: src/berigna/core/report/messages.py:173 src/berigna/ui/preferences.py:412
 msgid "None"
 msgstr ""
 
@@ -863,7 +863,7 @@ msgstr ""
 msgid "Verification"
 msgstr ""
 
-#: src/berigna/ui/application.py:378
+#: src/berigna/ui/application.py:380
 msgid "Sign and verify documents with your Peruvian DNIe."
 msgstr ""
 
@@ -946,7 +946,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: src/berigna/ui/batch.py:327 src/berigna/ui/history.py:165
-#: src/berigna/ui/pin_dialog.py:116 src/berigna/ui/preferences.py:644
+#: src/berigna/ui/pin_dialog.py:116 src/berigna/ui/preferences.py:688
 msgid "_Cancel"
 msgstr ""
 
@@ -1082,7 +1082,7 @@ msgstr ""
 msgid "Clear History"
 msgstr ""
 
-#: src/berigna/ui/history.py:84 src/berigna/ui/preferences.py:172
+#: src/berigna/ui/history.py:84 src/berigna/ui/preferences.py:200
 msgid "History"
 msgstr ""
 
@@ -1146,351 +1146,355 @@ msgstr ""
 msgid "DNIe PIN"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:124
-msgid "General"
-msgstr ""
-
-#: src/berigna/ui/preferences.py:125
-msgid "Language"
-msgstr ""
-
-#: src/berigna/ui/preferences.py:127
-msgid "Interface Language"
-msgstr ""
-
-#: src/berigna/ui/preferences.py:129
-msgid "Use the System Language"
-msgstr ""
-
-#: src/berigna/ui/preferences.py:134
-msgid "Signatures"
-msgstr ""
-
-#: src/berigna/ui/preferences.py:136
-msgid "Default Level"
-msgstr ""
-
-#: src/berigna/ui/preferences.py:141
-msgid "Hash Algorithm"
-msgstr ""
-
-#: src/berigna/ui/preferences.py:143
-msgid "Suffix of Signed Files"
-msgstr ""
-
-#: src/berigna/ui/preferences.py:145 src/berigna/ui/preferences.py:213
-msgid "Folder for Signed Files"
+#: src/berigna/ui/preferences.py:83
+msgid "Set by the administrator of this computer"
 msgstr ""
 
 #: src/berigna/ui/preferences.py:149
-msgid "Choose Folder"
+msgid "General"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:158
-msgid "Use the Folder of the Original"
+#: src/berigna/ui/preferences.py:150
+msgid "Language"
+msgstr ""
+
+#: src/berigna/ui/preferences.py:152
+msgid "Interface Language"
+msgstr ""
+
+#: src/berigna/ui/preferences.py:154
+msgid "Use the System Language"
+msgstr ""
+
+#: src/berigna/ui/preferences.py:159
+msgid "Signatures"
+msgstr ""
+
+#: src/berigna/ui/preferences.py:161
+msgid "Default Level"
+msgstr ""
+
+#: src/berigna/ui/preferences.py:166
+msgid "Hash Algorithm"
+msgstr ""
+
+#: src/berigna/ui/preferences.py:168
+msgid "Suffix of Signed Files"
+msgstr ""
+
+#: src/berigna/ui/preferences.py:170 src/berigna/ui/preferences.py:253
+msgid "Folder for Signed Files"
 msgstr ""
 
 #: src/berigna/ui/preferences.py:174
+msgid "Choose Folder"
+msgstr ""
+
+#: src/berigna/ui/preferences.py:183
+msgid "Use the Folder of the Original"
+msgstr ""
+
+#: src/berigna/ui/preferences.py:202
 msgid ""
 "A list of the documents you sign and verify, kept only on this computer "
 "(Main Menu → History)."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:178
+#: src/berigna/ui/preferences.py:206
 msgid "Keep a History"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:180
+#: src/berigna/ui/preferences.py:208
 msgid "Keep the Full Path of the Files"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:181
+#: src/berigna/ui/preferences.py:209
 msgid "Otherwise only their names."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:199
+#: src/berigna/ui/preferences.py:239
 msgid "The suffix cannot be empty or contain “/”."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:205
+#: src/berigna/ui/preferences.py:245
 msgid "The same folder as the original"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:228 src/berigna/ui/visible_signature.py:47
+#: src/berigna/ui/preferences.py:268 src/berigna/ui/visible_signature.py:47
 msgid "Visible Signature"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:230
+#: src/berigna/ui/preferences.py:270
 msgid "Defaults"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:232
+#: src/berigna/ui/preferences.py:272
 msgid ""
 "The signed PDF always carries the full DNI in its certificate; “DNI in the "
 "Signature” only changes what is printed."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:249 src/berigna/ui/visible_signature.py:56
+#: src/berigna/ui/preferences.py:292 src/berigna/ui/visible_signature.py:56
 msgid "Appearance"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:256
+#: src/berigna/ui/preferences.py:300
 msgid "Language of the Signature"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:261
+#: src/berigna/ui/preferences.py:305
 msgid "DNI in the Signature"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:270 src/berigna/ui/preferences.py:328
+#: src/berigna/ui/preferences.py:314 src/berigna/ui/preferences.py:372
 msgid "Images"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:272
+#: src/berigna/ui/preferences.py:316
 msgid ""
 "Loaded once and kept by berigna, without the metadata of the original file."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:277
+#: src/berigna/ui/preferences.py:321
 msgid "Handwritten Signature"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:278 src/berigna/ui/signing_form.py:45
+#: src/berigna/ui/preferences.py:322 src/berigna/ui/signing_form.py:45
 msgid "Logo"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:284 src/berigna/ui/preferences.py:333
+#: src/berigna/ui/preferences.py:328 src/berigna/ui/preferences.py:377
 msgid "Choose Image"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:293
+#: src/berigna/ui/preferences.py:337
 msgid "Remove Image"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:310
+#: src/berigna/ui/preferences.py:354
 msgid "Loaded"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:310
+#: src/berigna/ui/preferences.py:354
 msgid "No image"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:319 src/berigna/ui/verification.py:431
+#: src/berigna/ui/preferences.py:363 src/berigna/ui/verification.py:431
 #, python-brace-format
 msgid "{name} could not be saved."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:348
+#: src/berigna/ui/preferences.py:392
 msgid "Network"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:351
+#: src/berigna/ui/preferences.py:395
 msgid "Timestamping Authority"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:353
+#: src/berigna/ui/preferences.py:397
 msgid ""
 "Needed for the levels with a timestamp. Use a timestamping authority "
 "accredited by INDECOPI."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:357
+#: src/berigna/ui/preferences.py:401
 msgid "Address of the Timestamping Authority"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:359
+#: src/berigna/ui/preferences.py:403
 msgid "_Test"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:366
+#: src/berigna/ui/preferences.py:410
 msgid "Authentication"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:368
+#: src/berigna/ui/preferences.py:412
 msgid "User Name and Password"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:370
+#: src/berigna/ui/preferences.py:414
 msgid "User Name"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:371
+#: src/berigna/ui/preferences.py:415
 msgid "Password"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:375
+#: src/berigna/ui/preferences.py:419
 msgid "Forget the User Name and Password"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:386
+#: src/berigna/ui/preferences.py:430
 msgid "Connection"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:388
+#: src/berigna/ui/preferences.py:432
 msgid "Network Timeout"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:389
+#: src/berigna/ui/preferences.py:433
 msgid "Seconds to wait for each answer"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:393
+#: src/berigna/ui/preferences.py:437
 msgid "Proxy"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:396
+#: src/berigna/ui/preferences.py:440
 msgid "The Proxy of the System"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:397
+#: src/berigna/ui/preferences.py:441
 msgid "Manual"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:398
+#: src/berigna/ui/preferences.py:442
 msgid "No Proxy"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:402
+#: src/berigna/ui/preferences.py:446
 msgid "Proxy Address"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:415
+#: src/berigna/ui/preferences.py:459
 msgid "The address must start with http:// or https://."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:442
+#: src/berigna/ui/preferences.py:486
 msgid "Enter the address of the timestamping authority first."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:448
+#: src/berigna/ui/preferences.py:492
 msgid "Enter the user name and the password."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:455
+#: src/berigna/ui/preferences.py:499
 msgid ""
 "The user name and password cannot be saved: the keyring of the session is "
 "not available."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:462
+#: src/berigna/ui/preferences.py:506
 msgid "The user name and password were saved in the keyring of the session."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:472
+#: src/berigna/ui/preferences.py:516
 msgid ""
 "The user name and password cannot be removed: the keyring of the session is "
 "not available."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:479
+#: src/berigna/ui/preferences.py:523
 msgid "The user name and password were removed from the keyring."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:485
+#: src/berigna/ui/preferences.py:529
 msgid "There is no timestamping authority configured."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:493
+#: src/berigna/ui/preferences.py:537
 msgid "The timestamping authority answered and is trusted."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:515
+#: src/berigna/ui/preferences.py:559
 msgid "The proxy address must start with http:// or https://."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:522
+#: src/berigna/ui/preferences.py:566
 msgid "Trust"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:525
+#: src/berigna/ui/preferences.py:569
 msgid "INDECOPI Trusted List"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:528
+#: src/berigna/ui/preferences.py:572
 msgid ""
 "berigna adds the certification authorities accredited by INDECOPI to its own "
 "root certificates. The list is checked once a day."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:535
+#: src/berigna/ui/preferences.py:579
 msgid "_Update Now"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:544
+#: src/berigna/ui/preferences.py:588
 msgid "_Add…"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:546 src/berigna/ui/preferences.py:602
+#: src/berigna/ui/preferences.py:590 src/berigna/ui/preferences.py:646
 msgid "Add a Root Certificate"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:552
+#: src/berigna/ui/preferences.py:596
 msgid "Trusted Certificates"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:554
+#: src/berigna/ui/preferences.py:598
 msgid ""
 "The root and intermediate certificates against which signatures are checked. "
 "Compare the SHA-256 with the official source if in doubt."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:577 src/berigna/ui/presentation.py:805
+#: src/berigna/ui/preferences.py:621 src/berigna/ui/presentation.py:805
 msgid "Added by you"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:581
+#: src/berigna/ui/preferences.py:625
 msgid "Stop Trusting This Certificate"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:594
+#: src/berigna/ui/preferences.py:638
 msgid "Certificates"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:623
+#: src/berigna/ui/preferences.py:667
 #, python-brace-format
 msgid "{name} is not the certificate of a certification authority."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:629
+#: src/berigna/ui/preferences.py:673
 msgid "That certificate is already trusted."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:633
+#: src/berigna/ui/preferences.py:677
 msgid "Trust This Certificate?"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:635
+#: src/berigna/ui/preferences.py:679
 msgid ""
 "Signatures that depend on it will be shown as valid. Add it only if you "
 "compared its SHA-256 with the official source of the authority. Verification "
 "results and reports will say that a certificate you added was used."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:645
+#: src/berigna/ui/preferences.py:689
 msgid "_Trust"
 msgstr ""
 
-#: src/berigna/ui/preferences.py:663
+#: src/berigna/ui/preferences.py:707
 msgid "The certificate could not be saved."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:666
+#: src/berigna/ui/preferences.py:710
 msgid "Certificate added."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:672
+#: src/berigna/ui/preferences.py:716
 msgid "The certificate could not be removed."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:675
+#: src/berigna/ui/preferences.py:719
 msgid "The certificate is no longer trusted."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:693
+#: src/berigna/ui/preferences.py:737
 msgid "The trusted list could not be updated."
 msgstr ""
 
-#: src/berigna/ui/preferences.py:695
+#: src/berigna/ui/preferences.py:739
 msgid "The trusted list is up to date."
 msgstr ""
 

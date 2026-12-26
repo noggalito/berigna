@@ -72,6 +72,19 @@ class PreferencesDialog(Adw.PreferencesDialog):
 
     # -- Helpers -------------------------------------------------------------------------------
 
+    def _locked(self, key: str) -> bool:
+        """Whether an administrator fixed ``key`` (a dconf lock): writing it does nothing."""
+        return not self._settings.is_writable(key)
+
+    def _mark_locked(self, row: Adw.PreferencesRow) -> None:
+        """Say on ``row`` why it cannot be changed; its help and test buttons keep working."""
+        icon = Gtk.Image(
+            icon_name="changes-prevent-symbolic",
+            tooltip_text=_("Set by the administrator of this computer"),
+        )
+        icon.update_property([Gtk.AccessibleProperty.LABEL], [icon.get_tooltip_text()])
+        row.add_suffix(icon)
+
     def _combo(
         self,
         title: str,
@@ -79,11 +92,16 @@ class PreferencesDialog(Adw.PreferencesDialog):
         options: Sequence[tuple[str, str]],
         get: Callable[[], str] | None = None,
         put: Callable[[str], None] | None = None,
+        locked: bool | None = None,
     ) -> Adw.ComboRow:
         """A combo row bound to a string or enum key: ``options`` are (value, label) pairs.
-        ``get`` and ``put`` replace reading and writing the key, for a row over two keys."""
+        ``get``, ``put`` and ``locked`` replace reading, writing and asking for the lock of the
+        key, for a row over two keys. A locked row offers only the value in use."""
         get = get or (lambda: self._settings.get_string(key))
         put = put or (lambda value: self._settings.set_string(key, value))
+        locked = self._locked(key) if locked is None else locked
+        if locked:  # with a single item, AdwComboRow shows it and does not open a list
+            options = [option for option in options if option[0] == get()] or options[:1]
         values = [value for value, _label in options]
         labels = [label for _value, label in options]
         # The chosen value goes under the title, where it has the whole width: on the right it
@@ -106,13 +124,20 @@ class PreferencesDialog(Adw.PreferencesDialog):
             value = values[row.get_selected()]
             if get() != value:
                 put(value)
+                if get() != value and get() in values:  # one of two keys is locked
+                    row.set_selected(values.index(get()))
 
         row.connect("notify::selected", changed)
+        if locked:
+            self._mark_locked(row)
         return row
 
     def _entry(self, title: str, key: str) -> Adw.EntryRow:
         row = Adw.EntryRow(title=title, show_apply_button=True, use_markup=False)
         row.set_text(self._settings.get_string(key))
+        if self._locked(key):
+            row.set_editable(False)
+            self._mark_locked(row)
         return row
 
     def toast(self, message: str) -> None:
@@ -161,8 +186,11 @@ class PreferencesDialog(Adw.PreferencesDialog):
         )
         self.folder_reset.add_css_class("flat")
         self.folder_reset.connect("clicked", lambda _b: self.set_folder(""))
-        self.folder.add_suffix(choose)
-        self.folder.add_suffix(self.folder_reset)
+        if self._locked("output-directory"):
+            self._mark_locked(self.folder)
+        else:
+            self.folder.add_suffix(choose)
+            self.folder.add_suffix(self.folder_reset)
         self._show_folder()
         for row in (self.level, self.digest, self.suffix, self.folder):
             signing.add(row)
@@ -184,13 +212,25 @@ class PreferencesDialog(Adw.PreferencesDialog):
             ("history-enabled", self.history_enabled),
             ("history-full-path", self.history_full_path),
         ):
-            self._settings.bind(key, row, "active", Gio.SettingsBindFlags.DEFAULT)
+            self._bind(key, row, "active")
             history.add(row)
-        self._settings.bind(
-            "history-enabled", self.history_full_path, "sensitive", Gio.SettingsBindFlags.GET
-        )
+        self.history_enabled.connect("notify::active", lambda *_a: self._show_history())
+        self._show_history()
         page.add(history)
         return page
+
+    def _bind(self, key: str, row: Adw.PreferencesRow, name: str) -> None:
+        flags = Gio.SettingsBindFlags
+        self._settings.bind(key, row, name, flags.DEFAULT | flags.NO_SENSITIVITY)
+        if self._locked(key):
+            row.set_sensitive(False)
+            self._mark_locked(row)
+
+    def _show_history(self) -> None:
+        """The full path only matters with a history, and may be locked on its own."""
+        self.history_full_path.set_sensitive(
+            self.history_enabled.get_active() and not self._locked("history-full-path")
+        )
 
     def _on_suffix(self, row: Adw.EntryRow) -> None:
         text = row.get_text().strip()
@@ -245,12 +285,16 @@ class PreferencesDialog(Adw.PreferencesDialog):
             if value != "none":
                 self._settings.set_string("appearance-kind", value)
 
+        fixed = self._locked("visible-signature") and (
+            get_appearance() == "none" or self._locked("appearance-kind")
+        )
         self.appearance = self._combo(
             _("Appearance"),
             "appearance-kind",
             [(k.value if k else "none", _(label)) for k, label in APPEARANCES],
             get_appearance,
             put_appearance,
+            fixed,
         )
         self.stamp_language = self._combo(
             _("Language of the Signature"),
@@ -388,7 +432,7 @@ class PreferencesDialog(Adw.PreferencesDialog):
         self.timeout.set_title(_("Network Timeout"))
         self.timeout.set_subtitle(_("Seconds to wait for each answer"))
         self.timeout.add_suffix(help_button(HelpTopic.NETWORK_TIMEOUT))
-        self._settings.bind("network-timeout", self.timeout, "value", Gio.SettingsBindFlags.DEFAULT)
+        self._bind("network-timeout", self.timeout, "value")
         self.proxy = self._combo(
             _("Proxy"),
             "proxy-mode",

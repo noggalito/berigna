@@ -4,7 +4,7 @@
     <link type="guide" xref="administracion"/>
     <link type="seealso" xref="administracion-claves"/>
     <link type="seealso" xref="preferencias"/>
-    <revision pkgversion="0.5" date="2026-12-26" status="review"/>
+    <revision pkgversion="0.5" date="2026-12-26" status="final"/>
     <credit type="author"><name>noggalito</name></credit>
     <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
     <desc>Fijar valores por defecto para todo el equipo, bloquearlos y comprobarlos.</desc>
@@ -51,7 +51,7 @@ network-timeout=uint32 30</code>
 /com/noggalito/Berigna/tsa-auth</code>
     <p>Desde entonces berigna usa el valor de la organización, aunque la persona tuviera otro. Hay que tener en cuenta que:</p>
     <list>
-      <item><p>En las Preferencias, solo las opciones del historial y el tiempo de espera de la red aparecen desactivadas cuando están bloqueadas. Las demás se pueden tocar y muestran lo elegido hasta que se cierra la ventana, pero el cambio no se guarda ni tiene efecto. Conviene avisarlo a quienes usan el equipo.</p></item>
+      <item><p>En las Preferencias, las opciones bloqueadas muestran un candado y el valor de la organización, y no se pueden cambiar. El botón <gui style="button">Probar</gui> de la autoridad de sellado de tiempo sigue disponible.</p></item>
       <item><p>Bloquear <code>default-level</code> o las claves de la firma visible fija lo que aparece marcado, pero en cada firma se puede elegir otra opción.</p></item>
       <item><p>El bloqueo evita cambios por descuido. No es una barrera de seguridad frente a alguien que quiera saltárselo en su propia sesión.</p></item>
     </list>
