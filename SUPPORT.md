@@ -9,6 +9,7 @@
 
 - **Un fallo de berigna:** abre una [incidencia](https://github.com/noggalito/berigna/issues/new/choose) con la plantilla de fallo. Pega el informe del diagnóstico (Copiar el informe), que ya enmascara los números.
 - **Una vulnerabilidad:** nunca en público. Sigue la [política de seguridad](SECURITY.md).
+- **Licencias:** para pedir el código fuente o avisar de un incumplimiento, escribe a `berigna@noggalito.com` con «Licencias» en el asunto ([programa de código abierto](docs/11-mantenimiento/programa-de-codigo-abierto.md) §7).
 - **Otras consultas:** escribe a `berigna@noggalito.com`.
 
 ## Lo que nunca debes enviar

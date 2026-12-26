@@ -11,6 +11,9 @@ El proyecto está en desarrollo y la versión 1.0 aún no se ha publicado. Hay v
 - **No abras una incidencia pública.** Usa el aviso privado de GitHub (pestaña *Security* → *Report a vulnerability*) o escribe a `berigna@noggalito.com` con una descripción, los pasos para reproducirla y el impacto que estimas.
 - Si la prueba requiere un DNIe, **no envíes nunca un PIN, certificados personales ni documentos firmados con datos reales.** Usa la PKI de pruebas del repositorio (`spikes/spk03/spk03_pki.py`) o el simulador (`tests/sim/`).
 - Acusaremos recibo en un plazo de 5 días hábiles y acordaremos contigo una fecha de divulgación coordinada (90 días por defecto).
+- Te daremos una primera valoración en 15 días hábiles y noticias al menos cada 30 días hasta el cierre. Si quieres, reconoceremos tu hallazgo en el aviso.
+
+El [procedimiento de vulnerabilidades](docs/05-seguridad/procedimiento-de-vulnerabilidades.md) describe todo el proceso. También puedes preguntar por los mismos canales si una vulnerabilidad conocida de un componente afecta a berigna.
 
 ## Alcance
 

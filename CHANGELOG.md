@@ -10,6 +10,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ### Cambiado
 
+- Práctica de desarrollo: programa de código abierto (BRG-MAN-002) y procedimiento de vulnerabilidades (BRG-SEG-004), con funciones, plazos y casos de licencia.
 - Práctica de desarrollo: la lista de componentes (SBOM) indica quién provee cada uno y su licencia, y se guarda con cada versión. La vigilancia semanal comprueba también el `security.txt` del sitio.
 
 ### Corregido
