@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-ARQ-003 |
-| Versión | 0.5.1 |
+| Versión | 0.5.2 |
 | Estado | Borrador |
-| Fecha | 2026-12-25 |
+| Fecha | 2026-12-26 |
 | Responsable | noggalito |
 
 ## 1. Ubicaciones (XDG)
@@ -65,7 +65,7 @@ Proxy (RF-064): el valor se aplica a las variables de entorno estándar del proc
 
 Cuando existan los perfiles de apariencia con nombre (RF-081), su JSON incluirá el campo `"language": "es_PE" | "quz_PE"`, que define el idioma de los textos fijos y del formato de fecha del sello visible (RF-092); hoy lo define `appearance-language`.
 
-Despliegue en organizaciones: un administrador puede definir valores por defecto y bloquear claves mediante archivos en `/etc/dconf/db/local.d/` y `locks/`. Esto se documentará en el manual de administración.
+Despliegue en organizaciones: un administrador puede definir valores por defecto y bloquear claves mediante archivos en `/etc/dconf/db/local.d/` y `locks/`. El procedimiento está en el manual de administración (`help/C/administracion-configuracion.page`). Todavía no tienen efecto en el código `pdf-format`, `xml-format`, `other-format`, `appearance-profile`, `pkcs11-module`, `token-backend`, `crl-fallback`, `report-language` ni el valor `client-cert` de `tsa-auth`. Con una clave bloqueada berigna usa el valor de la organización, pero en Preferencias solo el historial y el tiempo de espera de la red se muestran desactivados.
 
 ## 3. Almacén de confianza
 

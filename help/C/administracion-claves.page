@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="administracion-claves" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="administracion"/>
+    <link type="seealso" xref="administracion-configuracion"/>
+    <revision pkgversion="0.5" date="2026-12-26" status="review"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Cada clave de GSettings, su valor por defecto y lo que hace.</desc>
+  </info>
+  <title>Referencia de las claves de configuración</title>
+
+  <p>Claves del esquema <code>com.noggalito.Berigna</code>, con su valor por defecto. Se cambian como explica <link xref="administracion-configuracion"/>.</p>
+
+  <section id="firmas">
+    <title>Firmas</title>
+    <table frame="top bottom" rules="rowgroups" shade="rows">
+      <thead>
+        <tr><td><p>Clave</p></td><td><p>Por defecto</p></td><td><p>Qué hace</p></td></tr>
+      </thead>
+      <tbody>
+        <tr><td><p><code>default-level</code></p></td><td><p><code>'B-LT'</code></p></td><td><p>Nivel marcado al firmar: <code>'B-B'</code>, <code>'B-T'</code>, <code>'B-LT'</code> o <code>'B-LTA'</code>.</p></td></tr>
+        <tr><td><p><code>digest-algorithm</code></p></td><td><p><code>'sha256'</code></p></td><td><p>Algoritmo de hash: <code>'sha256'</code>, <code>'sha384'</code> o <code>'sha512'</code>.</p></td></tr>
+        <tr><td><p><code>output-suffix</code></p></td><td><p><code>'-firmado'</code></p></td><td><p>Sufijo del nombre de los archivos firmados. No puede estar vacío ni llevar «/».</p></td></tr>
+        <tr><td><p><code>output-directory</code></p></td><td><p><code>''</code></p></td><td><p>Ruta absoluta de la carpeta de los archivos firmados. Vacío, o si la carpeta no existe: la del original.</p></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="red">
+    <title>Red</title>
+    <table frame="top bottom" rules="rowgroups" shade="rows">
+      <thead>
+        <tr><td><p>Clave</p></td><td><p>Por defecto</p></td><td><p>Qué hace</p></td></tr>
+      </thead>
+      <tbody>
+        <tr><td><p><code>tsa-url</code></p></td><td><p><code>''</code></p></td><td><p>Dirección de la autoridad de sellado de tiempo. Vacío: solo se firma en B-B.</p></td></tr>
+        <tr><td><p><code>tsa-auth</code></p></td><td><p><code>'none'</code></p></td><td><p><code>'none'</code>, sin autenticación, o <code>'basic'</code>, con usuario y contraseña del llavero.</p></td></tr>
+        <tr><td><p><code>network-timeout</code></p></td><td><p><code>10</code></p></td><td><p>Segundos de espera de cada respuesta, de 1 a 300. En los archivos de dconf se escribe <code>uint32 10</code>.</p></td></tr>
+        <tr><td><p><code>proxy-mode</code></p></td><td><p><code>'system'</code></p></td><td><p><code>'system'</code>, <code>'manual'</code> o <code>'none'</code>.</p></td></tr>
+        <tr><td><p><code>proxy-url</code></p></td><td><p><code>''</code></p></td><td><p>Dirección del proxy, <code>http://</code> o <code>https://</code>. Solo se usa con <code>'manual'</code>.</p></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="firma-visible">
+    <title>Firma visible</title>
+    <table frame="top bottom" rules="rowgroups" shade="rows">
+      <thead>
+        <tr><td><p>Clave</p></td><td><p>Por defecto</p></td><td><p>Qué hace</p></td></tr>
+      </thead>
+      <tbody>
+        <tr><td><p><code>visible-signature</code></p></td><td><p><code>false</code></p></td><td><p>Si las firmas de PDF son visibles por defecto.</p></td></tr>
+        <tr><td><p><code>appearance-kind</code></p></td><td><p><code>'text'</code></p></td><td><p>Apariencia: <code>'text'</code>, <code>'rubric'</code>, <code>'logo'</code> o <code>'qr'</code>. La rúbrica y el logotipo necesitan que la persona cargue su imagen.</p></td></tr>
+        <tr><td><p><code>appearance-language</code></p></td><td><p><code>'es_PE'</code></p></td><td><p>Idioma del sello: <code>'es_PE'</code> o <code>'quz_PE'</code>.</p></td></tr>
+        <tr><td><p><code>appearance-dni</code></p></td><td><p><code>'last-four'</code></p></td><td><p>DNI en el sello: <code>'last-four'</code>, <code>'full'</code> o <code>'hidden'</code>. El certificado de la firma lleva siempre el DNI completo.</p></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="idioma-e-historial">
+    <title>Idioma e historial</title>
+    <table frame="top bottom" rules="rowgroups" shade="rows">
+      <thead>
+        <tr><td><p>Clave</p></td><td><p>Por defecto</p></td><td><p>Qué hace</p></td></tr>
+      </thead>
+      <tbody>
+        <tr><td><p><code>ui-language</code></p></td><td><p><code>'system'</code></p></td><td><p>Idioma de la interfaz: <code>'system'</code>, <code>'es_PE'</code> o <code>'quz_PE'</code>.</p></td></tr>
+        <tr><td><p><code>history-enabled</code></p></td><td><p><code>true</code></p></td><td><p>Si se guarda el historial de operaciones.</p></td></tr>
+        <tr><td><p><code>history-full-path</code></p></td><td><p><code>false</code></p></td><td><p>Si el historial guarda la ruta completa de los archivos y no solo su nombre.</p></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="memoria">
+    <title>Últimos valores usados</title>
+    <p>berigna escribe estas claves al firmar, para proponer lo mismo la vez siguiente. No conviene fijarlas ni bloquearlas.</p>
+    <table frame="top bottom" rules="rowgroups" shade="rows">
+      <thead>
+        <tr><td><p>Clave</p></td><td><p>Por defecto</p></td><td><p>Qué hace</p></td></tr>
+      </thead>
+      <tbody>
+        <tr><td><p><code>signature-reason-kind</code></p></td><td><p><code>'none'</code></p></td><td><p>Último motivo elegido de la lista.</p></td></tr>
+        <tr><td><p><code>signature-reason</code></p></td><td><p><code>''</code></p></td><td><p>Texto del último motivo escrito a mano.</p></td></tr>
+        <tr><td><p><code>signature-location</code></p></td><td><p><code>''</code></p></td><td><p>Último lugar usado.</p></td></tr>
+        <tr><td><p><code>recent-locations</code></p></td><td><p><code>[]</code></p></td><td><p>Hasta cinco lugares usados, el más reciente primero.</p></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="sin-efecto">
+    <title>Claves sin efecto en esta versión</title>
+    <p>El esquema las reserva para versiones futuras. Cambiarlas no modifica nada. Lo mismo ocurre con el valor <code>'client-cert'</code> de <code>tsa-auth</code>, que hoy equivale a no autenticarse.</p>
+    <list>
+      <item><p><code>pdf-format</code> (<code>'pades'</code>)</p></item>
+      <item><p><code>xml-format</code> (<code>'xades-enveloped'</code>)</p></item>
+      <item><p><code>other-format</code> (<code>'cades-detached'</code>)</p></item>
+      <item><p><code>appearance-profile</code> (<code>''</code>)</p></item>
+      <item><p><code>pkcs11-module</code> (<code>''</code>)</p></item>
+      <item><p><code>token-backend</code> (<code>'auto'</code>)</p></item>
+      <item><p><code>crl-fallback</code> (<code>false</code>)</p></item>
+      <item><p><code>report-language</code> (<code>'ui'</code>)</p></item>
+    </list>
+  </section>
+</page>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="administracion-despliegue" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="administracion"/>
+    <link type="seealso" xref="instalacion"/>
+    <link type="seealso" xref="administracion-red"/>
+    <revision pkgversion="0.5" date="2026-12-26" status="review"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Requisitos, instalación desatendida, actualizaciones y desinstalación.</desc>
+  </info>
+  <title>Instalar y actualizar en varios equipos</title>
+
+  <section id="requisitos">
+    <title>Requisitos de cada equipo</title>
+    <list>
+      <item><p>Debian 13 o Ubuntu 26.04 LTS, con escritorio. Los paquetes sirven para cualquier arquitectura. <cmd>apt</cmd> rechaza la instalación en una distribución que no trae las versiones necesarias, como Ubuntu 24.04.</p></item>
+      <item><p>Un lector de tarjetas de contacto compatible con CCID. El servicio <sys>pcscd</sys> y el controlador <sys>libccid</sys> se instalan como dependencias.</p></item>
+      <item><p>Una sesión de escritorio local. <sys>pcscd</sys> puede negar el lector a las sesiones remotas o por SSH (error ERR-109).</p></item>
+      <item><p>Un llavero de sesión, como el de GNOME, si la autoridad de sellado de tiempo pide usuario y contraseña.</p></item>
+    </list>
+  </section>
+
+  <section id="paquetes">
+    <title>Paquetes</title>
+    <terms>
+      <item><title><sys>berigna</sys></title><p>La aplicación, sus certificados raíz, las traducciones y los manuales.</p></item>
+      <item><title><sys>berigna-nautilus</sys></title><p>Las acciones de firma en el administrador de archivos de GNOME. Es una recomendación de <sys>berigna</sys>: con <cmd>--no-install-recommends</cmd> no se instala, y tampoco <sys>yelp</sys>, que muestra este manual sin conexión.</p></item>
+      <item><title><sys>python3-pyhanko</sys></title><p>La biblioteca de firma, en la versión exacta que berigna necesita.</p></item>
+      <item><title><sys>noggalito-archive-keyring</sys></title><p>La clave y la dirección del repositorio APT. Mantiene la clave al día cuando se renueva.</p></item>
+    </terms>
+  </section>
+
+  <section id="instalacion">
+    <title>Instalación desatendida</title>
+    <p>Los pasos son los de <link xref="instalacion#repositorio"/>. Para repetirlos sin preguntas, por ejemplo desde una herramienta de gestión de configuración:</p>
+    <steps>
+      <item>
+        <p>Descargar una sola vez la clave del repositorio y comprobar que su huella es <code>A99859F6A32D8D5DEE5D3609CEA6BD335F594929</code>:</p>
+        <code>curl -fsSLO https://noggalito.com/apps/deb/noggalito-archive-keyring.asc
+gpg --show-keys noggalito-archive-keyring.asc</code>
+      </item>
+      <item><p>Copiar esa clave, ya comprobada, a <file>/usr/share/keyrings/noggalito-archive-keyring.asc</file> en cada equipo.</p></item>
+      <item>
+        <p>Crear en cada equipo <file>/etc/apt/sources.list.d/noggalito.sources</file>:</p>
+        <code>Types: deb
+URIs: https://noggalito.com/apps/deb/
+Suites: stable
+Components: main
+Signed-By: /usr/share/keyrings/noggalito-archive-keyring.asc</code>
+      </item>
+      <item>
+        <p>Instalar, con una cuenta de administración:</p>
+        <code>sudo apt-get update
+sudo apt-get install -y berigna noggalito-archive-keyring</code>
+      </item>
+    </steps>
+  </section>
+
+  <section id="sin-repositorio">
+    <title>Equipos sin acceso al repositorio</title>
+    <p>Cada versión publica sus paquetes y el archivo <file>SHA256SUMS</file> en <link href="https://github.com/noggalito/berigna/releases">github.com/noggalito/berigna/releases</link>. Se descargan todos en una carpeta y, desde ella:</p>
+    <code>sha256sum -c SHA256SUMS
+sudo apt-get install ./*.deb</code>
+    <p>El equipo sigue necesitando un repositorio de su distribución, o una copia interna, para las demás dependencias. Con este método, berigna no se actualiza solo: hay que repetirlo con cada versión.</p>
+  </section>
+
+  <section id="actualizaciones">
+    <title>Actualizaciones</title>
+    <p>Las versiones nuevas llegan con las actualizaciones del sistema. Conviene instalarlas pronto, porque traen correcciones de seguridad y los certificados raíz al día. Si los equipos usan <sys>unattended-upgrades</sys>, se incluye el repositorio con el archivo <file>/etc/apt/apt.conf.d/52noggalito</file>:</p>
+    <code>Unattended-Upgrade::Origins-Pattern { "origin=noggalito"; };</code>
+    <p>Una actualización conserva las preferencias, los certificados añadidos y el historial de cada persona. Los cambios de cada versión están en <link href="https://github.com/noggalito/berigna/releases">las notas de la versión</link>.</p>
+  </section>
+
+  <section id="comprobar">
+    <title>Comprobar la instalación</title>
+    <code>apt-cache policy berigna
+dpkg --verify berigna python3-pyhanko</code>
+    <p>El primer comando muestra la versión y su origen, que debe ser <code>https://noggalito.com/apps/deb</code>. El segundo no escribe nada si los archivos instalados están intactos. Además, <gui>Acerca de berigna</gui> dice si la copia es la compilación oficial de noggalito, y el <link xref="diagnostico-del-lector">Diagnóstico</link> comprueba el lector, el DNIe y los servicios en red sin pedir el PIN.</p>
+  </section>
+
+  <section id="desinstalar">
+    <title>Desinstalar</title>
+    <code>sudo apt-get purge berigna berigna-nautilus
+sudo apt-get autoremove</code>
+    <p>Los datos de cada persona quedan en su carpeta personal (<link xref="administracion-datos"/>). El repositorio se quita con <cmd>sudo apt-get purge noggalito-archive-keyring</cmd>, si no se usa para otra aplicación de noggalito.</p>
+  </section>
+</page>

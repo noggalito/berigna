@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="administracion-datos" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="administracion"/>
+    <link type="seealso" xref="historial"/>
+    <link type="seealso" xref="privacidad"/>
+    <revision pkgversion="0.5" date="2026-12-26" status="review"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Dónde guarda berigna los datos de cada persona y qué conviene respaldar.</desc>
+  </info>
+  <title>Datos, registros y copias de respaldo</title>
+
+  <p>Todos los datos están en la carpeta personal de cada persona. Las carpetas siguientes son las habituales; si la sesión define <code>XDG_DATA_HOME</code> o <code>XDG_STATE_HOME</code>, cambian con ellas.</p>
+
+  <section id="ubicaciones">
+    <title>Dónde está cada cosa</title>
+    <table frame="top bottom" rules="rowgroups" shade="rows">
+      <thead>
+        <tr><td><p>Ubicación</p></td><td><p>Contenido</p></td><td><p>Respaldo</p></td></tr>
+      </thead>
+      <tbody>
+        <tr><td><p>dconf, <code>/com/noggalito/Berigna/</code></p></td><td><p>Las preferencias.</p></td><td><p>Conviene</p></td></tr>
+        <tr><td><p><file>~/.local/share/berigna/history.sqlite3</file></p></td><td><p>El historial: nombres de archivo, firmantes y sumas SHA-256.</p></td><td><p>Si se necesita conservarlo</p></td></tr>
+        <tr><td><p><file>~/.local/share/berigna/trust/</file></p></td><td><p>Los certificados raíz añadidos.</p></td><td><p>Conviene</p></td></tr>
+        <tr><td><p><file>~/.local/share/berigna/apariencia/</file></p></td><td><p>Las imágenes de la rúbrica y el logotipo.</p></td><td><p>Conviene</p></td></tr>
+        <tr><td><p><file>~/.local/share/berigna/tsl/</file></p></td><td><p>La lista de INDECOPI.</p></td><td><p>No hace falta: se vuelve a descargar</p></td></tr>
+        <tr><td><p><file>~/.local/state/berigna/logs/</file></p></td><td><p>El registro técnico y los informes de fallos.</p></td><td><p>No hace falta</p></td></tr>
+        <tr><td><p>Llavero de la sesión</p></td><td><p>El usuario y la contraseña de la autoridad de sellado de tiempo.</p></td><td><p>Se vuelven a escribir</p></td></tr>
+      </tbody>
+    </table>
+    <p>berigna no guarda el PIN, las claves privadas ni copias de los documentos. Los archivos firmados se guardan donde se eligió y se respaldan como cualquier otro documento.</p>
+    <note style="important">
+      <p>El historial y la rúbrica son datos personales. Sus copias de respaldo necesitan la misma protección que la carpeta personal. Si la organización no quiere conservar el historial, se fija y se bloquea <code>history-enabled</code> en <code>false</code>; eso no borra lo ya guardado.</p>
+    </note>
+  </section>
+
+  <section id="respaldar">
+    <title>Respaldar y restaurar</title>
+    <p>Con berigna cerrado y desde la sesión de la persona:</p>
+    <code>dconf dump /com/noggalito/Berigna/ &gt; berigna-preferencias.ini
+tar -C ~/.local/share -czf berigna-datos.tar.gz berigna</code>
+    <p>Para restaurar en otro equipo, con berigna ya instalado y cerrado:</p>
+    <code>dconf load -f /com/noggalito/Berigna/ &lt; berigna-preferencias.ini
+mkdir -p ~/.local/share
+tar -C ~/.local/share -xzf berigna-datos.tar.gz</code>
+    <p>La restauración reemplaza los datos que hubiera en el equipo de destino. Con <cmd>-f</cmd>, <cmd>dconf load</cmd> omite las claves bloqueadas, que conservan el valor de la organización.</p>
+  </section>
+
+  <section id="registro">
+    <title>Registro técnico</title>
+    <p>Está en <file>~/.local/state/berigna/logs/berigna.log</file>. Rota solo: son como máximo cinco archivos de 1 MB. No lleva el PIN ni el contenido de los documentos, y los números largos, como el DNI, salen enmascarados. Para obtener más detalle al investigar un problema, se cierra berigna y se abre desde una terminal del escritorio:</p>
+    <code>BERIGNA_DEBUG=1 berigna</code>
+    <p>El estado del servicio de tarjetas se ve aparte, con <cmd>systemctl status pcscd.socket pcscd.service</cmd> y <cmd>journalctl -u pcscd</cmd>.</p>
+  </section>
+
+  <section id="borrar">
+    <title>Borrar los datos de una persona</title>
+    <p>Por ejemplo, antes de entregar el equipo a alguien más. Desde la sesión de la persona, se olvidan primero el usuario y la contraseña en <guiseq><gui>Preferencias</gui><gui>Red</gui></guiseq>. Después, con berigna cerrado:</p>
+    <code>dconf reset -f /com/noggalito/Berigna/
+rm -r ~/.local/share/berigna ~/.local/state/berigna</code>
+    <p>No se puede deshacer: se pierden el historial, los certificados añadidos y las imágenes. Los documentos firmados no se tocan.</p>
+  </section>
+
+  <section id="soporte">
+    <title>Pedir ayuda</title>
+    <p>Se escribe a <link href="mailto:berigna@noggalito.com">berigna@noggalito.com</link> o se abre una incidencia en <link href="https://github.com/noggalito/berigna/issues">github.com/noggalito/berigna</link>, con el informe del <link xref="diagnostico-del-lector">Diagnóstico</link>. Nunca se deben enviar el PIN, el número de DNI completo ni documentos reales. Una vulnerabilidad no se publica: se comunica como indica la <link href="https://github.com/noggalito/berigna/blob/main/SECURITY.md">política de seguridad</link>.</p>
+  </section>
+</page>

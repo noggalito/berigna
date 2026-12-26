@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="administracion-confianza" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="administracion"/>
+    <link type="seealso" xref="lista-de-confianza"/>
+    <link type="seealso" xref="administracion-datos"/>
+    <revision pkgversion="0.5" date="2026-12-26" status="review"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>De dónde salen los certificados raíz y cómo añadir el de una organización.</desc>
+  </info>
+  <title>Administrar el almacén de confianza</title>
+
+  <p>berigna no usa los certificados raíz del sistema para comprobar firmas: tiene su propio almacén. Instalar un certificado en <file>/usr/local/share/ca-certificates</file> no cambia el resultado de una verificación.</p>
+
+  <section id="origenes">
+    <title>De dónde salen los certificados</title>
+    <terms>
+      <item><title>Los que trae berigna</title><p>Los de las jerarquías ECERNEP y RENIEC de la IOFE, dentro del paquete <sys>berigna</sys>. Se comprueban contra sus huellas SHA-256 cada vez que se cargan; si un archivo falta, sobra o cambió, berigna rechaza el almacén entero (ERR-201). No se deben editar: se actualizan con el paquete. Para repararlos, <cmd>sudo apt-get install --reinstall berigna</cmd>.</p></item>
+      <item><title>La lista de confianza de INDECOPI</title><p>Añade las entidades acreditadas. berigna la descarga al arrancar, si la que tiene es de hace más de un día, y la acepta solo si su firma lleva a la raíz de INDECOPI que trae el paquete, está vigente y no es más antigua que la última aceptada. Cada persona tiene su copia en <file>~/.local/share/berigna/tsl/</file>. Si no se puede descargar, se usa la guardada mientras esté vigente y, después, solo los certificados que trae berigna.</p></item>
+      <item><title>Los añadidos</title><p>Los que cada persona agrega en <guiseq><gui>Preferencias</gui><gui>Confianza</gui></guiseq> (<link xref="lista-de-confianza"/>), o los que se reparten como sigue.</p></item>
+    </terms>
+  </section>
+
+  <section id="repartir">
+    <title>Repartir el certificado raíz de una organización</title>
+    <p>Sirve para reconocer firmas de una entidad de certificación interna, que no está en la lista de INDECOPI. No hay una carpeta para todo el equipo: el certificado se copia en la carpeta de cada persona.</p>
+    <steps>
+      <item>
+        <p>Obtener el certificado por un canal seguro y comparar su SHA-256 con el que publica la entidad:</p>
+        <code>openssl x509 -in raiz-ejemplo.pem -noout -subject -enddate -fingerprint -sha256</code>
+      </item>
+      <item><p>Comprobar que el archivo tiene un solo certificado, que es el de una entidad de certificación raíz, y que su nombre termina en <file>.pem</file>. berigna ignora cualquier otro archivo.</p></item>
+      <item>
+        <p>Desde la sesión de cada persona, copiarlo a su carpeta de datos:</p>
+        <code>install -d -m 700 ~/.local/share/berigna ~/.local/share/berigna/trust
+install -m 600 raiz-ejemplo.pem ~/.local/share/berigna/trust/</code>
+      </item>
+      <item><p>Abrir <guiseq><gui>Preferencias</gui><gui>Confianza</gui><gui>Certificados de confianza</gui></guiseq> y comprobar que aparece en <gui>Añadidos por ti</gui>, con el SHA-256 correcto.</p></item>
+    </steps>
+    <p>Para dejar de confiar en él se borra ese archivo, o se usa el botón de la papelera en las Preferencias. La persona también puede quitarlo: no se puede bloquear.</p>
+    <note style="warning">
+      <p>Quien controla un certificado raíz añadido puede emitir certificados cuyas firmas berigna mostrará como válidas. Los resultados y los informes dicen cuándo se usó uno añadido. Añadirlo no da a esas firmas el valor legal de las de una entidad acreditada.</p>
+    </note>
+  </section>
+</page>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<page xmlns="http://projectmallard.org/1.0/" type="topic" id="administracion-configuracion" xml:lang="es-PE">
+  <info>
+    <link type="guide" xref="administracion"/>
+    <link type="seealso" xref="administracion-claves"/>
+    <link type="seealso" xref="preferencias"/>
+    <revision pkgversion="0.5" date="2026-12-26" status="review"/>
+    <credit type="author"><name>noggalito</name></credit>
+    <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
+    <desc>Fijar valores por defecto para todo el equipo, bloquearlos y comprobarlos.</desc>
+  </info>
+  <title>Configurar con GSettings y dconf</title>
+
+  <p>berigna guarda sus preferencias en GSettings, con el esquema <code>com.noggalito.Berigna</code>, que se almacena en dconf bajo <code>/com/noggalito/Berigna/</code>. No tiene archivo de configuración propio. Todas las claves están en <link xref="administracion-claves"/>.</p>
+
+  <section id="una-cuenta">
+    <title>Una sola cuenta</title>
+    <p>Desde la sesión de esa persona, sin <cmd>sudo</cmd>:</p>
+    <code>gsettings list-recursively com.noggalito.Berigna
+gsettings set com.noggalito.Berigna network-timeout 30
+gsettings reset com.noggalito.Berigna network-timeout</code>
+  </section>
+
+  <section id="todo-el-equipo">
+    <title>Valores por defecto para todo el equipo</title>
+    <steps>
+      <item><p>Instalar la herramienta de dconf: <cmd>sudo apt-get install dconf-cli</cmd>.</p></item>
+      <item>
+        <p>Comprobar que <file>/etc/dconf/profile/user</file> existe y tiene estas dos líneas. Si no existe, crearlo; si existe con otras líneas, conservarlas y añadir solo la que falte:</p>
+        <code>user-db:user
+system-db:local</code>
+      </item>
+      <item>
+        <p>Crear <file>/etc/dconf/db/local.d/50-berigna</file> con los valores. Los textos van entre comillas simples y los números sin signo llevan <code>uint32</code>:</p>
+        <code>[com/noggalito/Berigna]
+tsa-url='https://tsa.ejemplo.pe/tsa'
+tsa-auth='basic'
+default-level='B-LT'
+network-timeout=uint32 30</code>
+      </item>
+      <item><p>Aplicar los cambios con <cmd>sudo dconf update</cmd>. Hay que repetirlo cada vez que se editan esos archivos.</p></item>
+      <item><p>Cerrar la sesión y volver a entrar, si el perfil del segundo paso es nuevo.</p></item>
+    </steps>
+    <p>Estos valores reemplazan a los de berigna, pero no a los que la persona ya haya cambiado en sus Preferencias. Para que se apliquen siempre, hay que bloquearlos.</p>
+  </section>
+
+  <section id="bloquear">
+    <title>Bloquear valores</title>
+    <p>Se crea <file>/etc/dconf/db/local.d/locks/berigna</file> con la ruta completa de cada clave, una por línea, y se vuelve a ejecutar <cmd>sudo dconf update</cmd>:</p>
+    <code>/com/noggalito/Berigna/tsa-url
+/com/noggalito/Berigna/tsa-auth</code>
+    <p>Desde entonces berigna usa el valor de la organización, aunque la persona tuviera otro. Hay que tener en cuenta que:</p>
+    <list>
+      <item><p>En las Preferencias, solo las opciones del historial y el tiempo de espera de la red aparecen desactivadas cuando están bloqueadas. Las demás se pueden tocar y muestran lo elegido hasta que se cierra la ventana, pero el cambio no se guarda ni tiene efecto. Conviene avisarlo a quienes usan el equipo.</p></item>
+      <item><p>Bloquear <code>default-level</code> o las claves de la firma visible fija lo que aparece marcado, pero en cada firma se puede elegir otra opción.</p></item>
+      <item><p>El bloqueo evita cambios por descuido. No es una barrera de seguridad frente a alguien que quiera saltárselo en su propia sesión.</p></item>
+    </list>
+  </section>
+
+  <section id="comprobar">
+    <title>Comprobar el resultado</title>
+    <p>Desde la sesión de una persona del equipo:</p>
+    <code>gsettings get com.noggalito.Berigna tsa-url
+gsettings writable com.noggalito.Berigna tsa-url</code>
+    <p>El primero muestra el valor en uso; el segundo responde <code>false</code> si la clave está bloqueada.</p>
+  </section>
+
+  <section id="recomendada">
+    <title>Configuración recomendada</title>
+    <list>
+      <item><p>Una autoridad de sellado de tiempo acreditada ante INDECOPI en <code>tsa-url</code>, con dirección <code>https://</code>. Sin ella solo se puede firmar en B-B, sin fecha certificada. berigna no envía usuario ni contraseña a una dirección <code>http://</code>.</p></item>
+      <item><p><code>default-level</code> en <code>'B-LT'</code>, el valor por defecto, para que las firmas se puedan comprobar cuando venza el certificado (<link xref="niveles-de-firma"/>).</p></item>
+      <item><p><code>digest-algorithm</code> en <code>'sha256'</code>, el valor por defecto, o uno más fuerte. berigna no ofrece algoritmos obsoletos.</p></item>
+      <item><p>Salida a internet hacia los servicios de <link xref="administracion-red"/>, para comprobar la revocación y mantener al día la lista de confianza.</p></item>
+      <item><p>berigna y el sistema actualizados, y la hora del equipo sincronizada.</p></item>
+    </list>
+    <p>Otras comprobaciones no se configuran ni se pueden desactivar: antes de pedir el PIN, berigna revisa que el certificado sea de firma, esté vigente y venga de una entidad de confianza, y consulta su revocación.</p>
+  </section>
+
+  <section id="credenciales-tsa">
+    <title>Usuario y contraseña de la autoridad de sellado de tiempo</title>
+    <p>No se pueden repartir con dconf. Cada persona los escribe una vez en <guiseq><gui>Preferencias</gui><gui>Red</gui></guiseq>, y quedan en el llavero de su sesión (<link xref="autoridad-de-sellado-de-tiempo#credenciales"/>). Nunca se deben poner en <code>tsa-url</code> ni en los archivos de <file>/etc/dconf</file>, que cualquier cuenta del equipo puede leer.</p>
+  </section>
+</page>
