@@ -3,7 +3,7 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-MAN-001 |
-| Versión | 0.7.0 |
+| Versión | 0.7.1 |
 | Estado | Borrador |
 | Fecha | 2026-12-26 |
 | Responsable | noggalito |
@@ -102,6 +102,8 @@ Al publicar: etiqueta firmada, paquetes firmados en el repositorio APT, anuncio 
 4. Los SHA-256 de la versión en el sitio de la app, junto a la huella de la clave.
 
 ## 7. Seguridad
+
+El proceso completo está en el [procedimiento de vulnerabilidades](../05-seguridad/procedimiento-de-vulnerabilidades.md) (BRG-SEG-004). Aquí se fijan los canales y los plazos.
 
 - `SECURITY.md` en la raíz del repositorio con el canal privado de aviso: los avisos de seguridad privados de GitHub y `berigna@noggalito.com`. El sitio publica `https://berigna.noggalito.com/.well-known/security.txt` (RFC 9116) con los mismos datos; se renueva antes de que venza, y la vigilancia semanal avisa 30 días antes.
 - Acuse de recibo en 5 días hábiles.

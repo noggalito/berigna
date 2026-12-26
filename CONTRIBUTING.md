@@ -32,6 +32,8 @@ Los cambios en `core/token`, `core/formats`, `core/trust` o que afecten a la seg
 | noggalito (`calu777`) | Administración | Aprueba y fusiona todos los PR, publica las versiones y custodia las claves (plan de mantenimiento, §10) |
 | José Miguel Amaya (`joseamaya`) | Triaje | Clasifica, etiqueta y asigna incidencias y PR, revisa PR y contribuye desde su *fork*; no fusiona ni publica |
 
+Las personas mantenedoras siguen además el [programa de código abierto](docs/11-mantenimiento/programa-de-codigo-abierto.md) y el [procedimiento de vulnerabilidades](docs/05-seguridad/procedimiento-de-vulnerabilidades.md).
+
 Todo cambio entra en `main` con la aprobación del titular. El rol de triaje puede ampliarse más adelante; cada cambio de rol se anota aquí.
 
 ## Textos y traducciones
@@ -50,3 +52,5 @@ Si hablas quechua sureño y quieres revisar la traducción, que todavía no est�
 Cada commit lleva una línea `Signed-off-by: Nombre <correo>`, que añade `git commit -s`. Con ella certificas lo que dice el [Developer Certificate of Origin 1.1](https://developercertificate.org/): que tienes derecho a enviar el cambio bajo la licencia del proyecto.
 
 Tus contribuciones se publican bajo la misma licencia que el resto de berigna: GPL-3.0-or-later ([`LICENSE`](LICENSE)) con el permiso adicional para tiendas de aplicaciones ([`LICENSE-EXCEPTION.md`](LICENSE-EXCEPTION.md), ADR-0021). Conservas los derechos de autor sobre tu código.
+
+Si tu cambio añade una dependencia, o código o archivos de terceros, indica en el PR su origen, su versión y su licencia ([programa de código abierto](docs/11-mantenimiento/programa-de-codigo-abierto.md) §4).

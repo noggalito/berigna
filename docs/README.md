@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-GEN-000 |
-| Versión | 0.24.1 |
+| Versión | 0.25.0 |
 | Estado | Borrador |
-| Fecha | 2026-12-25 |
+| Fecha | 2026-12-26 |
 | Responsable | noggalito |
 
 ## 1. Propósito
@@ -35,7 +35,8 @@ docs/
 │   └── adr/                           ← decisiones de arquitectura ADR-xxxx
 ├── 05-seguridad/
 │   ├── modelo-de-amenazas.md
-│   └── manejo-de-pin-y-credenciales.md
+│   ├── manejo-de-pin-y-credenciales.md
+│   └── procedimiento-de-vulnerabilidades.md  ← del aviso a la corrección publicada
 ├── 06-ux/
 │   ├── diseno-de-interfaz.md
 │   ├── inventario-visual.md       ← iconos, ilustraciones y piezas gráficas por diseñar
@@ -55,7 +56,8 @@ docs/
 │   └── empaquetado-debian.md
 ├── 10-investigacion/                  ← spikes SPK-01, SPK-03 y SPK-05 a SPK-08
 └── 11-mantenimiento/
-    └── plan-de-mantenimiento.md       ← versiones, vigilancia, seguridad y continuidad tras la v1.0
+    ├── plan-de-mantenimiento.md       ← versiones, vigilancia, seguridad y continuidad tras la v1.0
+    └── programa-de-codigo-abierto.md  ← licencias, componentes, funciones y contribuciones
 ```
 
 Los prototipos de investigación están en [`../spikes/`](../spikes/README.md).
@@ -81,13 +83,13 @@ Algunos documentos públicos citan identificadores cuyo detalle está en la docu
 | 02-marco-normativo | Borrador | — |
 | 03-requisitos | Borrador | Línea base para la v1.0 |
 | 04-arquitectura | Borrador | ADR-0001 a ADR-0024 aceptados |
-| 05-seguridad | Borrador | — |
+| 05-seguridad | Borrador | Procedimiento de vulnerabilidades (BRG-SEG-004), pendiente de contrastar con ISO/IEC 29147 y 30111 |
 | 06-ux | Borrador | Interfaz implementada (Fase 3); glosario del quechua (BRG-UX-003) y guía para su revisión por hablantes (BRG-UX-004) |
 | 07-calidad | Borrador | El protocolo de PIN está Vigente; prueba de usabilidad (BRG-CAL-005) aplicada, con un SUS medio de 90 |
 | 08-desarrollo | Borrador | Recomendaciones a futuro (BRG-DES-002) |
 | 09-despliegue | Borrador | — |
 | 10-investigacion | En curso | SPK-01, SPK-03 y SPK-05 cerrados; SPK-06 (DNIe 1.0 y 3.0), SPK-07 (NFC y teléfono) y SPK-08 (firma desde la web) pendientes |
-| 11-mantenimiento | Borrador | Se aplica desde la v1.0 |
+| 11-mantenimiento | Borrador | Plan de mantenimiento, desde la v1.0; programa de código abierto (BRG-MAN-002) |
 
 ## 6. Decisiones técnicas principales
 
