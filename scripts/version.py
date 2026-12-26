@@ -15,8 +15,8 @@ CHANGELOG (SemVer).
         the six places carry VERSIÓN.
     scripts/version.py etiquetar VERSIÓN [--constructor debcraft|debuild]
         on main, clean and equal to origin/main: verificar.sh, the .deb packages (berigna,
-        berigna-nautilus and python3-pyhanko, which berigna needs), their SHA-256, the
-        notes from the CHANGELOG and the signed tag (git tag -s, the SSH key of the commits),
+        berigna-nautilus and python3-pyhanko, which berigna needs), their SHA-256, the SBOM,
+        the notes from the CHANGELOG and the signed tag (git tag -s, the SSH key of the commits),
         all in build/version/vVERSIÓN/. Pushing the tag and the release on GitHub are left to
         the person, who sees the commands at the end: nothing leaves the machine by itself.
 """
@@ -228,6 +228,7 @@ PACKAGES = ("berigna", "berigna-nautilus")
 # Built with their own version and script, and published with every version: berigna depends
 # on them and Debian 13 does not have them (python3-pyhanko 0.25.1, ADR-0013, SPK-05).
 DEPENDENCIES = {"python3-pyhanko": "scripts/empaquetar-pyhanko.sh"}
+SBOM = "sbom.cdx.json"
 
 
 def built_packages(build: Path, version: Version, since: float) -> list[Path]:
@@ -301,6 +302,8 @@ def tag(version: Version, builder: str) -> Path:
     (out / "SHA256SUMS").write_text(
         "".join(f"{digest}  {name}\n" for name, digest in sums), encoding="utf-8"
     )
+    # Kept with the version: the one of the CI is deleted after 90 days (BRG-DES-003 §3).
+    _run(str(ROOT / ".venv/bin/python"), "scripts/sbom.py", "-o", str(out / SBOM))
     body = notes(ROOT, version) or ""
     # berigna and its dependencies; berigna-nautilus, optional
     install = [debs[0].name, *(deb.name for deb in debs[len(PACKAGES) :])]
@@ -341,7 +344,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  git push origin {version.tag}")
             print(
                 f"  gh release create {version.tag} {out.relative_to(ROOT)}/*.deb "
-                f"{out.relative_to(ROOT)}/SHA256SUMS --notes-file {out.relative_to(ROOT)}/notas.md"
+                f"{out.relative_to(ROOT)}/SHA256SUMS {out.relative_to(ROOT)}/{SBOM} "
+                f"--notes-file {out.relative_to(ROOT)}/notas.md"
                 + (" --prerelease" if "-" in version.semver else "")
             )
     except VersionError as exc:

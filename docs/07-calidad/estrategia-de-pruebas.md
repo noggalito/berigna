@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-CAL-001 |
-| Versión | 0.6.6 |
+| Versión | 0.6.7 |
 | Estado | Borrador |
-| Fecha | 2026-12-11 |
+| Fecha | 2026-12-26 |
 | Responsable | noggalito |
 
 ## 1. Objetivos
@@ -24,7 +24,7 @@
 | Interoperabilidad | Validar las salidas de berigna con validadores externos y validar con berigna las firmas producidas por otros. Una firma solo pasa si la indicación global es TOTAL_PASSED **y** cada sello de tiempo, en el informe detallado, da PASSED (SPK-03 §5) | DSS 6.2 (JAR oficiales de Maven Central con un arnés Java mínimo, sin Docker), Firma Perú (manual; validador de referencia desde la respuesta de RENIEC del 2026-10-28), validador web de ReFirma (manual, interoperabilidad), Adobe Reader (manual) | Parcial (DSS en CI) |
 | Hardware real (HIL) | DNIe y lectores reales | Lista de comprobación manual con un registro de evidencias, siguiendo el [protocolo de pruebas con PIN](protocolo-pruebas-con-pin.md) | No |
 | Interfaz | Flujos de la GUI | Pruebas manuales guiadas; automatización con dogtail o AT-SPI, si es viable | Parcial |
-| Seguridad | *Fuzzing*, análisis estático, dependencias, corpus de ataques | atheris, bandit, pip-audit, corpus de ataques PDF y XML | Sí |
+| Seguridad | *Fuzzing*, análisis estático, dependencias, corpus de ataques | atheris, bandit, OSV, `debsecan`, corpus de ataques PDF y XML | Sí |
 | Empaquetado | Instalación, actualización, desinstalación y lintian; el mismo `.deb` instalado en cada distribución de la familia Debian, con la suite completa contra el paquete instalado | piuparts, lintian, autopkgtest; `scripts/compilar-paquetes.sh` y `scripts/probar-paquete-instalado.sh` (trabajos `paquetes` y `ubuntu-26-04` de la CI y de la vigilancia semanal: Ubuntu 26.04 LTS, obligatorio desde la Fase 6, ADR-0023); `scripts/probar-rechazo.sh` (trabajo `ubuntu-24-04`: `apt` rechaza el paquete); `scripts/probar-repositorio.sh` (trabajo `repositorio`: el repositorio firmado con una clave de prueba, en Debian 13 y Ubuntu 26.04) | Sí |
 | Usabilidad | RNF-USA-06 | Sesiones con 5 usuarios | No |
 | Internacionalización | es_PE y quechua completos y coherentes (§8) | msgfmt, xgettext, pseudolocalización | Sí |
@@ -131,7 +131,7 @@ Cada celda se ejecuta en tres entornos: (a) SoftHSM en CI, (b) validación con D
 - *Fuzzing* con atheris de lo que berigna lee de archivos ajenos, con un mínimo de 24 h acumuladas antes de cada versión mayor. Los objetivos están en `tests/fuzz/targets.py`: `documentos` (lo que hace abrir un archivo), `pdf`, `cades` y `xades` (la verificación, sin red), `tsl` (el lector de la lista de confianza) y `tarjeta` (el driver APDU ante una tarjeta que responde cualquier cosa; además, comprueba que el driver nunca envía un comando fuera de su lista blanca ni repite el VERIFY del PIN). Cada uno solo puede terminar bien o con un error de berigna; cualquier otra excepción, o un bucle, es un hallazgo. Se ejecutan con `scripts/fuzzing.sh <objetivo> [segundos]`, que instala atheris aparte en `build/fuzz/lib` (no está en Debian) y anota cada ejecución en `build/fuzz/registro.tsv`; `scripts/fuzzing.sh horas` suma el tiempo. Cada hallazgo, una vez corregido, se guarda en `tests/data/fuzz/<objetivo>/` y la CI lo reproduce en cada ejecución, junto con las semillas (`tests/unit/test_fuzz_targets.py`).
 - Horas acumuladas hasta el 2026-12-11: 26,3 h, de las que 22,8 h quedaron en el registro de la VM de Debian 13.8 (4 CPU, una ejecución por objetivo en paralelo), 2,3 h corresponden a `tarjeta` en la misma VM y 1,2 h a la estación de desarrollo. La ejecución de `tarjeta` no llegó al registro porque el reinicio automático de unattended-upgrades la cortó a las 07:30; su tiempo sale del registro del sistema. Por objetivo, en la VM: `documentos`, `pdf` y `xades`, 6 h cada uno; `cades`, 2,7 h, porque se detuvo en su hallazgo; `tarjeta`, 2,3 h; `tsl`, 2 h. Hallazgos de esta tanda: uno en `cades` (un certificado con un algoritmo de clave que asn1crypto no conoce), corregido y guardado en `tests/data/fuzz/cades/`. El mínimo de 24 h para la v1.0 queda cumplido; cada cambio en los lectores de archivos ajenos pide repetir unas horas del objetivo que lo cubre.
 - Análisis estático con bandit y ruff (reglas de seguridad).
-- `pip-audit` y revisión de los avisos de seguridad de Debian para las dependencias de sistema.
+- OSV para lo que no viene de Debian y `debsecan` para los paquetes de Debian, cada semana (BRG-MAN-001 §5).
 - Captura de tráfico (RNF-SEG-03 y RNF-SEG-07).
 - Pruebas específicas del PIN (BRG-SEG-002 §4).
 

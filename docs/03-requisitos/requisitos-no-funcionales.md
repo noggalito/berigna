@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-REQ-002 |
-| Versión | 0.4.1 |
+| Versión | 0.4.2 |
 | Estado | Borrador |
-| Fecha | 2026-11-18 |
+| Fecha | 2026-12-26 |
 | Responsable | noggalito |
 
 Identificadores: `RNF-<CATEGORÍA>-NN`.
@@ -19,7 +19,7 @@ Identificadores: `RNF-<CATEGORÍA>-NN`.
 | RNF-SEG-03 | Los documentos no se envían a ningún servicio de red. Solo salen de la máquina los *hash* hacia la TSA, los identificadores de certificados hacia OCSP y las descargas de CRL y AIA | Debe | Prueba con captura de tráfico |
 | RNF-SEG-04 | Todas las conexiones salientes usan HTTPS cuando el servicio lo ofrece. Las respuestas OCSP, CRL y TSA se validan criptográficamente, sea cual sea el transporte | Debe | PR-VAL |
 | RNF-SEG-05 | El análisis de archivos no confiables (PDF, XML, CMS) es robusto ante entradas maliciosas: no colapsa la aplicación y está libre de XXE y de expansión de entidades | Debe | *Fuzzing* (07-calidad §7) |
-| RNF-SEG-06 | Las dependencias de terceros están fijadas a versiones concretas y se auditan contra vulnerabilidades conocidas en cada versión que se publica | Debe | CI con `pip-audit` o similar |
+| RNF-SEG-06 | Las dependencias de terceros están fijadas a versiones concretas y se auditan contra vulnerabilidades conocidas en cada versión que se publica | Debe | Vigilancia semanal con OSV y `debsecan` sobre el SBOM (BRG-MAN-001 §5) |
 | RNF-SEG-07 | No hay telemetría ni conexiones no solicitadas | Debe | Captura de tráfico en reposo |
 | RNF-SEG-08 | El paquete y el repositorio APT están firmados con GPG y la compilación es reproducible | Debe | `reprotest` y verificación de la firma APT |
 | RNF-SEG-09 | La aplicación funciona sin privilegios de root. Solo la instalación los requiere | Debe | Prueba manual |

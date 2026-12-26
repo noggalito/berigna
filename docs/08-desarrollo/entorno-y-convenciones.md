@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-DES-001 |
-| Versión | 0.12.0 |
+| Versión | 0.12.1 |
 | Estado | Borrador |
-| Fecha | 2026-12-12 |
+| Fecha | 2026-12-26 |
 | Responsable | noggalito |
 
 ## 1. Estructura del repositorio
@@ -180,7 +180,7 @@ Pasos mínimos del *pipeline*:
 3. Validación de la matriz de formatos con DSS 6.2: JAR oficiales de Maven Central y un arnés Java mínimo, sin Docker ni imágenes de terceros (SPK-03 §2). Se exige TOTAL_PASSED y PASSED en cada sello.
 4. *Fuzzing* corto (5 min por objetivo) en cada PR; largo cada noche.
 5. Compilación del `.deb`, `lintian` y `piuparts`.
-6. `pip-audit` y verificación de licencias.
+6. Lista de componentes con sus licencias (`scripts/sbom.py`); las vulnerabilidades conocidas las revisa la vigilancia semanal (BRG-MAN-001 §5).
 7. Comprobaciones de internacionalización PR-I18N-01, 02, 04, 06 y 07 (07-calidad §8).
 
 ## 6. Versionado y publicación
