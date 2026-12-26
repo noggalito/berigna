@@ -294,8 +294,8 @@ def render_appearance(visible: VisibleSignature, data: StampData) -> bytes:
 
 IMAGE_FILES = {AppearanceKind.RUBRIC: "rubrica.png", AppearanceKind.LOGO: "logotipo.png"}
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
-# Only what Preferences offers: Pillow's other decoders (TIFF, EPS, PSD…), where most of its
-# vulnerabilities are, never see the file, whatever its name says.
+# Only what Preferences offers, besides SVG (core.svg): Pillow's other decoders (TIFF, EPS,
+# PSD…), where most of its vulnerabilities are, never see the file, whatever its name says.
 IMAGE_FORMATS = ("PNG", "JPEG")
 MAX_IMAGE_SIDE = 1200  # pixels; enough for a box printed at 300 dpi
 
@@ -311,14 +311,20 @@ def stored_image(directory: Path, kind: AppearanceKind) -> Path | None:
 
 def store_image(directory: Path, kind: AppearanceKind, source: Path) -> Path:
     """Keep ``source`` as the image of ``kind``: re-encoded as PNG, which drops its metadata
-    (EXIF may carry a location or a camera), and reduced to :data:`MAX_IMAGE_SIDE`."""
+    (EXIF may carry a location or a camera), and reduced to :data:`MAX_IMAGE_SIDE`. An SVG is
+    drawn at that size."""
     from PIL import Image, UnidentifiedImageError
+
+    from berigna.core.svg import draw_svg, is_svg
 
     name = IMAGE_FILES[kind]
     try:
         if source.stat().st_size > MAX_IMAGE_BYTES:
             raise AppearanceError(f"{source.name} is larger than {MAX_IMAGE_BYTES} bytes")
-        with Image.open(source, formats=IMAGE_FORMATS) as image:
+        data = source.read_bytes()
+        if is_svg(data[:1024]):
+            data = draw_svg(data, MAX_IMAGE_SIDE)
+        with Image.open(io.BytesIO(data), formats=IMAGE_FORMATS) as image:
             image.load()
             picture = image.convert("RGBA")
     except (OSError, UnidentifiedImageError, Image.DecompressionBombError) as exc:

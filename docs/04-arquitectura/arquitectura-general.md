@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-ARQ-001 |
-| Versión | 0.6.3 |
+| Versión | 0.6.4 |
 | Estado | Borrador |
-| Fecha | 2026-11-18 |
+| Fecha | 2026-12-26 |
 | Responsable | noggalito |
 
 ## 1. Principios
@@ -101,7 +101,7 @@ flowchart TB
 | `core.formats.xades` | Firma XAdES de documentos XML, envuelta, envolvente y separada (`.xsig`), de B-B a B-LTA; la verificación está en `core.validation.xades` (incremento 5 de la Fase 4) | signxml 4.0.5 más capa propia para T, LT y LTA (ADR-0008); implementada la firma B-B a B-LTA |
 | `core.trust` | Almacén de confianza de la IOFE incluido (anclas como recurso del paquete con manifiesto de huellas), anclas añadidas por el usuario y TSL de INDECOPI (`tsl`, ADR-0014) | cryptography, lxml, signxml; implementado |
 | `core.net` | Clientes HTTP para TSA, OCSP, CRL y AIA, con caché, tiempos de espera y proxy | requests. Implementados `fetchers` (OCSP y CRL para validación previa, firma B-LT y verificación), `tsa` (cliente RFC 3161 sobre el de pyHanko) y `proxy` (proxy del sistema, manual o ninguno en todas las peticiones, RF-064). La caché de la TSL está en `core.trust.cache`; la de OCSP y CRL en disco, prevista |
-| `core.appearance` | Sello de la firma visible (texto, rúbrica, logotipo o QR) dibujado como PDF de una página con las tipografías de la marca, e imágenes precargadas (ADR-0018) | ReportLab, Pillow; pyHanko lo coloca como apariencia estática; implementado |
+| `core.appearance` | Sello de la firma visible (texto, rúbrica, logotipo o QR) dibujado como PDF de una página con las tipografías de la marca, e imágenes precargadas (ADR-0018); `core.svg` dibuja las que son SVG (ADR-0024) | ReportLab, Pillow, librsvg; pyHanko lo coloca como apariencia estática; implementado |
 | `core.signing` | Orquestación: comprobar que el archivo no cambió, validar el certificado antes del PIN, firmar y escribir de forma atómica; pasos compartidos con el lote | Implementado para PDF, CAdES y XAdES, de B-B a B-LTA |
 | `core.batch` | Firma de varios PDF con un solo PIN, tolerante a fallos y cancelable entre archivos (CU-04) | Implementado |
 | `core.documents` | Lectura de un documento abierto: tipo, páginas, firmas, SHA-256 (RF-018) | Implementado |

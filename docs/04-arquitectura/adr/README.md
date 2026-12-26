@@ -37,6 +37,7 @@ Un ADR aceptado no se edita. Si la decisión cambia, se escribe un ADR nuevo que
 | [ADR-0021](ADR-0021-permiso-adicional-tiendas.md) | Permiso adicional de la GPL para distribuir por tiendas de aplicaciones | Aceptado |
 | [ADR-0022](ADR-0022-toda-ca-de-la-tsl-como-ancla-de-confianza.md) | Toda CA acreditada en la TSL como ancla de confianza | Aceptado |
 | [ADR-0023](ADR-0023-un-solo-deb-para-la-familia-debian.md) | Un solo `.deb` para la familia Debian | Aceptado |
+| [ADR-0024](ADR-0024-svg-en-la-firma-visible.md) | SVG como imagen de la firma visible, con librsvg | Aceptado |
 
 ## Fe de erratas
 

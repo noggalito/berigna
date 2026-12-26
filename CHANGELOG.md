@@ -6,6 +6,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ### Añadido
 
+- La rúbrica y el logotipo de la firma visible se pueden cargar también desde un archivo SVG (RF-012, ADR-0024). berigna lo dibuja al elegirlo y guarda una copia PNG, sin abrir otros archivos ni la red.
+  - Nueva dependencia del paquete: `gir1.2-rsvg-2.0`.
 - Manual de administración (RF-091), en español del Perú, dentro de «Ayuda»: instalación y actualización en varios equipos, valores por defecto y bloqueos con dconf, referencia de todas las claves de configuración, almacén de confianza, destinos de red y proxy, y datos, registros y copias de respaldo.
 
 ### Cambiado
@@ -18,7 +20,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ### Seguridad
 
-- La imagen de la rúbrica o del logotipo se abre solo como PNG o JPEG, los formatos que ofrece Preferencias. Antes, un archivo de otro tipo con la extensión cambiada llegaba a los demás lectores de Pillow, donde está la mayoría de sus vulnerabilidades conocidas.
+- La imagen de la rúbrica o del logotipo se abre solo en los formatos que ofrece Preferencias. Antes, un archivo de otro tipo con la extensión cambiada llegaba a los demás lectores de Pillow, donde está la mayoría de sus vulnerabilidades conocidas.
 
 ## [0.5.0] - 2026-12-25
 

@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-REQ-001 |
-| Versión | 0.6.5 |
+| Versión | 0.7.0 |
 | Estado | Borrador |
-| Fecha | 2026-12-25 |
+| Fecha | 2026-12-26 |
 | Responsable | noggalito |
 
 Prioridades según MoSCoW (ver convenciones). Cada requisito tiene criterios de aceptación verificables. La columna CU indica los casos de uso relacionados.
@@ -85,7 +85,7 @@ Prioridades según MoSCoW (ver convenciones). Cada requisito tiene criterios de 
 - Prioridad: Debe. CU: CU-02.
 - Descripción: el usuario coloca un recuadro de firma sobre la previsualización (arrastrando para definir posición y tamaño) en la página que elija (primera, última o una concreta). La apariencia combina:
   - texto con una plantilla con variables (`{nombre}`, `{dni}`, `{fecha}`, `{motivo}`, `{ubicacion}`);
-  - una imagen opcional (PNG o JPEG, por ejemplo una rúbrica o un logotipo).
+  - una imagen opcional (PNG, JPEG o SVG; por ejemplo, una rúbrica o un logotipo). El SVG se dibuja al elegirlo y se guarda como PNG (ADR-0024).
 - Aceptación: la apariencia se ve igual en Evince/Papers, Okular y Adobe Acrobat Reader.
 
 ### RF-013: Metadatos de la firma
