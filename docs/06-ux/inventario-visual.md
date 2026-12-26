@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-UX-002 |
-| Versión | 0.4.1 |
+| Versión | 0.4.2 |
 | Estado | Borrador |
-| Fecha | 2026-11-18 |
+| Fecha | 2026-12-26 |
 | Responsable | noggalito |
 
 Iconos, ilustraciones y demás piezas gráficas que necesita berigna, para adelantar su diseño. Complementa el diseño de interfaz (BRG-UX-001) y la identidad visual (`data/brand/`).
@@ -122,6 +122,7 @@ Decisión del 2026-10-28: la interfaz usa el color de acento que el usuario elig
 | Pieza | Formato | Para |
 | --- | --- | --- |
 | Capturas para AppStream | PNG 16:9 (por ejemplo, 1280×800), estilo claro, datos ficticios | Hechas (Fase 5, incremento 1, 2026-11-04): `scripts/capturas-metainfo.sh` las regenera (firma y verificación); se sirven desde `https://berigna.noggalito.com/website_berigna/static/src/img/` (en el módulo `website_berigna`, junto a la imagen de la home), las URL que referencia la metainfo |
+| Capturas de la portada del sitio | PNG 900×640, estilo claro, en es_PE y en quechua | Hechas (2026-12-26, 0.5.0): el mismo guion las genera (`berigna-captura.png` y `berigna-captura-quz.png`) |
 | Colores de marca para AppStream | `<branding>` con un color para el modo claro y otro para el oscuro | Cabecera de berigna en GNOME Software y Flathub |
 | Imagen social del repositorio | PNG 1280×640 | Vista previa al compartir el enlace de GitHub |
 | Cabecera de la página del repositorio APT | Logotipo horizontal | Página de instalación |

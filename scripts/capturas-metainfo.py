@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-or-later
 # SPDX-FileCopyrightText: 2026 noggalito
-"""Capturas para la metainfo de AppStream (inventario visual §10): 1280x800, datos
-ficticios y estilo claro. Genera ``build/capturas/berigna-firma.png`` (vista de firma de
-un PDF) y ``build/capturas/berigna-verificacion.png`` (resultado de una verificación). Las
-PNG se sirven desde el módulo del sitio (``website_berigna/static/src/img/``), en las URL
-que referencia la metainfo.
+"""Capturas para la metainfo de AppStream y la portada del sitio (inventario visual §10),
+con datos ficticios y estilo claro. Genera en ``build/capturas/``, para AppStream (1280x800),
+``berigna-firma.png`` (vista de firma de un PDF) y ``berigna-verificacion.png`` (resultado de
+una verificación); y para la portada (900x640), la ventana principal en español
+(``berigna-captura.png``) y en quechua (``berigna-captura-quz.png``).
+Las PNG se sirven desde el módulo del sitio (``website_berigna/static/src/img/``); las de
+AppStream, en las URL que referencia la metainfo.
 
 Se ejecuta con ``scripts/capturas-metainfo.sh``, que prepara el árbol de Meson, los
 catálogos y el display X. La firma y la verificación se hacen sin red y con la tarjeta
@@ -57,9 +59,10 @@ from support.signed import signed_with_revinfo  # noqa: E402
 Gio.Resource.load(os.environ["BERIGNA_RESOURCES"])._register()
 
 from berigna.ui import i18n  # noqa: E402
-from berigna.ui.application import BerignaApplication  # noqa: E402
+from berigna.ui.application import APPLICATION_ID, BerignaApplication  # noqa: E402
 
 WIDTH, HEIGHT = 1280, 800
+HOME_SIZE = (900, 640)  # the main window, for the home page of the site
 
 
 class FakeReaders:
@@ -87,7 +90,8 @@ def wait_until(condition, seconds: float = 10) -> Generator[None, None, None]:
 
 def idle(seconds: float) -> Generator[None, None, None]:
     """A few frames, so that the page paints before the capture."""
-    yield from wait_until(lambda: True, seconds)
+    for _ in range(int(seconds / 0.02)):
+        yield
 
 
 def drive(app: BerignaApplication, script, *, args: list[str] | None = None) -> None:
@@ -115,9 +119,9 @@ def drive(app: BerignaApplication, script, *, args: list[str] | None = None) -> 
         raise failure[0]
 
 
-def xwd_to_png(raw: Path, png: Path) -> None:
+def xwd_to_png(raw: Path, png: Path, size: tuple[int, int]) -> None:
     """An XWD dump of a TrueColor ZPixmap (what ``xwd`` writes for Xvfb) to PNG, scaled to
-    exactly ``WIDTH``x``HEIGHT``. Pillow and the header of the XWD format (XWDFile.h):
+    exactly ``size``. Pillow and the header of the XWD format (XWDFile.h):
     ``header_size`` already includes the window name in this xwd variant, the colormap
     entries (XColor, 12 bytes each) come before the pixels when ``ncolors`` > 0, and the
     scanlines go zlib-compressed when the depth is below the bits per pixel."""
@@ -173,7 +177,7 @@ def xwd_to_png(raw: Path, png: Path) -> None:
         else:
             rgb += pixels[start : start + 3]
     image = Image.frombytes("RGB", (width, height), bytes(rgb))
-    image.resize((WIDTH, HEIGHT), Image.Resampling.LANCZOS).save(png)
+    image.resize(size, Image.Resampling.LANCZOS).save(png)
 
 
 def example_document() -> bytes:
@@ -206,8 +210,8 @@ def example_document() -> bytes:
     return buffer.getvalue()
 
 
-def snap(window: Gtk.Window, path: Path) -> None:
-    """The mapped window as an exactly ``WIDTH``x``HEIGHT`` PNG: ``xwd`` grabs the window
+def snap(window: Gtk.Window, path: Path, size: tuple[int, int]) -> None:
+    """The mapped window as a PNG of exactly ``size``: ``xwd`` grabs the window
     from the X server (no compositor under Xvfb, so the window shows exactly what berigna
     draws). Needs the Debian package ``x11-apps`` (xwd) and Pillow (a berigna dependency),
     only for generating the captures: the CI does not run this script."""
@@ -222,7 +226,7 @@ def snap(window: Gtk.Window, path: Path) -> None:
         ["xwd", "-silent", "-id", str(xid), "-out", str(raw)], check=True
     )
     try:
-        xwd_to_png(raw, path)
+        xwd_to_png(raw, path, size)
     finally:
         raw.unlink()
 
@@ -260,11 +264,17 @@ def main() -> None:
     # interface tests use): the second navigation of a session leaves the new page
     # without allocation under this Xvfb, so both captures share the same fresh flow.
     def capture_one(
-        path: Path,
+        path: Path | None,
         ready: Callable[[BerignaApplication], bool],
         allocated: Callable[[BerignaApplication], bool],
         name: str,
+        *,
+        size: tuple[int, int] = (WIDTH, HEIGHT),
+        language: Language = Language.ES_PE,
     ) -> None:
+        width, height = size
+        # In the memory backend: the settings of whoever runs this stay untouched.
+        Gio.Settings.new(APPLICATION_ID).set_string("ui-language", language.value)
         app = BerignaApplication(
             status_source=lambda: FakeReaders(),
             trust_store=lambda: pki.store,
@@ -278,18 +288,20 @@ def main() -> None:
         def script(application: BerignaApplication) -> Generator[None, None, None]:
             assert application.main_window is not None
             window = application.main_window.window
+            # Without the portal, GTK falls back to the generic sans font: use GNOME's.
+            Gtk.Settings.get_default().set_property("gtk-font-name", "Cantarell 11")
             # The window is already mapped at its blueprint size: the minimum size forces
             # the 16:9 allocation of the captures (throwaway window, only for these PNGs).
-            window.set_size_request(WIDTH, HEIGHT)
-            yield from wait_until(lambda: window.get_width() >= WIDTH - 40, 5)
+            window.set_size_request(width, height)
+            yield from wait_until(lambda: window.get_width() >= width - 40, 5)
             yield from wait_until(lambda: ready(application), 15)
             # A worker result arrives through GLib.idle_add: wait until its content is
             # allocated (one more frame) before capturing.
             yield from wait_until(lambda: allocated(application), 10)
             yield from idle(1.0)
-            snap(window, OUT / name)
+            snap(window, OUT / name, size)
 
-        drive(app, script, args=[str(path)])
+        drive(app, script, args=[str(path)] if path else [])
 
     # A PDF without signatures opens the signing page (preview rendered: "form").
     capture_one(
@@ -312,6 +324,19 @@ def main() -> None:
         ),
         "berigna-verificacion.png",
     )
+    # The main window, in each language of the site.
+    for name, language in (
+        ("berigna-captura.png", Language.ES_PE),
+        ("berigna-captura-quz.png", Language.QUZ_PE),
+    ):
+        capture_one(
+            None,
+            lambda app: app._device_status is not None,  # the DNIe already in the status bar
+            lambda app: app.main_window.window.get_height() > 0,
+            name,
+            size=HOME_SIZE,
+            language=language,
+        )
     print(f"capturas en {OUT}")
 
 
