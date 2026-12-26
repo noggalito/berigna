@@ -172,6 +172,6 @@ El titular revisa cada año, y cuando cambien las normas, los paquetes o las per
 
 - Designar las suplencias y confirmar la asesoría legal.
 - Registrar la competencia y la lectura de la política de cada participante.
-- Completar el análisis de licencias de §5 y completar las que faltan en la lista de componentes.
+- Completar el análisis de licencias de §5.
 - Archivar el código fuente de pyHanko e indicar en el repositorio APT dónde está el de cada paquete.
 - Revisión legal de las secciones 5 a 9.
