@@ -4,7 +4,7 @@
     <link type="guide" xref="administracion"/>
     <link type="seealso" xref="historial"/>
     <link type="seealso" xref="privacidad"/>
-    <revision pkgversion="0.5" date="2026-12-26" status="review"/>
+    <revision pkgversion="0.5" date="2026-12-26" status="final"/>
     <credit type="author"><name>noggalito</name></credit>
     <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
     <desc>Dónde guarda berigna los datos de cada persona y qué conviene respaldar.</desc>

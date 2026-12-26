@@ -6,6 +6,7 @@ from collections.abc import Generator
 from pathlib import Path
 
 import pytest
+from gi.repository import Gio
 
 from berigna.core.errors import TslError
 from berigna.core.net import proxy
@@ -392,3 +393,87 @@ def test_user_adds_and_removes_a_root_certificate(app: BerignaApplication, tmp_p
         "Ya no se confía en el certificado.",
     ]
     assert not list(app.anchors_dir().glob("*.pem"))
+
+
+class LockedSettings(Gio.Settings):  # type: ignore[misc]
+    """Settings with keys locked by an administrator; the memory backend has no locks."""
+
+    locked: frozenset[str] = frozenset()
+
+    def is_writable(self, name: str) -> bool:
+        return name not in self.locked
+
+    def set_string(self, key: str, value: str) -> bool:
+        return self.is_writable(key) and super().set_string(key, value)
+
+    def set_boolean(self, key: str, value: bool) -> bool:
+        return self.is_writable(key) and super().set_boolean(key, value)
+
+
+def _open_locked(
+    app: BerignaApplication, *keys: str
+) -> Generator[None, None, tuple[PreferencesDialog, Gio.Settings]]:
+    app.activate()
+    yield from wait_until(lambda: app.main_window is not None)
+    settings = LockedSettings(schema_id="com.noggalito.Berigna")
+    settings.locked = frozenset(keys)
+    app.settings = settings
+    dialog = yield from _open(app)
+    return dialog, settings
+
+
+def test_options_locked_by_an_administrator_cannot_be_changed(app: BerignaApplication) -> None:
+    """The value of the organization is shown and nothing offers to change it, but the test of
+    the timestamping authority and the credentials, which are personal, still work."""
+
+    def script(app: BerignaApplication) -> Generator[None, None, None]:
+        dialog, _settings = yield from _open_locked(
+            app,
+            *("default-level", "output-suffix", "output-directory", "history-enabled"),
+            *("tsa-url", "network-timeout", "proxy-url", "visible-signature"),
+        )
+        assert dialog.level.get_model().get_n_items() == 1
+        assert dialog.level.get_subtitle() == "Validación a largo plazo (B-LT)"
+        assert dialog.level.get_sensitive()  # its help button
+        assert dialog.appearance.get_model().get_n_items() == 1
+        for row in (dialog.suffix, dialog.tsa_url, dialog.proxy_url):
+            assert not row.get_editable()
+        assert dialog.folder_reset.get_parent() is None
+        assert not dialog.history_enabled.get_sensitive()
+        assert not dialog.timeout.get_sensitive()
+        assert dialog.tsa_test.is_sensitive()
+        # The others stay as always.
+        assert dialog.digest.get_model().get_n_items() == 3
+        assert dialog.tsa_auth.get_model().get_n_items() == 2
+        assert dialog.history_full_path.get_sensitive()
+
+    drive(app, script)
+
+
+def test_the_full_path_of_the_history_can_be_locked_alone(app: BerignaApplication) -> None:
+    def script(app: BerignaApplication) -> Generator[None, None, None]:
+        dialog, settings = yield from _open_locked(app, "history-full-path")
+        assert not dialog.history_full_path.get_sensitive()
+        dialog.history_enabled.set_active(False)
+        dialog.history_enabled.set_active(True)
+        assert not dialog.history_full_path.get_sensitive()
+        settings.reset("history-enabled")
+
+    drive(app, script)
+
+
+def test_an_appearance_with_one_of_its_two_keys_locked(app: BerignaApplication) -> None:
+    """Only the kind is fixed: the signature may still be visible or not, with that kind."""
+
+    def script(app: BerignaApplication) -> Generator[None, None, None]:
+        dialog, settings = yield from _open_locked(app, "appearance-kind")
+        assert dialog.appearance.get_subtitle() == "No visible"
+        dialog.appearance.set_selected(dialog.appearance.get_model().get_n_items() - 1)
+        assert settings.get_boolean("visible-signature")
+        assert settings.get_string("appearance-kind") == "text"
+        assert dialog.appearance.get_subtitle() == "Solo texto"
+        dialog.appearance.set_selected(0)
+        assert not settings.get_boolean("visible-signature")
+        settings.reset("visible-signature")
+
+    drive(app, script)

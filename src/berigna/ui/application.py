@@ -132,6 +132,8 @@ class BerignaApplication(Adw.Application):
             action.connect("activate", callback)
             self.add_action(action)
             self.set_accels_for_action(f"app.{name}", accels)
+            if name == "show-in-spanish":  # nothing to offer if an administrator fixed it
+                action.set_enabled(self.settings.is_writable("ui-language"))
         self.set_accels_for_action("win.open", ["<Control>o"])
         self._monitor = DeviceMonitor(self._status_source(), self._on_device_status)
         self._monitor.start()

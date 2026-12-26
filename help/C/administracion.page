@@ -2,7 +2,7 @@
 <page xmlns="http://projectmallard.org/1.0/" type="guide" id="administracion" xml:lang="es-PE">
   <info>
     <link type="guide" xref="index#administracion"/>
-    <revision pkgversion="0.5" date="2026-12-26" status="review"/>
+    <revision pkgversion="0.5" date="2026-12-26" status="final"/>
     <credit type="author"><name>noggalito</name></credit>
     <include xmlns="http://www.w3.org/2001/XInclude" href="legal.xml"/>
     <desc>Instalar, configurar y mantener berigna en los equipos de una organización.</desc>
