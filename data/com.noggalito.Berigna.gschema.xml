@@ -180,11 +180,6 @@
       <default>'auto'</default>
       <summary>How to talk to the card: by its ATR, the DNIe v2 driver or PKCS#11</summary>
     </key>
-    <key name="crl-fallback" type="b">
-      <default>false</default>
-      <summary>Download CRLs when OCSP fails during verification</summary>
-      <description>The CRL of the CA that issues DNIe certificates is about 109 MB.</description>
-    </key>
     <key name="ui-language" enum="com.noggalito.Berigna.UiLanguage">
       <default>'system'</default>
       <summary>Language of the interface (ADR-0015)</summary>
