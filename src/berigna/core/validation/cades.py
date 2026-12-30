@@ -9,7 +9,7 @@ signature time-stamp, and the *with time* process (§5.5) for those that carry t
 revocation data come first from the file itself (the certificates in
 ``SignedData.certificates``, the CRLs and the OCSP responses in ``crls``, as
 ``id-ri-ocsp-response``, RFC 5940) and, when ``online``, from the services, with the same
-rules as the PDF verifier (RF-063: never the CRL of a final certificate).
+rules as the PDF verifier (RF-063: the CRL of a signer only as a fallback).
 
 Every time-stamp gets its own indication (RF-053): the signature time-stamp, and the
 ``archive-time-stamp-v3`` of B-LTA, validated on its own. The archive time-stamp covers three

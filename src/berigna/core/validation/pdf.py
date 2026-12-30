@@ -11,7 +11,7 @@ Each check covers integrity, signer certificate, chain up to the trust store and
 Revocation data comes from the document first (DSS, the Adobe ``revocationInfoArchival``
 attribute of legacy ``adbe.pkcs7.detached`` signatures, certificates in the CMS) and, when
 ``online``, from OCSP and from the CRLs of the CAs, with the rules of
-:mod:`berigna.core.net.fetchers` (never the CRL of an end-entity certificate, RF-063).
+:mod:`berigna.core.net.fetchers` (the CRL of a signer only if OCSP does not answer, RF-063).
 
 Separately from the indication, each signature reports which revision it covers and how the
 document changed afterwards (RF-055), with pyHanko's difference analysis. A change that cannot

@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-ARQ-001 |
-| Versión | 0.6.4 |
+| Versión | 0.6.5 |
 | Estado | Borrador |
-| Fecha | 2026-12-26 |
+| Fecha | 2026-12-30 |
 | Responsable | noggalito |
 
 ## 1. Principios
@@ -138,7 +138,7 @@ Decisiones de implementación de `core.token.dnie_v2` (ADR-0012), documentadas p
 | Si falta un catálogo de traducción, se devuelve el texto fuente; las explicaciones lo detectan y quedan vacías, y los informes se generan igual | Una instalación incompleta no impide verificar ni exportar, y no se mezclan idiomas |
 | Cada sello (de firma y de documento) se informa con su propia indicación (§5.4). Si pyHanko no devuelve el estado del sello de la firma, porque el proceso se detuvo antes, el sello se valida aparte | RF-053: un sello inválido se muestra aunque la firma sea válida, y al revés |
 | Al verificar, la indicación ETSI y las modificaciones posteriores se informan por separado; una cobertura que no abarca una revisión completa es TOTAL-FAILED/FORMAT_FAILURE | La firma puede ser íntegra aunque el documento cambiara después (RF-055); un rango de bytes parcial es la huella de un ataque de envoltura (AM-05) |
-| En línea (validación previa, firma B-LT y verificación), nunca se descarga la CRL de un certificado final (solo OCSP); las CRL se descargan para las CA, con descarga propia: se pide al primer espejo y el siguiente solo entra si el anterior no responde en 2 s o falla; gana la primera CRL que llega. Tiempo de conexión de 20 s, separado del de lectura. Cada consulta fallida se reintenta una vez tras 0,5 s, salvo un OCSP cuya conexión agotó los 20 s (`core.net.fetchers`) | La CRL de la CA emisora del DNIe pesa ~109 MB (RF-063). La red de RENIEC descarta intentos de conexión de forma intermitente (conexiones a `crl2` de 12,6 y 15,25 s, OCSP sin respuesta durante más de 20 s; R-17). pyhanko-certvalidator 0.26.3 fallaba si cualquier espejo fallaba y guardaba en caché las descargas fallidas |
+| En línea (validación previa, firma B-LT y verificación), la revocación de un certificado final se consulta por OCSP; su CRL solo se descarga al verificar, si el OCSP no responde y pesa hasta 5 MB. Las CRL se descargan para las CA, con descarga propia: se pide al primer espejo y el siguiente solo entra si el anterior no responde en 2 s o falla; gana la primera CRL que llega. Tiempo de conexión de 20 s, separado del de lectura. Cada consulta fallida se reintenta una vez tras 0,5 s, salvo un OCSP cuya conexión agotó los 20 s (`core.net.fetchers`) | La CRL de la CA emisora del DNIe pesa ~109 MB (RF-063). La red de RENIEC descarta intentos de conexión de forma intermitente (conexiones a `crl2` de 12,6 y 15,25 s, OCSP sin respuesta durante más de 20 s; R-17). pyhanko-certvalidator 0.26.3 fallaba si cualquier espejo fallaba y guardaba en caché las descargas fallidas |
 | Un nivel por encima de B-B exige, antes de pedir el PIN, revocación comprobada y una TSA que acabe de emitir un sello de prueba | Ninguno de esos fallos le cuesta al usuario teclear el PIN (RF-006) |
 | B-LT y B-LTA se añaden después de que la tarjeta firmó, como actualizaciones incrementales. Si falla un servicio en ese punto, se conserva la firma y el resultado indica el nivel alcanzado y el motivo | No se pierde una firma ya hecha; la interfaz debe avisar del nivel real. Un fallo de la TSA al sellar la firma misma sí anula la operación (no se escribe nada) |
 | La comprobación de la TSA tiene un plazo total (30 s por defecto) y su petición HTTP es síncrona, en un hilo *daemon* propio | El tiempo de espera de `requests` es por operación: con IPv6 roto, urllib3 espera ese tiempo por cada dirección IPv6 de la TSA (visto con freetsa.org). El cliente de pyHanko usa `asyncio.to_thread`, cuyos hilos no son *daemon* y bloquearían el cierre de la aplicación |

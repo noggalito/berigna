@@ -35,13 +35,15 @@ from pyhanko_certvalidator.registry import SimpleCertificateStore
 from berigna.core.certs import to_asn1
 from berigna.core.errors import UnreadableDocumentError
 from berigna.core.formats.pades import sign_pdf_basic
+from berigna.core.net import fetchers
 from berigna.core.token.dnie_v2 import DnieV2Token
 from berigna.core.token.pin import Pin
 from berigna.core.trust import TrustStore
 from berigna.core.validation import Indication, Modifications, verify_pdf
 from berigna.core.validation.pdf import _modifications
 from support.cards import make_card
-from support.pki import NOW, Pki, build_pki, minimal_pdf
+from support.net import _Answer
+from support.pki import CA_CRL_URL, NOW, Pki, build_pki, minimal_pdf
 from support.signed import asn1_key, pades
 
 
@@ -331,6 +333,47 @@ def test_online_verification_with_unreachable_services(
     [report] = verify_pdf(signed, pki.store, online=True, timeout=1.0).signatures
     assert report.indication is Indication.INDETERMINATE
     assert urls  # the services in the certificates were tried
+
+
+@pytest.mark.parametrize(
+    ("case", "expected"),
+    [
+        ("vigente", (Indication.TOTAL_PASSED, None)),
+        ("revocado", (Indication.INDETERMINATE, "REVOKED_NO_POE")),
+        ("crl-grande", (Indication.INDETERMINATE, "TRY_LATER")),
+    ],
+)
+def test_the_crl_of_the_signer_is_used_when_ocsp_times_out(
+    pki: Pki, monkeypatch: pytest.MonkeyPatch, case: str, expected: tuple[Indication, str | None]
+) -> None:
+    """Issue #161: the OCSP of RENIEC took longer than the time-out, and a valid signature
+    stayed at TRY_LATER although the CRL of its CA weighs 331 KB."""
+    key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+    leaf = pki.leaf("FIRMANTE CON CRL", key=key, crl=True)
+    registry = SimpleCertificateStore()  # type: ignore[no-untyped-call]
+    registry.register(to_asn1(pki.ca))
+    signed = signers.sign_pdf(
+        IncrementalPdfFileWriter(io.BytesIO(minimal_pdf())),
+        signers.PdfSignatureMetadata(field_name="Firma", subfilter=SigSeedSubFilter.PADES),
+        signer=signers.SimpleSigner(
+            signing_cert=to_asn1(leaf), signing_key=asn1_key(key), cert_registry=registry
+        ),
+    ).getvalue()
+    crl = pki.crl(revoked=(leaf,) if case == "revocado" else ())
+
+    def slow(*args: object, **kwargs: object) -> requests.Response:
+        raise requests.ReadTimeout("no answer in time")
+
+    def get(url: str, *args: object, **kwargs: object) -> _Answer:
+        return _Answer(crl if url == CA_CRL_URL else pki.arl(), "application/pkix-crl")
+
+    monkeypatch.setattr(fetchers, "RETRY_PAUSE", 0.0)
+    if case == "crl-grande":
+        monkeypatch.setattr(fetchers, "SIGNER_CRL_LIMIT", len(crl) - 1)
+    monkeypatch.setattr(requests, "request", slow)
+    monkeypatch.setattr(requests, "get", get)
+    [report] = verify_pdf(signed, pki.store, online=True, timeout=1.0).signatures
+    assert (report.indication, report.subindication) == expected
 
 
 def test_modification_levels_map_to_reported_categories() -> None:

@@ -20,8 +20,8 @@
         <tr><td><p>Destino</p></td><td><p>Puerto</p></td><td><p>Para qué</p></td></tr>
       </thead>
       <tbody>
-        <tr><td><p><code>ocsp.reniec.gob.pe</code></p></td><td><p>80</p></td><td><p>Revocación del certificado del DNIe (OCSP).</p></td></tr>
-        <tr><td><p><code>crl.reniec.gob.pe</code>, <code>crl2.reniec.gob.pe</code></p></td><td><p>80</p></td><td><p>Revocación de las entidades de certificación de RENIEC (CRL).</p></td></tr>
+        <tr><td><p><code>ocsp.reniec.gob.pe</code>, <code>ocsp2.reniec.gob.pe</code></p></td><td><p>80</p></td><td><p>Revocación del certificado del DNIe y de los de personas jurídicas (OCSP).</p></td></tr>
+        <tr><td><p><code>crl.reniec.gob.pe</code>, <code>crl2.reniec.gob.pe</code></p></td><td><p>80</p></td><td><p>Revocación de las entidades de certificación de RENIEC (CRL). Al verificar, también la de los firmantes si el OCSP no responde y la lista pesa hasta 5 MB.</p></td></tr>
         <tr><td><p><code>www.reniec.gob.pe</code>, <code>crt.reniec.gob.pe</code>, <code>crt2.reniec.gob.pe</code>, <code>cdn.www.gob.pe</code></p></td><td><p>80</p></td><td><p>Certificados intermedios y CRL de las jerarquías de RENIEC y ECERNEP.</p></td></tr>
         <tr><td><p><code>iofe.indecopi.gob.pe</code>, <code>recursos.indecopi.gob.pe</code></p></td><td><p>443</p></td><td><p>Lista de confianza de INDECOPI y la CRL de quien la firma.</p></td></tr>
         <tr><td><p>La autoridad de sellado de tiempo contratada</p></td><td><p>443</p></td><td><p>Sellos de tiempo (B-T, B-LT y B-LTA).</p></td></tr>

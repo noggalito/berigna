@@ -230,7 +230,7 @@ def validation_spec(
                 if context.online
                 else RevinfoOnlineFetchingRule.LOCAL_ONLY
             ),
-            fetcher_backend=RevocationFetcherBackend(context.timeout),
+            fetcher_backend=RevocationFetcherBackend(context.timeout, crl_fallback=True),
         ),
         local_knowledge=_with_present_poe(
             LocalKnowledge(

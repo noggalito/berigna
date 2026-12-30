@@ -98,7 +98,6 @@
       <item><p><code>appearance-profile</code> (<code>''</code>)</p></item>
       <item><p><code>pkcs11-module</code> (<code>''</code>)</p></item>
       <item><p><code>token-backend</code> (<code>'auto'</code>)</p></item>
-      <item><p><code>crl-fallback</code> (<code>false</code>)</p></item>
       <item><p><code>report-language</code> (<code>'ui'</code>)</p></item>
     </list>
   </section>

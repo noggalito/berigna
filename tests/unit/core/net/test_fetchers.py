@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # SPDX-FileCopyrightText: 2026 noggalito
-"""Revocation fetchers: never the CRL of an end-entity certificate (RF-063), hedged mirrors and
-one retry (R-17), tolerant of RENIEC's slow connection set-up."""
+"""Revocation fetchers: the CRL of a signer only as a capped fallback (RF-063), hedged mirrors
+and one retry (R-17), tolerant of RENIEC's slow connection set-up."""
 
 import asyncio
 import datetime as dt
@@ -10,7 +10,7 @@ import time
 from collections.abc import Iterator
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from typing import Any
+from typing import Any, ClassVar
 
 import pytest
 import requests
@@ -26,14 +26,14 @@ from pyhanko_certvalidator.errors import CRLFetchError, OCSPFetchError
 from berigna.core.net import fetchers
 from berigna.core.net.fetchers import (
     CONNECT_TIMEOUT,
-    CaOnlyCrlFetcher,
     CappedCertificateFetcher,
     CappedOcspFetcher,
+    HedgedCrlFetcher,
     RetryingOcspFetcher,
     RevocationFetcherBackend,
     revocation_fetchers,
 )
-from support.pki import Pki, build_pki
+from support.pki import CA_CRL_URL, Pki, build_pki
 
 TIMEOUTS = (1.0, 1.0)
 
@@ -98,11 +98,13 @@ def crl(pki: Pki) -> asn1_crl.CertificateList:
     return asn1_crl.CertificateList.load(pki.arl())
 
 
-def test_end_entity_crls_are_never_downloaded(pki: Pki, crl: asn1_crl.CertificateList) -> None:
+def test_the_crl_of_a_signer_is_not_downloaded_by_default(
+    pki: Pki, crl: asn1_crl.CertificateList
+) -> None:
     """RF-063: the CRL of the DNIe issuing CA weighs ~109 MB."""
     mirrors = Mirrors({}, crl)
-    with pytest.raises(CRLFetchError, match="never downloaded"):
-        asyncio.run(CaOnlyCrlFetcher(TIMEOUTS, download=mirrors).fetch(_leaf(pki)))
+    with pytest.raises(CRLFetchError, match="only a fallback"):
+        asyncio.run(HedgedCrlFetcher(TIMEOUTS, download=mirrors).fetch(_leaf(pki)))
     assert mirrors.calls == []
 
 
@@ -114,14 +116,56 @@ def test_the_crl_of_a_time_stamping_unit_is_downloaded_with_a_cap(
     tsa = asn1_x509.Certificate.load(cert.public_bytes(serialization.Encoding.DER))
     url = "http://127.0.0.1:9/ca.crl"
     mirrors = Mirrors({url: (0, True)}, crl)
-    assert asyncio.run(CaOnlyCrlFetcher(TIMEOUTS, download=mirrors).fetch(tsa)) == [crl]
+    assert asyncio.run(HedgedCrlFetcher(TIMEOUTS, download=mirrors).fetch(tsa)) == [crl]
     assert (mirrors.calls, mirrors.limits) == ([url], [fetchers.TSA_CRL_LIMIT])
+
+
+def _signer(pki: Pki) -> asn1_x509.Certificate:
+    """A signer with OCSP and CRL, as those of the ECEP-RENIEC CA Class 3."""
+    cert = pki.leaf("FIRMANTE CON CRL", crl=True)
+    return asn1_x509.Certificate.load(cert.public_bytes(serialization.Encoding.DER))
+
+
+def test_the_crl_of_a_signer_is_a_capped_fallback(pki: Pki, crl: asn1_crl.CertificateList) -> None:
+    """Issue #161: only once OCSP has failed for that certificate, and up to a limit."""
+    signer, other = _signer(pki), _signer(pki)
+    ocsp = RetryingOcspFetcher(FlakyOcsp(2), pause=0)  # type: ignore[arg-type]
+    mirrors = Mirrors({CA_CRL_URL: (0, True)}, crl)
+    fetcher = HedgedCrlFetcher(TIMEOUTS, download=mirrors, fallback_for=ocsp.unanswered)
+    with pytest.raises(CRLFetchError, match="only a fallback"):
+        asyncio.run(fetcher.fetch(signer))
+    with pytest.raises(OCSPFetchError):
+        asyncio.run(ocsp.fetch(signer, "authority"))
+    assert asyncio.run(fetcher.fetch(signer)) == [crl]
+    assert (mirrors.calls, mirrors.limits) == ([CA_CRL_URL], [fetchers.SIGNER_CRL_LIMIT])
+    with pytest.raises(CRLFetchError, match="only a fallback"):
+        asyncio.run(fetcher.fetch(other))
+
+
+def test_a_certificate_without_ocsp_falls_back_to_its_crl() -> None:
+    ocsp = RetryingOcspFetcher(FlakyOcsp(0))  # type: ignore[arg-type]
+    assert ocsp.unanswered(_ca("http://crl.example/ca.crl"))
+
+
+def test_a_crl_over_the_limit_is_asked_for_once(pki: Pki) -> None:
+    """The mirrors publish the same CRL: neither the next one nor a retry (109 MB, DNIe)."""
+    calls: list[str] = []
+
+    def download(url: str, timeouts: tuple[float, float], limit: int) -> asn1_crl.CertificateList:
+        calls.append(url)
+        raise fetchers.CrlTooLargeError("too large")
+
+    first, second = "http://crl.example/ca.crl", "http://crl2.example/ca.crl"
+    fetcher = HedgedCrlFetcher(TIMEOUTS, pause=0, download=download)
+    with pytest.raises(fetchers.CrlTooLargeError):
+        asyncio.run(fetcher.fetch(_ca(first, second)))
+    assert calls == [first]
 
 
 def test_crl_is_fetched_once_and_cached(crl: asn1_crl.CertificateList) -> None:
     ca = _ca("http://crl.example/ca.crl")
     mirrors = Mirrors({"http://crl.example/ca.crl": (0, True)}, crl)
-    fetcher = CaOnlyCrlFetcher(TIMEOUTS, download=mirrors)
+    fetcher = HedgedCrlFetcher(TIMEOUTS, download=mirrors)
     assert asyncio.run(fetcher.fetch(ca)) == [crl]
     assert asyncio.run(fetcher.fetch(ca)) == [crl]
     assert mirrors.calls == ["http://crl.example/ca.crl"]
@@ -134,7 +178,7 @@ def test_a_slow_mirror_is_hedged_with_the_next_one(crl: asn1_crl.CertificateList
     """crl2.reniec.gob.pe takes ~15 s at times: the other mirror answers meanwhile."""
     slow, fast = "http://crl2.example/ca.crl", "http://crl.example/ca.crl"
     mirrors = Mirrors({slow: (0.5, True), fast: (0, True)}, crl)
-    fetcher = CaOnlyCrlFetcher(TIMEOUTS, hedge=0.05, download=mirrors)
+    fetcher = HedgedCrlFetcher(TIMEOUTS, hedge=0.05, download=mirrors)
     started = time.monotonic()
     assert asyncio.run(fetcher.fetch(_ca(slow, fast))) == [crl]
     assert time.monotonic() - started < 0.4  # the slow mirror is not waited for
@@ -145,14 +189,14 @@ def test_a_slow_mirror_is_hedged_with_the_next_one(crl: asn1_crl.CertificateList
 def test_a_fast_mirror_needs_no_second_connection(crl: asn1_crl.CertificateList) -> None:
     first, second = "http://crl.example/ca.crl", "http://crl2.example/ca.crl"
     mirrors = Mirrors({first: (0, True), second: (0, True)}, crl)
-    asyncio.run(CaOnlyCrlFetcher(TIMEOUTS, hedge=1.0, download=mirrors).fetch(_ca(first, second)))
+    asyncio.run(HedgedCrlFetcher(TIMEOUTS, hedge=1.0, download=mirrors).fetch(_ca(first, second)))
     assert mirrors.calls == [first]
 
 
 def test_a_failed_mirror_starts_the_next_at_once(crl: asn1_crl.CertificateList) -> None:
     broken, good = "http://crl.example/ca.crl", "http://crl2.example/ca.crl"
     mirrors = Mirrors({broken: (0, False), good: (0, True)}, crl)
-    fetcher = CaOnlyCrlFetcher(TIMEOUTS, hedge=10.0, download=mirrors)
+    fetcher = HedgedCrlFetcher(TIMEOUTS, hedge=10.0, download=mirrors)
     started = time.monotonic()
     assert asyncio.run(fetcher.fetch(_ca(broken, good))) == [crl]
     assert time.monotonic() - started < 2
@@ -170,7 +214,7 @@ def test_all_mirrors_failing_is_retried_once(
             raise CRLFetchError("timed out")
         return crl
 
-    fetcher = CaOnlyCrlFetcher(TIMEOUTS, pause=0, download=download)
+    fetcher = HedgedCrlFetcher(TIMEOUTS, pause=0, download=download)
     if second_round_works:
         assert asyncio.run(fetcher.fetch(_ca(url))) == [crl]
     else:
@@ -179,7 +223,7 @@ def test_all_mirrors_failing_is_retried_once(
 
 
 def test_ca_without_http_distribution_point(crl: asn1_crl.CertificateList) -> None:
-    fetcher = CaOnlyCrlFetcher(TIMEOUTS, download=Mirrors({}, crl))
+    fetcher = HedgedCrlFetcher(TIMEOUTS, download=Mirrors({}, crl))
     with pytest.raises(CRLFetchError, match="no HTTP"):
         asyncio.run(fetcher.fetch(_ca("ldap://directorio.example/cn=ca")))
 
@@ -246,6 +290,24 @@ def test_download_with_a_cap(pki: Pki) -> None:
         assert fetchers._download_crl(url, TIMEOUTS, len(der)).dump() == der
     with serving(200, der) as url, pytest.raises(CRLFetchError, match="exceeds"):
         fetchers._download_crl(url, TIMEOUTS, len(der) - 1)
+
+
+def test_a_declared_size_over_the_limit_is_refused_unread() -> None:
+    class Unread:
+        url = "http://crl.example/ca.crl"
+        headers: ClassVar = {"Content-Length": "119203164"}
+        closed = False
+
+        def close(self) -> None:
+            self.closed = True
+
+        def iter_content(self, size: int) -> Iterator[bytes]:
+            raise AssertionError("the body was read")
+
+    answer = Unread()
+    with pytest.raises(fetchers.AnswerTooLargeError, match="exceeds"):
+        fetchers.read_limited(answer, fetchers.SIGNER_CRL_LIMIT)  # type: ignore[arg-type]
+    assert answer.closed
 
 
 def test_download_errors() -> None:
@@ -320,7 +382,7 @@ def test_cause_chain_with_a_cycle_ends() -> None:
 
 def test_http_fetchers_apply_the_rules() -> None:
     fetchers_ = revocation_fetchers(3.0)
-    assert isinstance(fetchers_.crl_fetcher, CaOnlyCrlFetcher)
+    assert isinstance(fetchers_.crl_fetcher, HedgedCrlFetcher)
     assert isinstance(fetchers_.ocsp_fetcher, RetryingOcspFetcher)
     assert fetchers_.cert_fetcher is not None
     assert RevocationFetcherBackend(3.0)._timeouts == (CONNECT_TIMEOUT, 3.0)

@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-REQ-001 |
-| Versión | 0.7.0 |
+| Versión | 0.7.1 |
 | Estado | Borrador |
-| Fecha | 2026-12-26 |
+| Fecha | 2026-12-30 |
 | Responsable | noggalito |
 
 Prioridades según MoSCoW (ver convenciones). Cada requisito tiene criterios de aceptación verificables. La columna CU indica los casos de uso relacionados.
@@ -248,8 +248,8 @@ Prioridades según MoSCoW (ver convenciones). Cada requisito tiene criterios de 
 ### RF-063: OCSP y CRL
 
 - Prioridad: Debe.
-- Descripción: OCSP es el mecanismo principal y el único que se usa para firmar y para embeber datos en B-LT y B-LTA. La CRL es solo un respaldo opcional al verificar, desactivado por defecto (`crl-fallback`): la CRL de la CA del DNIe pesa unos 109 MB (SPK-02 §3.2). Si se activa, se muestra su tamaño antes de descargarla y se guarda en caché respetando `nextUpdate`.
-- Aceptación: en B-LT se embeben la respuesta OCSP, el certificado del *responder* OCSP y la cadena completa. No se embebe ninguna CRL de la CA del DNIe.
+- Descripción: OCSP es el mecanismo principal y el único que se usa para firmar y para embeber datos en B-LT y B-LTA. La CRL del certificado del firmante es solo un respaldo al verificar: se descarga cuando el OCSP no responde y pesa hasta 5 MB. La de la CA Class 3 de RENIEC, que emite los certificados de personas jurídicas, pesa 331 KB. La de la CA del DNIe pesa más de 109 MB (SPK-02 §3.2) y se descarta por el tamaño que declara el servidor, sin descargarla ([#161](https://github.com/noggalito/berigna/issues/161)).
+- Aceptación: en B-LT se embeben la respuesta OCSP, el certificado del *responder* OCSP y la cadena completa. No se embebe ninguna CRL de la CA del DNIe. Al verificar con el OCSP sin respuesta, el resultado sale de la CRL si cabe en el límite; si no, es `INDETERMINATE / TRY_LATER`.
 
 ### RF-064: Proxy
 

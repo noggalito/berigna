@@ -63,12 +63,14 @@ class Pki:
         days: tuple[int, int] = (-1, 365),
         non_repudiation: bool = True,
         key: rsa.RSAPrivateKey | None = None,
+        crl: bool = False,
     ) -> x509.Certificate:
+        """A signer; with ``crl``, it also declares the CRL of the CA, as RENIEC's do."""
         key = key or _key()
         usage = (
             _usage(content_commitment=True) if non_repudiation else _usage(digital_signature=True)
         )
-        return (
+        builder = (
             x509.CertificateBuilder()
             .subject_name(_name(cn))
             .issuer_name(self.ca.subject)
@@ -93,8 +95,15 @@ class Pki:
                 ),
                 critical=False,
             )
-            .sign(self.ca_key, hashes.SHA256())
         )
+        if crl:
+            points = [
+                x509.DistributionPoint(
+                    [x509.UniformResourceIdentifier(CA_CRL_URL)], None, None, None
+                )
+            ]
+            builder = builder.add_extension(x509.CRLDistributionPoints(points), critical=False)
+        return builder.sign(self.ca_key, hashes.SHA256())
 
     def ocsp(
         self, leaf: x509.Certificate, *, revoked: bool = False, at: dt.datetime = NOW

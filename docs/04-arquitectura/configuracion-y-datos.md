@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-ARQ-003 |
-| Versión | 0.5.3 |
+| Versión | 0.5.4 |
 | Estado | Borrador |
-| Fecha | 2026-12-26 |
+| Fecha | 2026-12-30 |
 | Responsable | noggalito |
 
 ## 1. Ubicaciones (XDG)
@@ -59,7 +59,6 @@ Proxy (RF-064): el valor se aplica a las variables de entorno estándar del proc
 | `history-full-path` | b | `false` | Guardar la ruta completa del archivo en el historial; por defecto solo el nombre (AM-12) |
 | `pkcs11-module` | s | `''` | Vacío: detección automática. Solo se usa con el *backend* PKCS#11 (ADR-0012) |
 | `token-backend` | enum | `'auto'` | auto (según el ATR) / dnie-v2 / pkcs11 |
-| `crl-fallback` | b | `false` | Permite descargar CRL como respaldo de OCSP al verificar (la de la CA del DNIe pesa unos 109 MB) |
 | `ui-language` | enum | `'system'` | system / es_PE / quz_PE; se aplica al momento (ADR-0011, ADR-0015). en_US se añade en la 1.1 |
 | `report-language` | enum | `'ui'` | ui / es_PE / quz_PE: idioma del informe PDF exportado |
 

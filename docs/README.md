@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-GEN-000 |
-| Versión | 0.25.0 |
+| Versión | 0.25.1 |
 | Estado | Borrador |
-| Fecha | 2026-12-26 |
+| Fecha | 2026-12-30 |
 | Responsable | noggalito |
 
 ## 1. Propósito
@@ -144,7 +144,7 @@ La cofirma CAdES (RF-023, "Podría") queda para la versión 1.1 (decisión del t
 | `core.validation.preflight` | Implementado; rechaza también claves RSA de menos de 2048 bits (ACR-18) | RF-006 | PKI de pruebas; HIL en línea contra el OCSP y las ARL de RENIEC |
 | `core.formats.pades` | Implementado: B-B, B-T, B-LT y B-LTA | RF-010, RF-013, RF-014 | B-B válido en Firma Perú y TOTAL_PASSED en DSS 6.2 con el DNIe real; B-T a B-LTA con tarjeta simulada y TSA de pruebas, validados con DSS 6.2, y con el DNIe real y la TSA de GIRASOL el 2026-12-10 (BRG-CAL-004 §4) |
 | `core.signing` | Implementado (PDF, B-B a B-LTA) | RF-006, RF-018, RF-045 | Pruebas del orden de seguridad (TOCTOU, cancelación, no sobrescritura, nivel y TSA comprobados antes del PIN) |
-| `core.net` (`fetchers`, `tsa`) | Implementado: cliente RFC 3161 con comprobación previa y plazo total; OCSP y CRL con reintento, espejos escalonados y sin CRL de certificados finales | RF-062, RF-063 | TSA HTTP local en las pruebas; DigiCert real; RENIEC real |
+| `core.net` (`fetchers`, `tsa`) | Implementado: cliente RFC 3161 con comprobación previa y plazo total; OCSP y CRL con reintento, espejos escalonados y CRL del firmante solo como respaldo al verificar | RF-062, RF-063 | TSA HTTP local en las pruebas; DigiCert real; RENIEC real |
 | `core.validation.pdf` (verificador PAdES) | Implementado: procesos de ETSI EN 319 102-1 básico (§5.3) y de validación a largo plazo (§5.6.3), sellos de firma y de documento (§5.4), validación en el pasado, datos de revocación embebidos (DSS y `revocationInfoArchival` de Adobe), cobertura y modificaciones posteriores | RF-050, RF-053, RF-055, RF-056 | Matriz B-B a B-LTA y documentos reales contrastados con DSS 6.2 (`07-calidad/validacion-externa-fase2.md`) |
 | `core.validation.cades` (verificador CAdES, `verify_cades`) | Implementado (Fase 4, incremento 3): mismos procesos ETSI sobre el CMS (básico §5.3 y con sello §5.5), sello de firma y sellos de archivo `archive-time-stamp-v3` con su integridad contra el `ats-hash-index-v3` (§5.4), contenido encapsulado o dado por el llamador, datos de revocación embebidos (RFC 5940) o por el llamador | RF-051, RF-053, RF-056 | Las 8 combinaciones de la matriz contrastadas con DSS 6.2: indicación idéntica y subindicación más precisa (BRG-CAL-006 §3.3) |
 | `core.validation.xades` (verificador XAdES, `verify_xades`) y `core.validation.xmldsig` (su capa XMLDSig, separada el 2026-11-07, R-DES-19) | Implementado (Fase 4, incremento 5): procesos ETSI propios sobre XMLDSig (formato, certificado firmante por `SigningCertificate(V2)`, referencias con una lista permitida de transformadas —firma envuelta, XPath Filter 2.0 `subtract`, base64 y las C14N—, valor de la firma, validación X.509 y proceso con sello §5.5), sello de firma y sellos de archivo `xades141:ArchiveTimeStamp` recalculados sobre la firma; identificadores duplicados rechazados y alcance de lo firmado en el informe (AM-06) | RF-052, RF-053, RF-056 | Las 36 firmas de la matriz y las 12 de DSS concuerdan con DSS 6.2 (BRG-CAL-006 §3.5 y §3.6); Firma Perú real: TOTAL-PASSED, como DSS (§3.7) |
