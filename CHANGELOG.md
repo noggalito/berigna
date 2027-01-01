@@ -17,6 +17,7 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); v
 
 ### Corregido
 
+- La página de manual (`man berigna`) muestra la versión y la fecha que corresponden, que desde ahora se actualizan con cada versión; antes seguía en la 0.1.0. Se agregan ejemplos y cómo reportar fallos, y se corrigen los autores.
 - Al verificar, si el servicio de revocación (OCSP) no responde, berigna consulta la CRL del certificado del firmante cuando pesa hasta 5 MB ([#161](https://github.com/noggalito/berigna/issues/161), RF-063). Antes, una firma válida de una persona jurídica quedaba como indeterminada cuando el OCSP de RENIEC tardaba más que el tiempo de espera. La CRL del DNIe, de más de 109 MB, sigue sin descargarse, y para firmar se sigue exigiendo OCSP.
   - Se quita la opción `crl-fallback`, que no tenía efecto.
 - Las opciones que una organización bloquea con dconf se muestran en Preferencias con un candado y no se pueden cambiar. Antes, casi todas parecían editables, pero el cambio no se guardaba.

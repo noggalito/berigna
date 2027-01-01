@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-DSP-001 |
-| Versión | 0.11.0 |
+| Versión | 0.11.1 |
 | Estado | Borrador |
-| Fecha | 2026-12-26 |
+| Fecha | 2027-01-01 |
 | Responsable | noggalito |
 
 ## 1. Paquetes binarios
@@ -142,7 +142,7 @@ Ubuntu 24.04 y Linux Mint 22 quedan fuera: no traen signxml y sus versiones de c
 | `debian/rules` | `dh $@ --with python3 --buildsystem=meson`; configura Meson con `-Doficial=true` solo si existe `debian/oficial`, que `scripts/empaquetar-berigna.sh` crea cuando `scripts/version.py etiquetar` lo llama con `BERIGNA_OFICIAL=1` (AM-18); cualquier otra compilación instala `berigna/_build.py` con `OFFICIAL = False` y «Acerca de» dice que no es oficial; `dh_auto_test` ejecuta las pruebas de Meson (`desktop-file-validate` y `appstreamcli validate`); `dh_installdocs` añade la página de manual, como en `python3-pyhanko` |
 | `debian/copyright` | DEP-5: GPL-3.0-or-later para el código y la marca, SIL OFL 1.1 con el texto completo para las 4 tipografías (Arvo y Source Sans 3, con los nombres reservados de cada licencia) y los certificados públicos de la IOFE (RENIEC e INDECOPI) como datos públicos con su origen |
 | `debian/changelog` | `berigna (0.1.0~dev0-1) trixie`: la forma Debian de la versión de `meson.build` (`0.1.0.dev0`) |
-| `debian/berigna.1` | Página de manual: sinopsis, opciones, instancia única (RF-073) y carpetas de datos |
+| `debian/berigna.1` | Página de manual: sinopsis, opciones, instancia única (RF-073), carpetas de datos, ejemplos, reporte de fallos y autores; `scripts/version.py preparar` actualiza su versión y su fecha |
 
 Decisión de las tipografías (ADR-0020, requisito 2): se mantienen las copias incluidas de Arvo y Source Sans 3 en TrueType y se justifican en `debian/copyright`. Debian trae Source Sans 3 solo en OpenType/CFF (`fonts-adobe-sourcesans3`), que ReportLab no incrusta, y no trae Arvo. Para el archivo oficial de Debian la decisión se revisa con el patrocinador, como dice ADR-0020; si el titular prefiere el paquete `fonts-berigna`, se abre DP-21.
 

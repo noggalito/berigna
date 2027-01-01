@@ -4,15 +4,15 @@
 """The release process of berigna (R-DES-09; BRG-DES-001 §6).
 
 A version is written as SemVer, as in the tag (``1.0.0``, ``1.0.0-rc.2``), and appears in
-six places, each in its own form: pyproject.toml, meson.build and berigna/__init__.py
+seven places, each in its own form: pyproject.toml, meson.build and berigna/__init__.py
 (PEP 440: ``1.0.0rc2``), debian/changelog (``1.0.0~rc2-1``), the AppStream metainfo and the
-CHANGELOG (SemVer).
+CHANGELOG and the manual page debian/berigna.1 (SemVer).
 
     scripts/version.py preparar VERSIÓN [--fecha AAAA-MM-DD]
-        writes the version in the six places; the CHANGELOG's "Sin publicar" becomes the
+        writes the version in the seven places; the CHANGELOG's "Sin publicar" becomes the
         section of the version. The change goes to main through a PR, like any other.
     scripts/version.py comprobar VERSIÓN
-        the six places carry VERSIÓN.
+        the seven places carry VERSIÓN.
     scripts/version.py etiquetar VERSIÓN [--constructor debcraft|debuild]
         on main, clean and equal to origin/main: verificar.sh, the .deb packages (berigna,
         berigna-nautilus and python3-pyhanko, which berigna needs), their SHA-256, the SBOM,
@@ -83,7 +83,7 @@ def parse(text: str) -> Version:
     )
 
 
-# -- the six places -------------------------------------------------------------------------
+# -- the seven places -----------------------------------------------------------------------
 
 
 def _replace_once(text: str, pattern: str, replacement: str, where: str) -> str:
@@ -102,6 +102,25 @@ def _simple_places(version: Version) -> list[tuple[str, str, str]]:
     ]
 
 
+MANUAL = "debian/berigna.1"
+# The page is in English: strftime("%B") would follow the locale of the process.
+_MONTHS = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+]
+_MANUAL_TITLE = r'^\.TH BERIGNA 1 "[^"]*" "berigna ([^"]*)"'
+
+
 def _debian_entry(version: Version, when: dt.datetime) -> str:
     return (
         f"berigna ({version.package}) {DISTRIBUTION}; urgency=medium\n\n"
@@ -111,7 +130,7 @@ def _debian_entry(version: Version, when: dt.datetime) -> str:
 
 
 def prepare(root: Path, version: Version, day: dt.date, when: dt.datetime) -> None:
-    """Write ``version`` in the six places (released on ``day``; ``when`` for Debian)."""
+    """Write ``version`` in the seven places (released on ``day``; ``when`` for Debian)."""
     changelog = root / "CHANGELOG.md"
     text = changelog.read_text(encoding="utf-8")
     if f"## [{version.semver}]" in text:
@@ -131,6 +150,12 @@ def prepare(root: Path, version: Version, day: dt.date, when: dt.datetime) -> No
         updates[name] = _replace_once(
             (root / name).read_text(encoding="utf-8"), pattern, replacement, name
         )
+    updates[MANUAL] = _replace_once(
+        (root / MANUAL).read_text(encoding="utf-8"),
+        _MANUAL_TITLE,
+        f'.TH BERIGNA 1 "{_MONTHS[day.month - 1]} {day.year}" "berigna {version.semver}"',
+        MANUAL,
+    )
     metainfo = "data/com.noggalito.Berigna.metainfo.xml.in"
     updates[metainfo] = _replace_once(
         (root / metainfo).read_text(encoding="utf-8"),
@@ -160,7 +185,7 @@ def _released(root: Path) -> Pep440 | None:
 
 
 def problems(root: Path, version: Version) -> list[str]:
-    """What does not carry ``version`` among the six places."""
+    """What does not carry ``version`` among the seven places."""
     found = []
     for name, pattern, replacement in _simple_places(version):
         line = re.search(pattern, (root / name).read_text(encoding="utf-8"), re.MULTILINE)
@@ -173,6 +198,9 @@ def problems(root: Path, version: Version) -> list[str]:
     first = re.search(r'<release version="([^"]*)"', metainfo)
     if first is None or first.group(1) != version.appstream:
         found.append(f"metainfo: {first.group(1) if first else 'sin <release>'}")
+    title = re.search(_MANUAL_TITLE, (root / MANUAL).read_text(encoding="utf-8"), re.MULTILINE)
+    if title is None or title.group(1) != version.semver:
+        found.append(f"{MANUAL}: {title.group(1) if title else 'sin versión'}")
     if notes(root, version) is None:
         found.append(f"CHANGELOG.md: sin la sección [{version.semver}]")
     return found
