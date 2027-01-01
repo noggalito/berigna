@@ -3,9 +3,9 @@
 | Campo | Valor |
 | --- | --- |
 | Documento | BRG-DES-003 |
-| Versión | 0.4.0 |
+| Versión | 0.4.1 |
 | Estado | Borrador |
-| Fecha | 2026-12-26 |
+| Fecha | 2027-01-01 |
 | Responsable | noggalito |
 
 ## 1. Propósito
@@ -14,7 +14,7 @@ Reunir en un solo lugar el proceso completo de publicar una versión de berigna,
 
 ## 2. Requisitos previos
 
-- La versión ya entró en `main` por PR: `scripts/version.py preparar <versión>` escribe la versión en los seis sitios y cierra la sección "Sin publicar" del CHANGELOG; el diff se revisa y se fusiona como cualquier otro cambio (BRG-DES-001 §6).
+- La versión ya entró en `main` por PR: `scripts/version.py preparar <versión>` escribe la versión en los siete sitios y cierra la sección "Sin publicar" del CHANGELOG; el diff se revisa y se fusiona como cualquier otro cambio (BRG-DES-001 §6).
 - `main` limpio e igual a `origin/main`, en la estación del titular.
 - `gh` instalado y autenticado (`gh auth login`).
 - La clave SSH con la que se firman los commits y las etiquetas, y la subclave OpenPGP Ed25519 de noggalito con la que se firma el repositorio (el guion pide su frase de paso).
@@ -30,8 +30,8 @@ ssh <alias> 'ls -d /srv/paquetes/deb'
 
 Los tres primeros pasos son los de BRG-DES-001 §6; el cuarto los encadena el guion:
 
-1. `scripts/version.py preparar <versión>`: escribe la versión en `pyproject.toml`, `meson.build`, `src/berigna/__init__.py`, `debian/changelog`, la metainfo de AppStream y el CHANGELOG, con la fecha. El cambio llega a `main` en un PR y se fusiona tras la revisión y la CI en verde.
-2. Con `main` limpio e igual a `origin/main`: `scripts/version.py etiquetar <versión>`. Comprueba los seis sitios, pasa `scripts/verificar.sh`, construye `berigna` y `berigna-nautilus` con `scripts/empaquetar-berigna.sh` y `python3-pyhanko` con `scripts/empaquetar-pyhanko.sh` (todos con `lintian --pedantic`), deja los `.deb`, `SHA256SUMS`, la lista de componentes (`sbom.cdx.json`) y `notas.md` en `build/version/v<versión>/` y pone la etiqueta firmada.
+1. `scripts/version.py preparar <versión>`: escribe la versión en `pyproject.toml`, `meson.build`, `src/berigna/__init__.py`, `debian/changelog`, la metainfo de AppStream, la página de manual (`debian/berigna.1`) y el CHANGELOG, con la fecha. El cambio llega a `main` en un PR y se fusiona tras la revisión y la CI en verde.
+2. Con `main` limpio e igual a `origin/main`: `scripts/version.py etiquetar <versión>`. Comprueba los siete sitios, pasa `scripts/verificar.sh`, construye `berigna` y `berigna-nautilus` con `scripts/empaquetar-berigna.sh` y `python3-pyhanko` con `scripts/empaquetar-pyhanko.sh` (todos con `lintian --pedantic`), deja los `.deb`, `SHA256SUMS`, la lista de componentes (`sbom.cdx.json`) y `notas.md` en `build/version/v<versión>/` y pone la etiqueta firmada.
 3. `piuparts` con los tres `.deb` en la VM de Debian 13 (necesita root), antes de publicar. Es el criterio de cierre del empaquetado y no puede correr en la estación normal.
 4. Publicación, con el guion que encadena los tres comandos que antes se hacían a mano:
 

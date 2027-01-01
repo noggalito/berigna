@@ -182,6 +182,9 @@ _RELEASE_FILES = {
         "berigna (0.1.0~dev0-1) trixie; urgency=medium\n\n  * Initial package.\n\n"
         " -- noggalito <berigna@noggalito.com>  Thu, 05 Nov 2026 12:00:00 -0500\n"
     ),
+    "debian/berigna.1": (
+        '.TH BERIGNA 1 "November 2026" "berigna 0.1.0" "User Commands"\n.SH NAME\n'
+    ),
     # a blank line before <releases>: the new release keeps the indentation
     "data/com.noggalito.Berigna.metainfo.xml.in": (
         '<component>\n\n  <releases>\n    <release version="0.3.0~rc.1" date="2026-10-29"/>\n'
@@ -224,7 +227,7 @@ def test_a_version_is_written_in_each_form() -> None:
             version.parse(wrong)
 
 
-def test_preparing_a_version_updates_the_six_places(tmp_path: Path) -> None:
+def test_preparing_a_version_updates_the_seven_places(tmp_path: Path) -> None:
     version = _script("version.py")
     root = _release_tree(tmp_path)
     target = version.parse("0.3.0-rc.2")
@@ -244,6 +247,10 @@ def test_preparing_a_version_updates_the_six_places(tmp_path: Path) -> None:
     assert debian.endswith(_RELEASE_FILES["debian/changelog"])
     metainfo = (root / "data/com.noggalito.Berigna.metainfo.xml.in").read_text(encoding="utf-8")
     assert '\n  <releases>\n    <release version="0.3.0~rc.2" date="2026-11-08"/>\n' in metainfo
+    manual = (root / "debian/berigna.1").read_text(encoding="utf-8")
+    assert manual == (
+        '.TH BERIGNA 1 "November 2026" "berigna 0.3.0-rc.2" "User Commands"\n.SH NAME\n'
+    )
     # the same version again: refused, nothing changes
     with pytest.raises(version.VersionError, match="ya tiene"):
         version.prepare(root, target, when.date(), when)

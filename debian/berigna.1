@@ -1,4 +1,4 @@
-.TH BERIGNA 1 "November 2026" "berigna 0.1.0" "User Commands"
+.TH BERIGNA 1 "December 2026" "berigna 0.5.0" "User Commands"
 .SH NAME
 berigna \- sign and verify documents with the Peruvian DNIe
 .SH SYNOPSIS
@@ -33,7 +33,26 @@ cache of the INDECOPI trusted list and the history database.
 .TP
 .I ~/.local/state/berigna/
 technical log and pending failure reports.
+.SH EXAMPLES
+.TP
+.B berigna
+Open the main window.
+.TP
+.B berigna contract.pdf
+Open one document, to sign it or to verify its signatures.
+.TP
+.B berigna *.pdf
+Open every PDF document of the current directory in the batch mode.
+.SH REPORTING BUGS
+Report bugs at <https://github.com/noggalito/berigna/issues>.
+.PP
+Do not report a vulnerability in a public issue: write to
+<berigna@noggalito.com>.
+.PP
+Never send your PIN, your full DNI number or documents with real data.
 .SH SEE ALSO
 .BR pyhanko (1)
 .SH AUTHORS
-noggalito <berigna@noggalito.com>.
+Calú <calu@noggalito.com>
+.br
+Miguel Amaya <miguel.amaya99@gmail.com>
